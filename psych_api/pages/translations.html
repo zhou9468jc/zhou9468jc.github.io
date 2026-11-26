@@ -1,0 +1,71 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - 语言/翻译函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>语言/翻译（Language/Translation）函数</h1>
+			<p><b>让你的模组易于本地化翻译的函数。</b></p>
+			<hr>
+			<h2 id="getTranslationPhrase">getTranslationPhrase</h2>
+			<p class="methodbox">getTranslationPhrase(<span class="variablemarkup">key</span>:String, <span class="isoptional">?</span><span class="variablemarkup">defaultPhrase</span>:String, <span class="isoptional">?</span><span class="variablemarkup">args</span>:Array&lt;Dynamic&gt; = null):String</p>
+			<p>返回短语的翻译键。</p>
+			<ul>
+				<li><b><span class="variablemarkup">key</span></b> - 翻译键名称。</li>
+				<li><b><span class="variablemarkup">defaultPhrase</span>（可选）</b> - 缺少翻译时使用的默认文本字符串；如果缺失，则使用 "key" 作为文本。</li>
+				<li><b><span class="variablemarkup">args</span>（可选）</b> - 用于翻译的数据表。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">getTranslationPhrase('This is a Test')</span> - 这将加载翻译短语 "this_is_a_test"。</li>
+				<li class="exampleitem"><span class="methodexample">getTranslationPhrase('test_phrase', 'This is a Test')</span> - 这将加载翻译短语 "test_phrase"，如果缺失，则使用 "This is a Test"。</li>
+				<li class="exampleitem"><span class="methodexample">getTranslationPhrase('test_phrase', 'Test: {1}', {someVariableHere})</span> - 这将加载翻译短语 "test_phrase"，并按顺序用表中的值替换 "{1}"、"{2}"…。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getFileTranslation">getFileTranslation</h2>
+			<p class="methodbox">getFileTranslation(<span class="variablemarkup">key</span>:String):String</p>
+			<p>返回资源路径的翻译键。</p>
+			<ul>
+				<li><b><span class="variablemarkup">key</span></b> - 英语（默认）语言的原始资源路径。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">getFileTranslation('images/mainmenu/menu_story_mode')</span> - 如果你的游戏是葡萄牙语，应返回 "images/pt-BR/mainmenu/menu_story_mode"。</li>
+			</ul>
+		</div>
+	</body>
+</html>

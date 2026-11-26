@@ -1,0 +1,114 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - FlxAnimate 函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>FlxAnimate 函数</h1>
+			<p><b>用于创建可使用 Animate Atlas 的特殊 Lua 精灵的函数。</b></p>
+			<hr>
+			<h2 id="makeFlxAnimateSprite">makeFlxAnimateSprite</h2>
+			<p class="methodbox">makeFlxAnimateSprite(<span class="variablemarkup">tag</span>:String, <span class="isoptional">?</span><span class="variablemarkup">x</span>:Float = 0, <span class="isoptional">?</span><span class="variablemarkup">y</span>:Float = 0, <span class="isoptional">?</span><span class="variablemarkup">loadFolder</span>:String = null):Void</p>
+			<p>创建一个 Lua FlxAnimate 精灵。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - Lua FlxAnimate 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">x</span>（可选）</b> - 默认为 0。</li>
+				<li><b><span class="variablemarkup">y</span>（可选）</b> - 默认为 0。</li>
+				<li><b><span class="variablemarkup">loadFolder</span>（可选）</b> - 从该路径加载图集（atlas）。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">makeFlxAnimateSprite('mySprite')</span> - 创建一个未加载 Animate Atlas 的图集精灵，稍后可再用 <a href="#loadAnimateAtlas">"loadAnimateAtlas"</a> 加载。</li>
+				<li class="exampleitem"><span class="methodexample">makeFlxAnimateSprite('mySprite', 500, 300, 'characters/atlasTest')</span> - 加载图集文件夹 <span class="methodexample">mods/My-Mod/images/characters/atlasTest</span>。</li>
+			</ul>
+			<hr>
+
+			<h2 id="loadAnimateAtlas">loadAnimateAtlas</h2>
+			<p class="methodbox">loadAnimateAtlas(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">folderOrImg</span>:String, <span class="isoptional">?</span><span class="variablemarkup">spriteJson</span>:String = null, <span class="isoptional">?</span><span class="variablemarkup">animationJson</span>:String = null):Void</p>
+			<p>加载一个 Lua FlxAnimate 精灵的 Animate Atlas。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - Lua FlxAnimate 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">folderOrImg</span></b> - Spritemap .PNG 文件路径。</li>
+				<li><b><span class="variablemarkup">spriteJson</span>（可选）</b> - Spritemap .JSON 文件路径，缺失时使用 "folderOrImg" 的值。</li>
+				<li><b><span class="variablemarkup">animationJson</span>（可选）</b> - 动画 .JSON 文件路径，缺失时使用 "folderOrImg" 的值。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">loadAnimateAtlas('mySprite', 'characters/atlasTest')</span> - 加载图集文件夹 <span class="methodexample">mods/My-Mod/images/characters/atlasTest</span>。</li>
+				<li class="exampleitem"><span class="methodexample">loadAnimateAtlas('mySprite', 'characters/atlasTest/spritemap1', 'characters/atlasTest/spritemap1', 'characters/atlasTest/Animation')</span> - 将依次加载以下 Animate Atlas 文件：<span class="methodexample">mods/My-Mod/images/characters/spritemap1.png</span>、<span class="methodexample">mods/My-Mod/images/characters/spritemap1.json</span>、<span class="methodexample">mods/My-Mod/images/characters/Animation.json</span>。</li>
+			</ul>
+			<hr>
+
+			<h2 id="addAnimationBySymbol">addAnimationBySymbol</h2>
+			<p class="methodbox">addAnimationBySymbol(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">name</span>:String, <span class="variablemarkup">symbol</span>:String, <span class="isoptional">?</span><span class="variablemarkup">framerate</span>:Float = 24, <span class="isoptional">?</span><span class="variablemarkup">loop</span>:Bool = false, <span class="isoptional">?</span><span class="variablemarkup">matX</span>:Float = 0, <span class="isoptional">?</span><span class="variablemarkup">matY</span>:Float = 0):Void</p>
+			<p>从符号（symbol）添加一个动画。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - Lua FlxAnimate 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">name</span></b> - 动画名称。</li>
+				<li><b><span class="variablemarkup">symbol</span></b> - Adobe Animate 中的符号名称（这里应包含文件夹！）。</li>
+				<li><b><span class="variablemarkup">framerate</span>（可选）</b> - 动画 FPS。</li>
+				<li><b><span class="variablemarkup">loop</span>（可选）</b> - 动画是否循环？</li>
+				<li><b><span class="variablemarkup">matX</span>（可选）</b> - 矩阵偏移 X。</li>
+				<li><b><span class="variablemarkup">matY</span>（可选）</b> - 矩阵偏移 Y。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">addAnimationBySymbol('mySprite', 'idle', 'Test Anim Idle')</span> - 添加名为 "idle" 的动画，Animate 中的符号名为 "Test Anim Idle"，以 24 FPS 运行且循环关闭。</li>
+				<li class="exampleitem"><span class="methodexample">addAnimationBySymbol('mySprite', 'spin', 'Test Spin', 30, true)</span> - 添加名为 "spin" 的动画，Animate 中的符号名为 "Test Spin"，以 30 FPS 运行且循环开启。</li>
+			</ul>
+			<hr>
+
+			<h2 id="addAnimationBySymbolIndices">addAnimationBySymbolIndices</h2>
+			<p class="methodbox">addAnimationBySymbolIndices(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">name</span>:String, <span class="variablemarkup">symbol</span>:String, <span class="isoptional">?</span><span class="variablemarkup">indices</span>:Dynamic = null, <span class="isoptional">?</span><span class="variablemarkup">framerate</span>:Float = 24, <span class="isoptional">?</span><span class="variablemarkup">loop</span>:Bool = false, <span class="isoptional">?</span><span class="variablemarkup">matX</span>:Float = 0, <span class="isoptional">?</span><span class="variablemarkup">matY</span>:Float = 0):Void</p>
+			<p>从符号（symbol）添加一个动画。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - Lua FlxAnimate 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">name</span></b> - 动画名称。</li>
+				<li><b><span class="variablemarkup">symbol</span></b> - Adobe Animate 中的符号名称（这里应包含文件夹！）。</li>
+				<li><b><span class="variablemarkup">indices</span></b> - 动画帧，可以格式化为逗号分隔的字符串，也可以是一个表。</li>
+				<li><b><span class="variablemarkup">framerate</span>（可选）</b> - 动画 FPS。</li>
+				<li><b><span class="variablemarkup">loop</span>（可选）</b> - 动画是否循环？</li>
+				<li><b><span class="variablemarkup">matX</span>（可选）</b> - 矩阵偏移 X。</li>
+				<li><b><span class="variablemarkup">matY</span>（可选）</b> - 矩阵偏移 Y。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">addAnimationBySymbolIndices('mySprite', 'idle', 'Test Anim Idle', '0, 1, 2, 3, 4, 5, 6, 7')</span> - 使用字符串索引添加 "idle"。</li>
+				<li class="exampleitem"><span class="methodexample">addAnimationBySymbolIndices('mySprite', 'idle', 'Test Anim Idle', {0, 1, 2, 3, 4, 5, 6, 7})</span> - 使用表索引添加 "idle"。</li>
+			</ul>
+		</div>
+	</body>
+</html>

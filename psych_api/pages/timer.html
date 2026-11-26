@@ -1,0 +1,71 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - Timer 函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>Timer（计时器）函数</h1>
+			<p><b>用于多种用途创建计时器的函数。</b></p>
+			<hr>
+			<h2 id="runTimer">runTimer</h2>
+			<p class="methodbox">runTimer(<span class="variablemarkup">tmrTag</span>:String, <span class="isoptional">?</span><span class="variablemarkup">time</span>:Float = 1.0, <span class="isoptional">?</span><span class="variablemarkup">loops</span>:Int = 1):String</p>
+			<p>启动一个计时器，结束时调用 "onTimerCompleted"。
+			<br>返回格式化后的计时器标签。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tmrTag</span></b> - 用于 "onTimerCompleted" 函数的计时器标签。</li>
+				<li><b><span class="variablemarkup">time</span>（可选）</b> - 每次循环需要的时间（秒）。</li>
+				<li><b><span class="variablemarkup">loops</span>（可选）</b> - 计时器应循环的次数，每次循环都会调用 onTimerCompleted，设为 0 则无限重复。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">runTimer('myTimer')</span> - 创建一个持续 1 秒的计时器，完成时调用 <span class="methodexample">onTimerCompleted('myTimer', 1, 0)</span>。</li>
+				<li class="exampleitem"><span class="methodexample">runTimer('myTimer', 0.5, 3)</span> - 创建一个持续半秒、重复三次的计时器。</li>
+			</ul>
+			<hr>
+
+			<h2 id="cancelTimer">cancelTimer</h2>
+			<p class="methodbox">cancelTimer(<span class="variablemarkup">tmrTag</span>:String):Void</p>
+			<p>取消用 <a href="#runTimer">"runTimer"</a> 创建的计时器。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tmrTag</span></b> - 计时器的 Lua 名称标签。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">cancelTimer('myTimer')</span> - 取消用 <span class="methodexample">runTimer('myTimer', 5.0)</span> 创建的计时器。</li>
+			</ul>
+		</div>
+	</body>
+</html>

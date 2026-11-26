@@ -1,0 +1,95 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - Precache 函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>Precache（预加载）函数</h1>
+			<p><b>用于预加载文件、防止卡顿的函数。</b></p>
+			<hr>
+			<h2 id="precacheImage">precacheImage</h2>
+			<p class="methodbox">precacheImage(<span class="variablemarkup">file</span>:String, <span class="isoptional">?</span><span class="variablemarkup">allowGPU</span>:Bool = true):Void</p>
+			<p>预加载 "images/" 文件夹中的文件。</p>
+			<ul>
+				<li><b><span class="variablemarkup">file</span></b> - 文件路径，不要包含扩展名！</li>
+				<li><b><span class="variablemarkup">allowGPU</span>（可选）</b> - 设为 false 可强制禁用 GPU 缓存。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">precacheImage('myImage')</span> - 预加载 "mods/My-Mod/images/myImage.png"。</li>
+				<li class="exampleitem"><span class="methodexample">precacheImage('myImage', false)</span> - 同上，但禁用了 GPU 缓存。这对于某些着色器（shader）是必需的，否则可能会显示为黑块。</li>
+			</ul>
+			<hr>
+
+			<h2 id="precacheSound">precacheSound</h2>
+			<p class="methodbox">precacheSound(<span class="variablemarkup">file</span>:String):Void</p>
+			<p>预加载 "sounds/" 文件夹中的文件。</p>
+			<ul>
+				<li><b><span class="variablemarkup">file</span></b> - 文件路径，不要包含扩展名！</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">precacheSound('mySound')</span> - 预加载 "mods/My-Mod/sounds/mySound.ogg"。</li>
+			</ul>
+			<hr>
+
+			<h2 id="precacheMusic">precacheMusic</h2>
+			<p class="methodbox">precacheMusic(<span class="variablemarkup">file</span>:String):Void</p>
+			<p>预加载 "music/" 文件夹中的文件。</p>
+			<ul>
+				<li><b><span class="variablemarkup">file</span></b> - 文件路径，不要包含扩展名！</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">precacheMusic('myMusic')</span> - 预加载 "mods/My-Mod/music/myMusic.ogg"。</li>
+			</ul>
+			<hr>
+
+			<h2 id="addCharacterToList">addCharacterToList</h2>
+			<p class="methodbox">addCharacterToList(<span class="variablemarkup">name</span>:String, <span class="variablemarkup">type</span>:String):Void</p>
+			<p>预加载一个角色，最好与 <a href="playstate.html#triggerEvent">"triggerEvent"</a> 的 "Change Character" 配合使用，以便你可以通过 Lua 脚本更换角色来实现自定义机制。</p>
+			<ul>
+				<li><b><span class="variablemarkup">name</span></b> - 角色 .JSON 文件名。</li>
+				<li><b><span class="variablemarkup">type</span></b> - 角色类型："bf"、"dad" 或 "gf"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">addCharacterToList('pico-playable', 'bf')</span> - 将 "pico-playable" 预加载为玩家角色。</li>
+				<li class="exampleitem"><span class="methodexample">addCharacterToList('gf-pixel', 'gf')</span> - 将 "gf-pixel" 预加载为 GF 角色。</li>
+			</ul>
+		</div>
+	</body>
+</html>

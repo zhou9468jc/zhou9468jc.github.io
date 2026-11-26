@@ -1,0 +1,80 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - Discord 函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>Discord 函数</h1>
+			<p><b>用于处理 Discord 状态显示（Rich Presence）的函数。</b></p>
+			<hr>
+			<h2 id="changeDiscordPresence">changeDiscordPresence</h2>
+			<p class="methodbox">changeDiscordPresence(<span class="variablemarkup">details</span>:String = 'In the Menus',
+				<span class="isoptional">?</span><span class="variablemarkup">state</span>:String,
+				<span class="isoptional">?</span><span class="variablemarkup">smallImageKey</span>:String,
+				<span class="isoptional">?</span><span class="variablemarkup">hasStartTimestamp</span>:Bool,
+				<span class="isoptional">?</span><span class="variablemarkup">endTimestamp</span>:Float,
+				<span class="isoptional">?</span><span class="variablemarkup">largeImageKey</span>:String):Void</p>
+			<p>更改 Discord 状态显示的当前详情，你也可以为计时器设置一个时间戳。</p>
+			<ul>
+				<li><b><span class="variablemarkup">details</span></b> - 状态显示的标题。</li>
+				<li><b><span class="variablemarkup">state</span>（可选）</b> - 状态显示的可选副标题。</li>
+				<li><b><span class="variablemarkup">smallImageKey</span>（可选）</b> - 小/次级图标，通常用于在状态显示中显示对方的血量图标。</li>
+				<li><b><span class="variablemarkup">hasStartTimestamp</span>（可选）</b> - 在状态显示中显示一个时间计数器。</li>
+				<li><b><span class="variablemarkup">endTimestamp</span>（可选）</b> - 需要 "hasStartTimestamp" 为 "true"，从该时间起倒计时（毫秒）。</li>
+				<li><b><span class="variablemarkup">largeImageKey</span>（可选）</b> - 状态显示的主图标。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">changeDiscordPresence('Waiting...')</span> - 将 RPC 改为 "Waiting..."，没有副标题等任何内容。</li>
+				<li class="exampleitem"><span class="methodexample">changeDiscordPresence('Counting Down...', 'Three. Two. One. GO!', 'gf', true, 3000)</span> - 倒计时 3 秒（3000ms）。</li>
+			</ul>
+			<p style="color: gray">注意：要上传自定义图片用于 "smallImageKey" 和 "largeImageKey"，你需要 <a href="#changeDiscordClientID">更改应用 ID</a>。</p>
+			<hr>
+
+			<h2 id="changeDiscordClientID">changeDiscordClientID</h2>
+			<p class="methodbox">changeDiscordClientID(<span class="isoptional">?</span><span class="variablemarkup">newID</span>:String):Void</p>
+			<p>更改 Discord 状态显示的应用 ID，这是更改 RPC 中 "Psych Engine" 图标所必需的。</p>
+			<ul>
+				<li><b><span class="variablemarkup">newID</span>（可选）</b> - 应用 ID，你可以从<a href="https://discord.com/developers/applications">你创建的应用</a>中获取。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">changeDiscordClientID()</span> - 将 Discord 客户端 ID 设为 Psych Engine 的默认值。</li>
+				<li class="exampleitem"><span class="methodexample">changeDiscordClientID('843895042442657792')</span> - 将 Discord 客户端 ID 设为 Mind Games 模组的。</li>
+			</ul>
+		</div>
+	</body>
+</html>

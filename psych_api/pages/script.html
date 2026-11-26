@@ -1,0 +1,291 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - Script 函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>Script（脚本）函数</h1>
+			<p><b>允许你在脚本和 HScript 之间进行"通信"的函数。</b></p>
+			<hr>
+			<h2 id="getRunningScripts">getRunningScripts</h2>
+			<p class="methodbox">用法：<b>getRunningScripts()</b></p>
+			<p>返回一个包含所有正在运行的 Lua 脚本路径的表。</p>
+			<hr>
+
+			<h2 id="callScript">callScript</h2>
+			<p class="methodbox">callScript(<span class="variablemarkup">luaFile</span>:String, <span class="variablemarkup">funcName</span>:String, <span class="isoptional">?</span><span class="variablemarkup">args</span>:Array&lt;Dynamic&gt; = null):Dynamic</p>
+			<p>只在某个特定的 Lua 脚本中调用一个函数。
+			<br>返回被调用函数的返回值（根据上下文，实际上可以是任何东西）。</p>
+			<ul>
+				<li><b><span class="variablemarkup">luaFile</span></b> - Lua 脚本路径。</li>
+				<li><b><span class="variablemarkup">funcName</span></b> - 要调用的函数名。</li>
+				<li><b><span class="variablemarkup">args</span>（可选）</b> - 可选参数表。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">callScript('mods/scripts/test.lua', 'customFunction', {0, 999})</span> - 这会在 <span class="methodexample">mods/scripts/test.lua</span> 脚本中调用 <span class="methodexample">customFunction(0, 999)</span>。</li>
+				<li class="exampleitem"><span class="methodexample">callScript('scripts/test', 'customFunction', {0, 999})</span> - 同上，但不使用绝对路径。</li>
+			</ul>
+			<hr>
+
+			<h2 id="addLuaScript">addLuaScript</h2>
+			<p class="methodbox">addLuaScript(<span class="variablemarkup">luaFile</span>:String, <span class="isoptional">?</span><span class="variablemarkup">ignoreAlreadyRunning</span>:Bool = false):Void</p>
+			<p>初始化路径下找到的某个特定 Lua 脚本。</p>
+			<ul>
+				<li><b><span class="variablemarkup">luaFile</span></b> - Lua 脚本路径。</li>
+				<li><b><span class="variablemarkup">ignoreAlreadyRunning</span>（可选）</b> - 若为 true，将允许你运行同一脚本的多个副本，不过这可能会在其他函数中引起意外行为，请自行承担风险！</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">addLuaScript('mods/scripts/disabled/test.lua')</span> - 这会初始化位于 <span class="methodexample">mods/scripts/disabled/test.lua</span> 的脚本。</li>
+				<li class="exampleitem"><span class="methodexample">addLuaScript('scripts/disabled/test')</span> - 同上，但不使用绝对路径。</li>
+			</ul>
+			<hr>
+
+			<h2 id="addHScript">addHScript</h2>
+			<p class="methodbox">addHScript(<span class="variablemarkup">scriptFile</span>:String, <span class="isoptional">?</span><span class="variablemarkup">ignoreAlreadyRunning</span>:Bool = false):Void</p>
+			<p>初始化路径下找到的某个特定 HScript。</p>
+			<ul>
+				<li><b><span class="variablemarkup">scriptFile</span></b> - HScript 路径。</li>
+				<li><b><span class="variablemarkup">ignoreAlreadyRunning</span>（可选）</b> - 若为 true，将允许你运行同一脚本的多个副本，不过这可能会在其他函数中引起意外行为，请自行承担风险！</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">addHScript('mods/scripts/disabled/test.hx')</span> - 这会初始化位于 <span class="methodexample">mods/scripts/disabled/test.hx</span> 的脚本。</li>
+				<li class="exampleitem"><span class="methodexample">addHScript('scripts/disabled/test')</span> - 同上，但不使用绝对路径。</li>
+			</ul>
+			<hr>
+
+			<h2 id="removeLuaScript">removeLuaScript</h2>
+			<p class="methodbox">removeLuaScript(<span class="variablemarkup">luaFile</span>:String):Bool</p>
+			<p>停止某个正在运行的特定 Lua 脚本。
+			<br>若找到该脚本且它正在运行，则返回 true。</p>
+			<ul>
+				<li><b><span class="variablemarkup">luaFile</span></b> - Lua 脚本路径。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">removeLuaScript('mods/scripts/test.lua')</span> - 停止位于 <span class="methodexample">mods/scripts/test.lua</span> 的 Lua 脚本。</li>
+				<li class="exampleitem"><span class="methodexample">removeLuaScript('scripts/test')</span> - 同上，但不使用绝对路径。</li>
+			</ul>
+			<hr>
+
+			<h2 id="removeHScript">removeHScript</h2>
+			<p class="methodbox">removeHScript(<span class="variablemarkup">scriptFile</span>:String):Bool</p>
+			<p>停止某个正在运行的特定 HScript。
+			<br>若找到该脚本且它正在运行，则返回 true。</p>
+			<ul>
+				<li><b><span class="variablemarkup">scriptFile</span></b> - HScript 路径。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">removeHScript('mods/scripts/test.hx')</span> - 停止位于 <span class="methodexample">mods/scripts/test.hx</span> 的 HScript。</li>
+				<li class="exampleitem"><span class="methodexample">removeHScript('scripts/test')</span> - 同上，但不使用绝对路径。</li>
+			</ul>
+			<hr>
+
+			<h2 id="isRunning">isRunning</h2>
+			<p class="methodbox">isRunning(<span class="variablemarkup">scriptFile</span>:String):Bool</p>
+			<p>检查某个特定的 Lua 脚本/HScript 是否正在运行。</p>
+			<ul>
+				<li><b><span class="variablemarkup">scriptFile</span></b> - Lua 脚本/HScript 路径。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">isRunning('mods/scripts/test.lua')</span> - 用于 Lua 脚本。</li>
+				<li class="exampleitem"><span class="methodexample">isRunning('mods/scripts/test.hx')</span> - 用于 HScript。</li>
+				<li class="exampleitem"><span class="methodexample">isRunning('scripts/test')</span> - 不使用绝对路径时，可能检测到其中任意一个。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setVar">setVar</h2>
+			<p class="methodbox">setVar(<span class="variablemarkup">varName</span>:String, <span class="variablemarkup">value</span>:Dynamic):Dynamic</p>
+			<p>存储一个变量，允许所有 Lua 脚本和 HScript 通过 <a href="#getVar">"getVar"</a> 访问它。
+			<br>返回插入的值。</p>
+			<ul>
+				<li><b><span class="variablemarkup">varName</span></b> - 要保存的变量名。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 要保存到变量的值。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setVar('storedValue', 10.5)</span> - 把 "10.5" 保存到名为 "storedValue" 的变量中。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getVar">getVar</h2>
+			<p class="methodbox">getVar(<span class="variablemarkup">varName</span>:String):Dynamic</p>
+			<p>返回指定的已存储变量。</p>
+			<ul>
+				<li><b><span class="variablemarkup">varName</span></b> - 要获取的变量名。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">getVar('storedValue')</span> - 返回使用 <a href="#setVar">"setVar"</a> 保存的值。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="setOnScripts">setOnScripts</h2>
+			<p class="methodbox">setOnScripts(<span class="variablemarkup">varName</span>:String,
+				<span class="variablemarkup">value</span>:Dynamic,
+				<span class="isoptional">?</span><span class="variablemarkup">ignoreSelf</span>:Bool = false,
+				<span class="isoptional">?</span><span class="variablemarkup">exclusions</span>:Array&lt;String&gt; = null):Void</p>
+			<p>把所有当前正在运行的 Lua 脚本/HScript 的某个全局变量保存/覆盖掉。
+			<br>这与 <a href="#setVar">"setVar"</a> 不同，因为你不需要像 <a href="#getVar">"getVar"</a> 这样的函数来获取变量，而且它的值不会在脚本之间共享。</p>
+			<ul>
+				<li><b><span class="variablemarkup">varName</span></b> - 要保存的变量名。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 要保存到变量的值。</li>
+				<li><b><span class="variablemarkup">ignoreSelf</span>（可选）</b> - 不把该变量插入当前脚本。</li>
+				<li><b><span class="variablemarkup">exclusions</span>（可选）</b> - 要忽略的脚本。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setOnScripts('myCounter', 10)</span> - 这会添加一个值为 "10"、名为 "myCounter" 的全局变量。<br>例如，可以在 lua 中通过 <span class="methodexample">if myCounter == 10 then</span> 访问它。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="setOnLuas">setOnLuas</h2>
+			<p class="methodbox">setOnLuas(<span class="variablemarkup">varName</span>:String,
+				<span class="variablemarkup">value</span>:Dynamic,
+				<span class="isoptional">?</span><span class="variablemarkup">ignoreSelf</span>:Bool = false,
+				<span class="isoptional">?</span><span class="variablemarkup">exclusions</span>:Array&lt;String&gt; = null):Void</p>
+			<p>结构与 <a href="#setOnScripts">"setOnScripts"</a> 完全相同，但不会把变量插入正在运行的 HScript 中。</p>
+			<hr>
+			
+			<h2 id="setOnHScript">setOnHScript</h2>
+			<p class="methodbox">setOnHScript(<span class="variablemarkup">varName</span>:String,
+				<span class="variablemarkup">value</span>:Dynamic,
+				<span class="isoptional">?</span><span class="variablemarkup">ignoreSelf</span>:Bool = false,
+				<span class="isoptional">?</span><span class="variablemarkup">exclusions</span>:Array&lt;String&gt; = null):Void</p>
+			<p>结构与 <a href="#setOnScripts">"setOnScripts"</a> 完全相同，但不会把变量插入正在运行的 Lua 脚本中。</p>
+			<hr>
+			
+			<h2 id="callOnScripts">callOnScripts</h2>
+			<p class="methodbox">callOnScripts(<span class="variablemarkup">funcName</span>:String,
+				<span class="isoptional">?</span><span class="variablemarkup">args</span>:Array&lt;Dynamic&gt; = null,
+				<span class="isoptional">?</span><span class="variablemarkup">ignoreStops</span>:Bool = false,
+				<span class="isoptional">?</span><span class="variablemarkup">ignoreSelf</span>:Bool = true,
+				<span class="isoptional">?</span><span class="variablemarkup">excludeScripts</span>:Array&lt;String&gt; = null,
+				<span class="isoptional">?</span><span class="variablemarkup">excludeValues</span>:Array&lt;Dynamic&gt; = null):Dynamic</p>
+			<p>在所有正在运行的 Lua 脚本和 HScript 中调用一个函数。
+			<br>返回函数中返回的值，除非你把这个值加入 "excludeValues"。</p>
+			<ul>
+				<li><b><span class="variablemarkup">funcName</span></b> - 要调用的函数名。</li>
+				<li><b><span class="variablemarkup">args</span>（可选）</b> - 可选参数表。</li>
+				<li><b><span class="variablemarkup">ignoreStops</span>（可选）</b> - 忽略所有 "Function_Stop" 变体。</li>
+				<li><b><span class="variablemarkup">ignoreSelf</span>（可选）</b> - 不在自身调用该函数，这是为了防止你意外调用到运行此函数的同一个函数而导致的死循环。</li>
+				<li><b><span class="variablemarkup">excludeScripts</span>（可选）</b> - 不在其上调用该函数的脚本。</li>
+				<li><b><span class="variablemarkup">excludeValues</span>（可选）</b> - 从返回值中忽略的值。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">callOnScripts('customFunction', {1})</span> - 这会在所有 Lua 脚本/HScript 上调用 <span class="methodexample">customFunction(1)</span>。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="callOnLuas">callOnLuas</h2>
+			<p class="methodbox">callOnLuas(<span class="variablemarkup">funcName</span>:String,
+				<span class="isoptional">?</span><span class="variablemarkup">args</span>:Array&lt;Dynamic&gt; = null,
+				<span class="isoptional">?</span><span class="variablemarkup">ignoreStops</span>:Bool = false,
+				<span class="isoptional">?</span><span class="variablemarkup">ignoreSelf</span>:Bool = true,
+				<span class="isoptional">?</span><span class="variablemarkup">excludeScripts</span>:Array&lt;String&gt; = null,
+				<span class="isoptional">?</span><span class="variablemarkup">excludeValues</span>:Array&lt;Dynamic&gt; = null):Dynamic</p>
+			<p>结构与 <a href="#callOnScripts">"callOnScripts"</a> 完全相同，但不会在 HScript 中调用该函数。</p>
+			<hr>
+			
+			
+			<h2 id="callOnHScript">callOnHScript</h2>
+			<p class="methodbox">callOnHScript(<span class="variablemarkup">funcName</span>:String,
+				<span class="isoptional">?</span><span class="variablemarkup">args</span>:Array&lt;Dynamic&gt; = null,
+				<span class="isoptional">?</span><span class="variablemarkup">ignoreStops</span>:Bool = false,
+				<span class="isoptional">?</span><span class="variablemarkup">ignoreSelf</span>:Bool = true,
+				<span class="isoptional">?</span><span class="variablemarkup">excludeScripts</span>:Array&lt;String&gt; = null,
+				<span class="isoptional">?</span><span class="variablemarkup">excludeValues</span>:Array&lt;Dynamic&gt; = null):Dynamic</p>
+			<p>结构与 <a href="#callOnScripts">"callOnScripts"</a> 完全相同，但不会在 Lua 脚本中调用该函数。</p>
+			<hr>
+
+			<h2 id="runHaxeCode">runHaxeCode</h2>
+			<p class="methodbox">runHaxeCode(<span class="variablemarkup">codeToRun</span>:String,
+				<span class="isoptional">?</span><span class="variablemarkup">varsToBring</span>:Any = null,
+				<span class="isoptional">?</span><span class="variablemarkup">funcToRun</span>:String = null,
+				<span class="isoptional">?</span><span class="variablemarkup">funcArgs</span>:Array&lt;Dynamic&gt; = null):Dynamic</p>
+			<p>通过为 Lua 脚本初始化一个 HScript 解释器，在 Lua 脚本内部运行 HScript 代码。</p>
+			<ul>
+				<li><b><span class="variablemarkup">codeToRun</span></b> - 要运行的代码。</li>
+				<li><b><span class="variablemarkup">varsToBring</span>（可选）</b> - 包含要带入代码的值的表。</li>
+				<li><b><span class="variablemarkup">funcToRun</span>（可选）</b> - 代码初始化后要运行的函数。</li>
+				<li><b><span class="variablemarkup">funcArgs</span>（可选）</b> - 包含上述函数参数的表。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">runHaxeCode(<span class="haxecode">'game.boyfriend.color = FlxColor.RED;'</span>)</span> - 简单的 HScript 代码，让玩家变红。</li>
+				<li class="exampleitem"><span class="methodexample">runHaxeCode(<span class="haxecode">'game.boyfriend.scale.y = myValue;'</span>, {myValue = 1.5})</span> - 把 "myValue" 带入 Haxe 代码，并用它改变玩家的 Scale Y。</li>
+			</ul>
+			<p style="color: gray">注意：不要每一帧都使用 "runHaxeCode"！相反，把你的代码放进函数里，并在至少运行一次 runHaxeCode 后用 <a href="#runHaxeFunction">"runHaxeFunction"</a> 调用它们。</p>
+			<hr>
+
+			<h2 id="runHaxeFunction">runHaxeFunction</h2>
+			<p class="methodbox">runHaxeFunction(<span class="variablemarkup">funcToRun</span>:String = null,
+				<span class="isoptional">?</span><span class="variablemarkup">funcArgs</span>:Array&lt;Dynamic&gt; = null):Dynamic</p>
+			<p>调用之前用 <a href="#runHaxeCode">"runHaxeCode"</a> 运行的代码中的某个函数。</p>
+			<ul>
+				<li><b><span class="variablemarkup">funcToRun</span></b> - 要运行的函数。</li>
+				<li><b><span class="variablemarkup">funcArgs</span>（可选）</b> - 包含函数参数的表。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">runHaxeFunction('myFunction', {1, 999})</span> - 会在 Haxe 代码中调用 <span class="methodexample">function myFunction(1, 999)</span>。</li>
+			</ul>
+
+			<h2 id="addHaxeLibrary">addHaxeLibrary</h2>
+			<p class="methodbox">addHaxeLibrary(<span class="variablemarkup">libName</span>:String,
+				<span class="isoptional">?</span><span class="variablemarkup">libPackage</span>:String = ''):Void</p>
+			<p>把一个 Haxe 类导入到 HScript 解释器。</p>
+			<ul>
+				<li><b><span class="variablemarkup">libName</span></b> - 类名。</li>
+				<li><b><span class="variablemarkup">libPackage</span>（可选）</b> - 类的包路径。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">addHaxeLibrary('StringTools')</span> - 导入 "StringTools" 类。</li>
+				<li class="exampleitem"><span class="methodexample">addHaxeLibrary('FlxMath', 'flixel.math')</span> - 导入 "flixel.math.FlxMath" 类。</li>
+			</ul>
+
+			<h2 id="close">close</h2>
+			<p class="methodbox">close():Bool</p>
+			<p>停止此脚本。</p>
+		</div>
+	</body>
+</html>

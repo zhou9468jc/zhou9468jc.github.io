@@ -1,0 +1,109 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - Save Data 函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>Save Data（存档数据）函数</h1>
+			<p><b>与存档数据（Save Data）操作相关的函数。</b></p>
+			<hr>
+			<h2 id="initSaveData">initSaveData</h2>
+			<p class="methodbox">initSaveData(<span class="variablemarkup">save</span>:String, <span class="isoptional">?</span><span class="variablemarkup">folder</span>:String = 'psychenginemods'):Void</p>
+			<p>初始化一个存档数据。</p>
+			<ul>
+				<li><b><span class="variablemarkup">save</span></b> - 存档数据名称，请使用唯一名称以避免被覆盖！</li>
+				<li><b><span class="variablemarkup">folder</span>（可选）</b> - "%appdata%/ShadowMario/PsychEngine/" 中的文件夹。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">initSaveData('my_mod_savedata')</span> - 初始化 "my_mod_savedata.sol"。</li>
+			</ul>
+			<p style="color: gray">注意：存档数据不会自动保存！请适度使用 <a href="#flushSaveData">"flushSaveData"</a> 来保存它。</p>
+			<hr>
+
+			<h2 id="flushSaveData">flushSaveData</h2>
+			<p class="methodbox">flushSaveData(<span class="variablemarkup">save</span>:String):Void</p>
+			<p>刷新（保存）存档数据，建议在 Lua 脚本的 "function onDestroy" 中调用，以避免任何更改丢失。</p>
+			<ul>
+				<li><b><span class="variablemarkup">save</span></b> - 存档数据名称，请使用唯一名称以避免被覆盖！</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">flushSaveData('my_mod_savedata')</span> - 保存 "my_mod_savedata.sol"。</li>
+			</ul>
+			<hr>
+
+			<h2 id="eraseSaveData">eraseSaveData</h2>
+			<p class="methodbox">eraseSaveData(<span class="variablemarkup">save</span>:String):Void</p>
+			<p>清除指定的存档文件。</p>
+			<ul>
+				<li><b><span class="variablemarkup">save</span></b> - 存档数据名称。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">eraseSaveData('my_mod_savedata')</span> - 清除 "my_mod_savedata.sol"。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getDataFromSave">getDataFromSave</h2>
+			<p class="methodbox">getDataFromSave(<span class="variablemarkup">save</span>:String, <span class="variablemarkup">field</span>:String, <span class="isoptional">?</span><span class="variablemarkup">defaultValue</span>:Dynamic = null):Dynamic</p>
+			<p>返回指定存档文件中的某个字段数据。</p>
+			<ul>
+				<li><b><span class="variablemarkup">save</span></b> - 存档数据名称。</li>
+				<li><b><span class="variablemarkup">field</span></b> - 要从已加载存档数据中获取的字段/属性。</li>
+				<li><b><span class="variablemarkup">defaultValue</span>（可选）</b> - 当存档数据中没有该字段时使用的默认值。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">getDataFromSave('my_mod_savedata', 'score', 0)</span> - 从 "my_mod_savedata.sol" 返回 "score"，如果缺失则使用 0。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setDataFromSave">setDataFromSave</h2>
+			<p class="methodbox">setDataFromSave(<span class="variablemarkup">save</span>:String, <span class="variablemarkup">field</span>:String, <span class="variablemarkup">defaultValue</span>:Dynamic):Void</p>
+			<p>将字段数据写入指定的存档文件。</p>
+			<ul>
+				<li><b><span class="variablemarkup">save</span></b> - 存档数据名称。</li>
+				<li><b><span class="variablemarkup">field</span></b> - 要写入已加载存档数据的字段/属性。</li>
+				<li><b><span class="variablemarkup">defaultValue</span>（可选）</b> - 当存档数据中没有该字段时使用的默认值。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setDataFromSave('my_mod_savedata', 'score', 1000)</span> - 将 "score" 保存到 "my_mod_savedata.sol"。</li>
+			</ul>
+		</div>
+	</body>
+</html>

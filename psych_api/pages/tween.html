@@ -1,0 +1,268 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - Tween 函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>Tween（补间）函数</h1>
+			<p><b>用于启动补间以产生视觉效果的函数。</b></p>
+			<hr>
+			<h2 id="startTween">startTween</h2>
+			<p class="methodbox">startTween(<span class="variablemarkup">twnTag</span>:String, <span class="variablemarkup">objTag</span>:String, <span class="variablemarkup">values</span>:Any, <span class="variablemarkup">duration</span>:Float, <span class="isoptional">?</span><span class="variablemarkup">options</span>:Any = null):String</p>
+			<p>启动一个复杂的补间，并在其结束时调用函数 "onTweenCompleted"。
+			<br>返回格式化的补间标签。</p>
+			<ul>
+				<li><b><span class="variablemarkup">twnTag</span></b> - 供 "onTweenCompleted" 函数使用的补间标签，它应当唯一，否则会覆盖之前同名标签的补间。</li>
+				<li><b><span class="variablemarkup">objTag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">values</span></b> - 一个表，包含要改变的属性及其在补间结束时的目标值。</li>
+				<li><b><span class="variablemarkup">duration</span></b> - 补间时长。</li>
+				<li><b><span class="variablemarkup">options</span>（可选）</b> - 补间选项，这是一个包含所有可选值的表："type"、"ease"、"startDelay"、"loopDelay"、"onUpdate"、"onStart"、"onComplete"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">startTween('someBFtween', 'boyfriend.scale', {x = 1.5, y = 1.5}, 0.5, {ease = 'sineOut'})</span> - 为玩家的缩放（Scale）启动一个补间。</li>
+				<li class="exampleitem"><span class="methodexample">startTween('mySpriteTween', 'mySprite', {x = 1000, y = 500}, 0.5, {ease = 'quadOut', onComplete = 'myTween'})</span> - 为 "mySprite" Lua 精灵的位置启动一个补间，并在完成时调用 <span class="methodexample">function myTween('mySpriteTween', 'mySprite')</span>。</li>
+			</ul>
+			<p style="color: gray">注意：为了优化，如果你只改变一个值，尽可能使用其他补间函数。</p>
+			<hr>
+
+			<h2 id="doTweenX">doTweenX</h2>
+			<p class="methodbox">doTweenX(<span class="variablemarkup">twnTag</span>:String, <span class="variablemarkup">objTag</span>:String, <span class="variablemarkup">value</span>:Dynamic, <span class="variablemarkup">duration</span>:Float, <span class="isoptional">?</span><span class="variablemarkup">ease</span>:String = 'linear'):String</p>
+			<p>启动一个简单补间来改变精灵的 X，并在其结束时调用函数 "onTweenCompleted"。
+			<br>返回格式化的补间标签。</p>
+			<ul>
+				<li><b><span class="variablemarkup">twnTag</span></b> - 供 "onTweenCompleted" 函数使用的补间标签，它应当唯一，否则会覆盖之前同名标签的补间。</li>
+				<li><b><span class="variablemarkup">objTag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 补间结束时的目标值。</li>
+				<li><b><span class="variablemarkup">duration</span></b> - 补间时长。</li>
+				<li><b><span class="variablemarkup">ease</span>（可选）</b> - <a href="https://api.haxeflixel.com/flixel/tweens/FlxEase.html">补间缓动</a>，默认为 "linear"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">doTweenX('mySpriteTween', 'mySprite', 1000, 0.5, 'quadOut')</span> - 为 "mySprite" Lua 精灵的 X 位置启动一个补间。</li>
+			</ul>
+			<hr>
+
+			<h2 id="doTweenY">doTweenY</h2>
+			<p class="methodbox">doTweenY(<span class="variablemarkup">twnTag</span>:String, <span class="variablemarkup">objTag</span>:String, <span class="variablemarkup">value</span>:Dynamic, <span class="variablemarkup">duration</span>:Float, <span class="isoptional">?</span><span class="variablemarkup">ease</span>:String = 'linear'):String</p>
+			<p>启动一个简单补间来改变精灵的 Y，并在其结束时调用函数 "onTweenCompleted"。
+			<br>返回格式化的补间标签。</p>
+			<ul>
+				<li><b><span class="variablemarkup">twnTag</span></b> - 供 "onTweenCompleted" 函数使用的补间标签，它应当唯一，否则会覆盖之前同名标签的补间。</li>
+				<li><b><span class="variablemarkup">objTag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 补间结束时的目标值。</li>
+				<li><b><span class="variablemarkup">duration</span></b> - 补间时长。</li>
+				<li><b><span class="variablemarkup">ease</span>（可选）</b> - <a href="https://api.haxeflixel.com/flixel/tweens/FlxEase.html">补间缓动</a>，默认为 "linear"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">doTweenY('mySpriteTween', 'mySprite', 500, 0.5, 'quadOut')</span> - 为 "mySprite" Lua 精灵的 Y 位置启动一个补间。</li>
+			</ul>
+			<hr>
+
+			<h2 id="doTweenAngle">doTweenAngle</h2>
+			<p class="methodbox">doTweenAngle(<span class="variablemarkup">twnTag</span>:String, <span class="variablemarkup">objTag</span>:String, <span class="variablemarkup">value</span>:Dynamic, <span class="variablemarkup">duration</span>:Float, <span class="isoptional">?</span><span class="variablemarkup">ease</span>:String = 'linear'):String</p>
+			<p>启动一个简单补间来改变精灵的角度（Angle），并在其结束时调用函数 "onTweenCompleted"。
+			<br>返回格式化的补间标签。</p>
+			<ul>
+				<li><b><span class="variablemarkup">twnTag</span></b> - 供 "onTweenCompleted" 函数使用的补间标签，它应当唯一，否则会覆盖之前同名标签的补间。</li>
+				<li><b><span class="variablemarkup">objTag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 补间结束时的目标值。</li>
+				<li><b><span class="variablemarkup">duration</span></b> - 补间时长。</li>
+				<li><b><span class="variablemarkup">ease</span>（可选）</b> - <a href="https://api.haxeflixel.com/flixel/tweens/FlxEase.html">补间缓动</a>，默认为 "linear"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">doTweenAngle('mySpriteTween', 'mySprite', 90, 0.5, 'quadOut')</span> - 为 "mySprite" Lua 精灵的角度启动一个补间，将其设为 90°。</li>
+			</ul>
+			<hr>
+
+			<h2 id="doTweenAlpha">doTweenAlpha</h2>
+			<p class="methodbox">doTweenAlpha(<span class="variablemarkup">twnTag</span>:String, <span class="variablemarkup">objTag</span>:String, <span class="variablemarkup">value</span>:Dynamic, <span class="variablemarkup">duration</span>:Float, <span class="isoptional">?</span><span class="variablemarkup">ease</span>:String = 'linear'):String</p>
+			<p>启动一个简单补间来改变精灵的透明度（Alpha），并在其结束时调用函数 "onTweenCompleted"。
+			<br>返回格式化的补间标签。</p>
+			<ul>
+				<li><b><span class="variablemarkup">twnTag</span></b> - 供 "onTweenCompleted" 函数使用的补间标签，它应当唯一，否则会覆盖之前同名标签的补间。</li>
+				<li><b><span class="variablemarkup">objTag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 补间结束时的目标值，范围从 0 到 1。</li>
+				<li><b><span class="variablemarkup">duration</span></b> - 补间时长。</li>
+				<li><b><span class="variablemarkup">ease</span>（可选）</b> - <a href="https://api.haxeflixel.com/flixel/tweens/FlxEase.html">补间缓动</a>，默认为 "linear"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">doTweenAlpha('mySpriteTween', 'mySprite', 0.25, 0.5, 'quadOut')</span> - 为 "mySprite" Lua 精灵的透明度启动一个补间。</li>
+			</ul>
+			<hr>
+
+			<h2 id="doTweenColor">doTweenColor</h2>
+			<p class="methodbox">doTweenColor(<span class="variablemarkup">twnTag</span>:String, <span class="variablemarkup">objTag</span>:String, <span class="variablemarkup">targetColor</span>:String, <span class="variablemarkup">duration</span>:Float, <span class="isoptional">?</span><span class="variablemarkup">ease</span>:String = 'linear'):String</p>
+			<p>启动一个简单补间来改变精灵的颜色，并在其结束时调用函数 "onTweenCompleted"。
+			<br>返回格式化的补间标签。</p>
+			<ul>
+				<li><b><span class="variablemarkup">twnTag</span></b> - 供 "onTweenCompleted" 函数使用的补间标签，它应当唯一，否则会覆盖之前同名标签的补间。</li>
+				<li><b><span class="variablemarkup">objTag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">targetColor</span></b> - 颜色十六进制字符串或<a href="https://api.haxeflixel.com/flixel/util/FlxColor.html">颜色名称</a>。</li>
+				<li><b><span class="variablemarkup">duration</span></b> - 补间时长。</li>
+				<li><b><span class="variablemarkup">ease</span>（可选）</b> - <a href="https://api.haxeflixel.com/flixel/tweens/FlxEase.html">补间缓动</a>，默认为 "linear"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">doTweenColor('mySpriteTween', 'mySprite', 'FF0000', 0.5, 'sineOut')</span> - 为 "mySprite" Lua 精灵启动一个补间，让它变红。</li>
+				<li class="exampleitem"><span class="methodexample">doTweenColor('mySpriteTween', 'mySprite', 'blue', 0.5, 'sineOut')</span> - 为 "mySprite" Lua 精灵启动一个补间，让它变蓝。</li>
+			</ul>
+			<hr>
+
+			<h2 id="doTweenZoom">doTweenZoom</h2>
+			<p class="methodbox">doTweenZoom(<span class="variablemarkup">twnTag</span>:String, <span class="variablemarkup">camera</span>:String, <span class="variablemarkup">value</span>:Dynamic, <span class="variablemarkup">duration</span>:Float, <span class="isoptional">?</span><span class="variablemarkup">ease</span>:String = 'linear'):String</p>
+			<p>启动一个简单补间来改变摄像机的缩放（Zoom），并在其结束时调用函数 "onTweenCompleted"。
+			<br>返回格式化的补间标签。</p>
+			<ul>
+				<li><b><span class="variablemarkup">twnTag</span></b> - 供 "onTweenCompleted" 函数使用的补间标签，它应当唯一，否则会覆盖之前同名标签的补间。</li>
+				<li><b><span class="variablemarkup">camera</span></b> - 可以是 "game"、"hud" 或 "other"。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 补间结束时的目标值。</li>
+				<li><b><span class="variablemarkup">duration</span></b> - 补间时长。</li>
+				<li><b><span class="variablemarkup">ease</span>（可选）</b> - <a href="https://api.haxeflixel.com/flixel/tweens/FlxEase.html">补间缓动</a>，默认为 "linear"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">doTweenZoom('testZoomTween', 'game', 1.5, 0.5, 'linear')</span></li>
+			</ul>
+			<p style="color: gray">注意：使用 "setProperty('camZooming', false)" 可禁用摄像机的自动拉近。</p>
+			<hr>
+
+			<h2 id="noteTweenX">noteTweenX</h2>
+			<p class="methodbox">noteTweenX(<span class="variablemarkup">twnTag</span>:String, <span class="variablemarkup">note</span>:Int, <span class="variablemarkup">value</span>:Dynamic, <span class="variablemarkup">duration</span>:Float, <span class="isoptional">?</span><span class="variablemarkup">ease</span>:String = 'linear'):String</p>
+			<p>启动一个简单补间来改变某个音符轨（Strum Note）的 X，并在其结束时调用函数 "onTweenCompleted"。
+			<br>返回格式化的补间标签。</p>
+			<ul>
+				<li><b><span class="variablemarkup">twnTag</span></b> - 供 "onTweenCompleted" 函数使用的补间标签，它应当唯一，否则会覆盖之前同名标签的补间。</li>
+				<li><b><span class="variablemarkup">note</span></b> - 音符轨 ID（0-3 = 对手方，4-7 = 玩家方）。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 补间结束时的目标值。</li>
+				<li><b><span class="variablemarkup">duration</span></b> - 补间时长。</li>
+				<li><b><span class="variablemarkup">ease</span>（可选）</b> - <a href="https://api.haxeflixel.com/flixel/tweens/FlxEase.html">补间缓动</a>，默认为 "linear"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">noteTweenX('mySpriteTween', 2, 600, 0.5, 'quadOut')</span> - 移动对手方的上音符。</li>
+				<li class="exampleitem"><span class="methodexample">noteTweenX('mySpriteTween', 7, 600, 0.5, 'quadOut')</span> - 移动玩家方的右音符。</li>
+			</ul>
+			<hr>
+
+			<h2 id="noteTweenY">noteTweenY</h2>
+			<p class="methodbox">noteTweenY(<span class="variablemarkup">twnTag</span>:String, <span class="variablemarkup">note</span>:Int, <span class="variablemarkup">value</span>:Dynamic, <span class="variablemarkup">duration</span>:Float, <span class="isoptional">?</span><span class="variablemarkup">ease</span>:String = 'linear'):String</p>
+			<p>启动一个简单补间来改变某个音符轨的 Y，并在其结束时调用函数 "onTweenCompleted"。
+			<br>返回格式化的补间标签。</p>
+			<ul>
+				<li><b><span class="variablemarkup">twnTag</span></b> - 供 "onTweenCompleted" 函数使用的补间标签，它应当唯一，否则会覆盖之前同名标签的补间。</li>
+				<li><b><span class="variablemarkup">note</span></b> - 音符轨 ID（0-3 = 对手方，4-7 = 玩家方）。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 补间结束时的目标值。</li>
+				<li><b><span class="variablemarkup">duration</span></b> - 补间时长。</li>
+				<li><b><span class="variablemarkup">ease</span>（可选）</b> - <a href="https://api.haxeflixel.com/flixel/tweens/FlxEase.html">补间缓动</a>，默认为 "linear"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">noteTweenY('mySpriteTween', 2, 300, 0.5, 'quadOut')</span> - 移动对手方的上音符。</li>
+				<li class="exampleitem"><span class="methodexample">noteTweenY('mySpriteTween', 7, 300, 0.5, 'quadOut')</span> - 移动玩家方的右音符。</li>
+			</ul>
+			<hr>
+
+			<h2 id="noteTweenAngle">noteTweenAngle</h2>
+			<p class="methodbox">noteTweenAngle(<span class="variablemarkup">twnTag</span>:String, <span class="variablemarkup">note</span>:Int, <span class="variablemarkup">value</span>:Dynamic, <span class="variablemarkup">duration</span>:Float, <span class="isoptional">?</span><span class="variablemarkup">ease</span>:String = 'linear'):String</p>
+			<p>启动一个简单补间来改变某个音符轨的角度，并在其结束时调用函数 "onTweenCompleted"。
+			<br>返回格式化的补间标签。</p>
+			<ul>
+				<li><b><span class="variablemarkup">twnTag</span></b> - 供 "onTweenCompleted" 函数使用的补间标签，它应当唯一，否则会覆盖之前同名标签的补间。</li>
+				<li><b><span class="variablemarkup">note</span></b> - 音符轨 ID（0-3 = 对手方，4-7 = 玩家方）。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 补间结束时的目标值。</li>
+				<li><b><span class="variablemarkup">duration</span></b> - 补间时长。</li>
+				<li><b><span class="variablemarkup">ease</span>（可选）</b> - <a href="https://api.haxeflixel.com/flixel/tweens/FlxEase.html">补间缓动</a>，默认为 "linear"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">noteTweenAngle('mySpriteTween', 2, 90, 0.5, 'quadOut')</span> - 移动对手方的上音符。</li>
+				<li class="exampleitem"><span class="methodexample">noteTweenAngle('mySpriteTween', 7, 150, 0.5, 'quadOut')</span> - 移动玩家方的右音符。</li>
+			</ul>
+			<hr>
+
+			<h2 id="noteTweenAlpha">noteTweenAlpha</h2>
+			<p class="methodbox">noteTweenAlpha(<span class="variablemarkup">twnTag</span>:String, <span class="variablemarkup">note</span>:Int, <span class="variablemarkup">value</span>:Dynamic, <span class="variablemarkup">duration</span>:Float, <span class="isoptional">?</span><span class="variablemarkup">ease</span>:String = 'linear'):String</p>
+			<p>启动一个简单补间来改变某个音符轨的透明度，并在其结束时调用函数 "onTweenCompleted"。
+			<br>返回格式化的补间标签。</p>
+			<ul>
+				<li><b><span class="variablemarkup">twnTag</span></b> - 供 "onTweenCompleted" 函数使用的补间标签，它应当唯一，否则会覆盖之前同名标签的补间。</li>
+				<li><b><span class="variablemarkup">note</span></b> - 音符轨 ID（0-3 = 对手方，4-7 = 玩家方）。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 补间结束时的目标值，范围从 0 到 1。</li>
+				<li><b><span class="variablemarkup">duration</span></b> - 补间时长。</li>
+				<li><b><span class="variablemarkup">ease</span>（可选）</b> - <a href="https://api.haxeflixel.com/flixel/tweens/FlxEase.html">补间缓动</a>，默认为 "linear"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">noteTweenAlpha('mySpriteTween', 2, 0.25, 0.5, 'quadOut')</span> - 降低对手方上音符的不透明度。</li>
+				<li class="exampleitem"><span class="methodexample">noteTweenAlpha('mySpriteTween', 7, 0.25, 0.5, 'quadOut')</span> - 降低玩家方右音符的不透明度。</li>
+			</ul>
+			<hr>
+
+			<h2 id="noteTweenDirection">noteTweenDirection</h2>
+			<p class="methodbox">noteTweenDirection(<span class="variablemarkup">twnTag</span>:String, <span class="variablemarkup">note</span>:Int, <span class="variablemarkup">value</span>:Dynamic, <span class="variablemarkup">duration</span>:Float, <span class="isoptional">?</span><span class="variablemarkup">ease</span>:String = 'linear'):String</p>
+			<p>启动一个简单补间来改变某个音符轨的方向（Direction），并在其结束时调用函数 "onTweenCompleted"。
+			<br>返回格式化的补间标签。</p>
+			<ul>
+				<li><b><span class="variablemarkup">twnTag</span></b> - 供 "onTweenCompleted" 函数使用的补间标签，它应当唯一，否则会覆盖之前同名标签的补间。</li>
+				<li><b><span class="variablemarkup">note</span></b> - 音符轨 ID（0-3 = 对手方，4-7 = 玩家方）。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 补间结束时的目标值，单位为度。</li>
+				<li><b><span class="variablemarkup">duration</span></b> - 补间时长。</li>
+				<li><b><span class="variablemarkup">ease</span>（可选）</b> - <a href="https://api.haxeflixel.com/flixel/tweens/FlxEase.html">补间缓动</a>，默认为 "linear"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">noteTweenDirection('mySpriteTween', 2, 180, 0.5, 'quadOut')</span> - 让音符从对手方的上音符侧向出现。</li>
+				<li class="exampleitem"><span class="methodexample">noteTweenDirection('mySpriteTween', 7, 0, 0.5, 'quadOut')</span> - 让音符从玩家方的右音符侧向出现。</li>
+			</ul>
+			<hr>
+
+			<h2 id="cancelTween">cancelTween</h2>
+			<p class="methodbox">cancelTween(<span class="variablemarkup">twnTag</span>:String):Void</p>
+			<p>取消一个用任意补间函数创建的补间。</p>
+			<ul>
+				<li><b><span class="variablemarkup">twnTag</span></b> - 补间标签。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">cancelTween('myTween')</span> - 取消用补间标签 "myTween" 创建的补间。</li>
+			</ul>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,215 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - 未分类函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>未分类（Uncategorized）函数</h1>
+			<p><b>没有专门为其设置分类的函数。</b></p>
+			<hr>
+			<h2 id="FlxColor">FlxColor</h2>
+			<p class="methodbox">FlxColor(<span class="variablemarkup">color</span>:String):Int</p>
+			<p>把一个颜色字符串/十六进制值转换为可在 <a href="reflection.html#setProperty">"setProperty"</a> 和其他函数中使用的整数值。</p>
+			<ul>
+				<li><b><span class="variablemarkup">color</span></b> - 颜色十六进制字符串或<a href="https://api.haxeflixel.com/flixel/util/FlxColor.html">颜色名称</a>。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">FlxColor('BLUE')</span> - 返回蓝色。</li>
+				<li class="exampleitem"><span class="methodexample">FlxColor('#FFFF0000')</span> - 通过 ARGB 格式的十六进制值返回红色，注意它以 "#" 开头。</li>
+			</ul>
+			<hr>
+			<h2 id="getColorFromName">getColorFromName</h2>
+			<p class="methodbox">getColorFromName(<span class="variablemarkup">color</span>:String):Int</p>
+			<p>与 <a href="#FlxColor">FlxColor</a> 功能和使用方式完全相同。</p>
+			<ul>
+				<li><b><span class="variablemarkup">color</span></b> - 颜色十六进制字符串或<a href="https://api.haxeflixel.com/flixel/util/FlxColor.html">颜色名称</a>。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getColorFromString">getColorFromString</h2>
+			<p class="methodbox">getColorFromString(<span class="variablemarkup">color</span>:String):Int</p>
+			<p>与 <a href="#FlxColor">FlxColor</a> 功能和使用方式完全相同。</p>
+			<ul>
+				<li><b><span class="variablemarkup">color</span></b> - 颜色十六进制字符串或<a href="https://api.haxeflixel.com/flixel/util/FlxColor.html">颜色名称</a>。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getColorFromHex">getColorFromHex</h2>
+			<p class="methodbox">getColorFromHex(<span class="variablemarkup">color</span>:String):Int</p>
+			<p>把一个颜色十六进制值转换为可在 <a href="reflection.html#setProperty">"setProperty"</a> 和其他函数中使用的整数值。
+			<br>这与 <a href="#FlxColor">FlxColor</a> 不同，因为它不接受颜色名称，且不要求值前面加 "#"。</p>
+			<ul>
+				<li><b><span class="variablemarkup">color</span></b> - 颜色十六进制字符串或<a href="https://api.haxeflixel.com/flixel/util/FlxColor.html">颜色名称</a>。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">getColorFromHex('7F7F7F')</span> - 返回灰色。</li>
+				<li class="exampleitem"><span class="methodexample">getColorFromHex('FF0000')</span> - 返回红色。</li>
+			</ul>
+			<hr>
+
+			<h2 id="stringStartsWith">stringStartsWith</h2>
+			<p class="methodbox">stringStartsWith(<span class="variablemarkup">str</span>:String, <span class="variablemarkup">start</span>:String):Bool</p>
+			<p>Lua 中 <a href="https://api.haxe.org/StringTools.html#startsWith">StringTools.startsWith</a> 的快捷方式。</p>
+			<ul>
+				<li><b><span class="variablemarkup">str</span></b> - 被检查的字符串。</li>
+				<li><b><span class="variablemarkup">start</span></b> - 用于检查前一个值是否以其开头的字符串。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">stringStartsWith('Test', 'Te')</span> - "Test" 以 "Te" 开头，返回 true。</li>
+				<li class="exampleitem"><span class="methodexample">stringStartsWith('Test', 'A')</span> - "Test" 不以 "A" 开头，返回 false。</li>
+			</ul>
+			<hr>
+
+			<h2 id="stringEndsWith">stringEndsWith</h2>
+			<p class="methodbox">stringEndsWith(<span class="variablemarkup">str</span>:String, <span class="variablemarkup">end</span>:String):Bool</p>
+			<p>Lua 中 <a href="https://api.haxe.org/StringTools.html#endsWith">StringTools.endsWith</a> 的快捷方式。</p>
+			<ul>
+				<li><b><span class="variablemarkup">str</span></b> - 被检查的字符串。</li>
+				<li><b><span class="variablemarkup">end</span></b> - 用于检查前一个值是否以其结尾的字符串。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">stringEndsWith('Test', 'st')</span> - "Test" 以 "st" 结尾，返回 true。</li>
+				<li class="exampleitem"><span class="methodexample">stringEndsWith('Test', 'Z')</span> - "Test" 不以 "Z" 结尾，返回 false。</li>
+			</ul>
+			<hr>
+
+			<h2 id="stringSplit">stringSplit</h2>
+			<p class="methodbox">stringSplit(<span class="variablemarkup">str</span>:String, <span class="variablemarkup">split</span>:String):Array&lt;String&gt;</p>
+			<p>Lua 中 <a href="https://api.haxe.org/String.html#split">String.split</a> 的快捷方式。</p>
+			<ul>
+				<li><b><span class="variablemarkup">str</span></b> - 被检查的字符串。</li>
+				<li><b><span class="variablemarkup">split</span></b> - 字符串分隔符。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">stringSplit('A,B,C,D,E', ',')</span> - 通过逗号分隔字符串，返回如下表：<span class="methodexample">{'A', 'B', 'C', 'D', 'E'}</span></li>
+			</ul>
+			<hr>
+
+			<h2 id="stringTrim">stringTrim</h2>
+			<p class="methodbox">stringTrim(<span class="variablemarkup">str</span>:String):String</p>
+			<p>清除字符串开头和结尾的空格。
+			<br>Lua 中 <a href="https://api.haxe.org/StringTools.html#trim">StringTools.trim</a> 的快捷方式。</p>
+			<ul>
+				<li><b><span class="variablemarkup">str</span></b> - 被检查的字符串。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">stringTrim('&nbsp;&nbsp;&nbsp;Hello World!&nbsp;&nbsp;&nbsp;')</span> - 返回 "Hello World!"，注意单词之间的空格没有被移除。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getRandomBool">getRandomBool</h2>
+			<p class="methodbox">getRandomBool(<span class="isoptional">?</span><span class="variablemarkup">chance</span>:Float = 50):Bool</p>
+			<p>返回 "true" 或 "false" 的随机数生成器。</p>
+			<ul>
+				<li><b><span class="variablemarkup">chance</span></b> - 范围从 0 到 100。默认为 50%。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">getRandomBool(75)</span> - 有 75% 的几率为 true。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getRandomInt">getRandomInt</h2>
+			<p class="methodbox">getRandomInt(<span class="variablemarkup">min</span>:Int,
+				<span class="isoptional">?</span><span class="variablemarkup">max</span>:Int = <a href="https://api.haxeflixel.com/flixel/math/FlxMath.html#MAX_VALUE_INT">FlxMath.MAX_VALUE_INT</a>,
+				<span class="isoptional">?</span><span class="variablemarkup">exclude</span>:String = ''):Int</p>
+			<p>返回整数值的随机数生成器。</p>
+			<ul>
+				<li><b><span class="variablemarkup">min</span></b> - 随机化的最小数。</li>
+				<li><b><span class="variablemarkup">max</span>（可选）</b> - 随机化的最大数。</li>
+				<li><b><span class="variablemarkup">exclude</span>（可选）</b> - 随机化排除项，用逗号分隔。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">getRandomInt(1, 5)</span> - 在 1 到 5 之间随机选一个数。</li>
+				<li class="exampleitem"><span class="methodexample">getRandomInt(1, 8, <span class="haxecode">'3, 4'</span>)</span> - 在 1 到 8 之间随机选一个数，但不包含 <b>3</b> 或 <b>4</b>。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getRandomFloat">getRandomFloat</h2>
+			<p class="methodbox">getRandomFloat(<span class="variablemarkup">min</span>:Float,
+				<span class="isoptional">?</span><span class="variablemarkup">max</span>:Float = 1,
+				<span class="isoptional">?</span><span class="variablemarkup">exclude</span>:String = ''):Float</p>
+			<p>返回浮点数值的随机数生成器。</p>
+			<ul>
+				<li><b><span class="variablemarkup">min</span></b> - 随机化的最小数。</li>
+				<li><b><span class="variablemarkup">max</span>（可选）</b> - 随机化的最大数。</li>
+				<li><b><span class="variablemarkup">exclude</span>（可选）</b> - 随机化排除项，用逗号分隔。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">getRandomFloat(-45, 45)</span> - 在 -45 和 45 之间随机选一个数。</li>
+				<li class="exampleitem"><span class="methodexample">getRandomFloat(-1.5, 1.5, <span class="haxecode">'0'</span>)</span> - 在 -1.5 和 1.5 之间随机选一个数，但不包含 <b>0</b>。</li>
+			</ul>
+			<hr>
+
+			<h2 id="debugPrint">debugPrint</h2>
+			<p class="methodbox">debugPrint(<span class="variablemarkup">text</span>:Dynamic,
+				<span class="isoptional">?</span><span class="variablemarkup">color</span>:String = 'WHITE'):Void</p>
+			<p>在屏幕左上角显示一段可着色的文本，5 秒后淡出，用于快速调试。</p>
+			<ul>
+				<li><b><span class="variablemarkup">text</span></b> - 要显示的文本。</li>
+				<li><b><span class="variablemarkup">color</span>（可选）</b> - 颜色十六进制字符串或<a href="https://api.haxeflixel.com/flixel/util/FlxColor.html">颜色名称</a>。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">debugPrint('Hello World!')</span> - 在屏幕左上角显示 "Hello World!"。</li>
+				<li class="exampleitem"><span class="methodexample">debugPrint('ERROR MESSAGE: Boo!', 'FF0000')</span> - 在屏幕左上角显示红色文本。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getModSetting">getModSetting</h2>
+			<p class="methodbox">getModSetting(<span class="variablemarkup">saveTag</span>:String, <span class="isoptional">?</span><span class="variablemarkup">modName</span>:String = null):Dynamic</p>
+			<p>从配置正确的 "settings.json" 返回某个 Mod 设置的已保存值。</p>
+			<ul>
+				<li><b><span class="variablemarkup">saveTag</span></b> - 在 settings.json 中，这是你的自定义设置里的 "save" 键。</li>
+				<li><b><span class="variablemarkup">modName</span>（可选）</b> - 授予访问另一个 Mod 设置的权限，设为 null 以使用此 Lua 脚本所属的 Mod。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">getModSetting('testbool')</span> - 返回 "testbool" 设置的值，这是一个布尔值，返回 true 或 false。</li>
+				<li class="exampleitem"><span class="methodexample">getModSetting('testnumber')</span> - 返回 "testnumber" 设置的值，这是一个整数，返回一个数字。</li>
+				<li class="exampleitem"><span class="methodexample">getModSetting('testkey')</span> - 返回 "testkey" 的按键，这是一个包含手柄和键盘输入的表值，<a href="https://drive.google.com/file/d/1cdT9zqzuAA72xWIA26XRFS_ujlrVOLE-/view?usp=sharing">查看此代码片段以正确使用它</a>。</li>
+			</ul>
+		</div>
+	</body>
+</html>

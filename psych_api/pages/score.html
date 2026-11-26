@@ -1,0 +1,144 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - Score 函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>Score（分数）函数</h1>
+			<p><b>用于创建自定义 HUD 的函数。</b></p>
+			<hr>
+			<h2 id="addScore">addScore</h2>
+			<p class="methodbox">addScore(<span class="variablemarkup">value</span>:Int):Void</p>
+			<p>增加分数。</p>
+			<ul>
+				<li><b><span class="variablemarkup">value</span></b> - 要增加的量。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setScore">setScore</h2>
+			<p class="methodbox">setScore(<span class="variablemarkup">value</span>:Int):Void</p>
+			<p>设置分数。</p>
+			<ul>
+				<li><b><span class="variablemarkup">value</span></b> - 新分数。</li>
+			</ul>
+			<hr>
+
+			<h2 id="addMisses">addMisses</h2>
+			<p class="methodbox">addMisses(<span class="variablemarkup">value</span>:Int):Void</p>
+			<p>增加 Miss（失误）数。</p>
+			<ul>
+				<li><b><span class="variablemarkup">value</span></b> - 要增加的量。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setMisses">setMisses</h2>
+			<p class="methodbox">setMisses(<span class="variablemarkup">value</span>:Int):Void</p>
+			<p>设置 Miss（失误）数。</p>
+			<ul>
+				<li><b><span class="variablemarkup">value</span></b> - 新失误数。</li>
+			</ul>
+			<hr>
+
+			<h2 id="addHits">addHits</h2>
+			<p class="methodbox">addHits(<span class="variablemarkup">value</span>:Int):Void</p>
+			<p>增加 Hit（命中）数。</p>
+			<ul>
+				<li><b><span class="variablemarkup">value</span></b> - 要增加的量。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setHits">setHits</h2>
+			<p class="methodbox">setHits(<span class="variablemarkup">value</span>:Int):Void</p>
+			<p>设置 Hit（命中）数。</p>
+			<ul>
+				<li><b><span class="variablemarkup">value</span></b> - 新命中数。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getHealth">getHealth</h2>
+			<p class="methodbox">Usage: <b>getHealth()</b></p>
+			<p>返回当前血量，最大为 2（即 100% 血量）。</p>
+			<hr>
+
+			<h2 id="addHealth">addHealth</h2>
+			<p class="methodbox">addHealth(<span class="variablemarkup">value</span>:Float):Void</p>
+			<p>增加血量。</p>
+			<ul>
+				<li><b><span class="variablemarkup">value</span></b> - 要增加的量。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setHealth">setHealth</h2>
+			<p class="methodbox">setHealth(<span class="isoptional">?</span><span class="variablemarkup">value</span>:Float = 1):Void</p>
+			<p>设置血量。</p>
+			<ul>
+				<li><b><span class="variablemarkup">value</span></b> - 新血量，0 会让你死亡，2 为满血。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setRatingPercent">setRatingPercent</h2>
+			<p class="methodbox">setRatingPercent(<span class="variablemarkup">value</span>:Float):Void</p>
+			<p>修改评级百分比（Rating Percentage）。</p>
+			<ul>
+				<li><b><span class="variablemarkup">value</span></b> - 设置评级百分比（通常范围是 0 到 1）。</li>
+			</ul>
+			<p style="color: gray">注意：出于优化考虑，修改后你需要调用 <a href="#updateScoreText">updateScoreText()</a>。</p>
+			<hr>
+
+			<h2 id="setRatingName">setRatingName</h2>
+			<p class="methodbox">setRatingName(<span class="variablemarkup">value</span>:String):Void</p>
+			<p>修改评级名称（Good、Meh、Shit 等）。</p>
+			<ul>
+				<li><b><span class="variablemarkup">value</span></b> - 设置评级名称。</li>
+			</ul>
+			<p style="color: gray">注意：出于优化考虑，修改后你需要调用 <a href="#updateScoreText">updateScoreText()</a>。</p>
+			<hr>
+
+			<h2 id="setRatingFC">setRatingFC</h2>
+			<p class="methodbox">setRatingFC(<span class="variablemarkup">value</span>:String):Void</p>
+			<p>修改评级 FC（Clear、SDCB、FC、GFC、SFC）。</p>
+			<ul>
+				<li><b><span class="variablemarkup">value</span></b> - 设置评级 FC 字符串。</li>
+			</ul>
+			<p style="color: gray">注意：出于优化考虑，修改后你需要调用 <a href="#updateScoreText">updateScoreText()</a>。</p>
+			<hr>
+
+			<h2 id="updateScoreText">updateScoreText</h2>
+			<p class="methodbox">Usage: <b>updateScoreText()</b></p>
+			<p>更新显示的计分文本。</p>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,230 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - Shaders 函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>Shaders（着色器）函数</h1>
+			<p><b>用于为精灵添加着色器并修改其属性的函数。</b></p>
+			<hr>
+			<h2 id="initLuaShader">initLuaShader</h2>
+			<p class="methodbox">initLuaShader(<span class="variablemarkup">name</span>:String):Bool</p>
+			<p>预加载 "shaders/" 文件夹中的 .vert/.frag 着色器，对高强度着色器可能有用，但通常并不需要。
+			<br>操作成功则返回 "true"。</p>
+			<ul>
+				<li><b><span class="variablemarkup">name</span></b> - 着色器 .vert/.frag 名称，不要包含扩展名！</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">initLuaShader('pixelate')</span> - 预加载 "mods/My-Mod/shaders/pixelate.frag"。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="setSpriteShader">setSpriteShader</h2>
+			<p class="methodbox">setSpriteShader(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">shaderName</span>:String):Bool</p>
+			<p>将精灵的着色器设置为 "shaders/" 文件夹内的 .frag/.vert 文件。
+			<br>操作成功则返回 "true"。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">shaderName</span></b> - 着色器 .vert/.frag 名称，不要包含扩展名！</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setSpriteShader('mySprite', 'pixelate')</span> - 让标签为 "mySprite" 的 Lua 精灵使用 "mods/My-Mod/shaders/pixelate.frag" 着色器。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="removeSpriteShader">removeSpriteShader</h2>
+			<p class="methodbox">removeSpriteShader(<span class="variablemarkup">tag</span>:String):Bool</p>
+			<p>移除精灵的着色器。
+			<br>操作成功则返回 "true"。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">removeSpriteShader('mySprite')</span> - 从标签为 "mySprite" 的 Lua 精灵上移除着色器。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="getShaderBool">getShaderBool</h2>
+			<p class="methodbox">getShaderBool(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">prop</span>:String):Bool</p>
+			<p>返回 "uniform bool" 着色器变量的值。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">prop</span></b> - Uniform 变量名。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">getShaderBool('mySprite', 'iVar')</span> - 从名为 "mySprite" 的 Lua 精灵返回名为 "iVar" 的 uniform 变量的值。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getShaderBoolArray">getShaderBoolArray</h2>
+			<p class="methodbox">getShaderBoolArray(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">prop</span>:String):Array&lt;Bool&gt;</p>
+			<p>返回 "uniform bool" 着色器变量的数组值。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">prop</span></b> - Uniform 变量名。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="getShaderInt">getShaderInt</h2>
+			<p class="methodbox">getShaderInt(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">prop</span>:String):Int</p>
+			<p>返回 "uniform int" 着色器变量的值。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">prop</span></b> - Uniform 变量名。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getShaderIntArray">getShaderIntArray</h2>
+			<p class="methodbox">getShaderIntArray(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">prop</span>:String):Array&lt;Int&gt;</p>
+			<p>返回 "uniform int" 着色器变量的数组值。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">prop</span></b> - Uniform 变量名。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="getShaderFloat">getShaderFloat</h2>
+			<p class="methodbox">getShaderFloat(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">prop</span>:String):Float</p>
+			<p>返回 "uniform float" 着色器变量的值。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">prop</span></b> - Uniform 变量名。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getShaderFloatArray">getShaderFloatArray</h2>
+			<p class="methodbox">getShaderFloatArray(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">prop</span>:String):Array&lt;Float&gt;</p>
+			<p>返回 "uniform float"、"uniform vec2"、"uniform vec3" 或 "uniform vec4" 着色器变量的数组值。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">prop</span></b> - Uniform 变量名。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="setShaderBool">setShaderBool</h2>
+			<p class="methodbox">setShaderBool(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">prop</span>:String, <span class="variablemarkup">value</span>:Bool):Bool</p>
+			<p>设置 "uniform bool" 着色器变量的值。
+			<br>操作成功则返回 "true"。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">prop</span></b> - Uniform 变量名。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 要设置的值。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setShaderBool('mySprite', 'iVar', true)</span> - 将名为 "mySprite" 的 Lua 精灵中名为 "iVar" 的 uniform 变量的值设为 "true"。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setShaderBoolArray">setShaderBoolArray</h2>
+			<p class="methodbox">setShaderBoolArray(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">prop</span>:String, <span class="variablemarkup">value</span>:Array&lt;Bool&gt;):Bool</p>
+			<p>设置 "uniform bool" 着色器变量的数组值。
+			<br>操作成功则返回 "true"。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">prop</span></b> - Uniform 变量名。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 要设置的值。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setShaderBoolArray('mySprite', 'iVar', {true, false, true})</span> - 将名为 "mySprite" 的 Lua 精灵中名为 "iVar" 的 uniform 变量的值设为 "[true, false, true]" 数组。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="setShaderInt">setShaderInt</h2>
+			<p class="methodbox">setShaderInt(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">prop</span>:String, <span class="variablemarkup">value</span>:Int):Bool</p>
+			<p>设置 "uniform int" 着色器变量的值。
+			<br>操作成功则返回 "true"。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">prop</span></b> - Uniform 变量名。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 要设置的值。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setShaderIntArray">setShaderIntArray</h2>
+			<p class="methodbox">setShaderIntArray(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">prop</span>:String, <span class="variablemarkup">value</span>:Array&lt;Int&gt;):Bool</p>
+			<p>设置 "uniform int" 着色器变量的数组值。
+			<br>操作成功则返回 "true"。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">prop</span></b> - Uniform 变量名。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 要设置的值。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="setShaderFloat">setShaderFloat</h2>
+			<p class="methodbox">setShaderFloat(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">prop</span>:String, <span class="variablemarkup">value</span>:Float):Bool</p>
+			<p>设置 "uniform float" 着色器变量的值。
+			<br>操作成功则返回 "true"。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">prop</span></b> - Uniform 变量名。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 要设置的值。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setShaderFloatArray">setShaderFloatArray</h2>
+			<p class="methodbox">setShaderFloatArray(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">prop</span>:String, <span class="variablemarkup">value</span>:Array&lt;Float&gt;):Bool</p>
+			<p>设置 "uniform float"、"uniform vec2"、"uniform vec3" 或 "uniform vec4" 着色器变量的数组值。
+			<br>操作成功则返回 "true"。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">prop</span></b> - Uniform 变量名。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 要设置的值。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="setShaderSampler2D">setShaderSampler2D</h2>
+			<p class="methodbox">setShaderSampler2D(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">prop</span>:String, <span class="variablemarkup">bitmapPath</span>:Float):Bool</p>
+			<p>将一个位图（Bitmap）导入到 "uniform sampler2D" 着色器变量。
+			<br>操作成功则返回 "true"。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">prop</span></b> - Uniform 变量名。</li>
+				<li><b><span class="variablemarkup">bitmapPath</span></b> - 图像路径，不要包含扩展名！</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setShaderBool('mySprite', 'iVar', 'myImage')</span> - 将 "mods/My-Mod/images/myImage.png" 导入到 Sampler2D 变量。</li>
+			</ul>
+		</div>
+	</body>
+</html>

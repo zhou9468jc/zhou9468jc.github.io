@@ -1,0 +1,118 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - Achievements 函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>Achievements（成就）函数</h1>
+			<p><b>用于制作软编码（softcoded）成就的函数。</b></p>
+			<hr>
+			<h2 id="getAchievementScore">getAchievementScore</h2>
+			<p class="methodbox">getAchievementScore(<span class="variablemarkup">name</span>:String):Float</p>
+			<p>返回带计数器的成就（如 "Roadkill Enthusiast"）的分数。
+			<br>如果找不到该成就，返回 -1 并抛出错误。</p>
+			<ul>
+				<li><b><span class="variablemarkup">name</span></b> - 成就内部名称。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">getAchievementScore('roadkill_enthusiast')</span> - 返回 "Roadkill Enthusiast" 的当前分数。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="setAchievementScore">setAchievementScore</h2>
+			<p class="methodbox">setAchievementScore(<span class="variablemarkup">name</span>:String, <span class="isoptional">?</span><span class="variablemarkup">value</span>:Float = 0, <span class="isoptional">?</span><span class="variablemarkup">saveIfNotUnlocked</span>:Bool = true):Float</p>
+			<p>设置带计数器的成就（如 "Roadkill Enthusiast"）的分数，并返回其新值。
+			<br>如果找不到该成就，返回 -1 并抛出错误。</p>
+			<ul>
+				<li><b><span class="variablemarkup">name</span></b> - 成就内部名称。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 要将分数设置成的值。</li>
+				<li><b><span class="variablemarkup">saveIfNotUnlocked</span></b> - 优化项，如果你经常改变分数，设为 false。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setAchievementScore('my_achievement_name', 25)</span> - 将 "my_achievement_name" 的当前分数设为 25 并保存，即使它没有解锁该成就。</li>
+				<li class="exampleitem"><span class="methodexample">setAchievementScore('my_achievement_name', 3, false)</span> - 将 "my_achievement_name" 的当前分数设为 3，并且只有在该分数解锁成就时才保存。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="addAchievementScore">addAchievementScore</h2>
+			<p class="methodbox">addAchievementScore(<span class="variablemarkup">name</span>:String, <span class="isoptional">?</span><span class="variablemarkup">value</span>:Float = 1, <span class="isoptional">?</span><span class="variablemarkup">saveIfNotUnlocked</span>:Bool = true):Float</p>
+			<p>增加带计数器的成就（如 "Roadkill Enthusiast"）的分数，并返回其新值。
+			<br>如果找不到该成就，返回 -1 并抛出错误。</p>
+			<ul>
+				<li><b><span class="variablemarkup">name</span></b> - 成就内部名称。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 要加到分数上的值。</li>
+				<li><b><span class="variablemarkup">saveIfNotUnlocked</span></b> - 优化项，如果你经常改变分数，设为 false。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">addAchievementScore('my_achievement_name')</span> - 将 "my_achievement_name" 的分数 +1 并保存，即使它没有解锁该成就。</li>
+				<li class="exampleitem"><span class="methodexample">addAchievementScore('my_achievement_name', 1, false)</span> - 将 "my_achievement_name" 的分数 +1，并且只有在该分数解锁成就时才保存。</li>
+			</ul>
+			<hr>
+
+			<h2 id="unlockAchievement">unlockAchievement</h2>
+			<p class="methodbox">unlockAchievement(<span class="variablemarkup">name</span>:String):String</p>
+			<p>解锁指定名称的成就并返回其名称，若已解锁则返回 null。
+			<br>如果成就不存在，抛出错误并返回 null。</p>
+			<ul>
+				<li><b><span class="variablemarkup">name</span></b> - 成就内部名称。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">unlockAchievement('my_achievement_name')</span> - 解锁 "my_achievement_name"。</li>
+			</ul>
+			<hr>
+
+			<h2 id="isAchievementUnlocked">isAchievementUnlocked</h2>
+			<p class="methodbox">isAchievementUnlocked(<span class="variablemarkup">name</span>:String):Dynamic</p>
+			<p>检查成就是否已解锁，并返回其对应的 true/false。
+			<br>如果成就不存在，返回 null 并抛出错误。</p>
+			<ul>
+				<li><b><span class="variablemarkup">name</span></b> - 成就内部名称。</li>
+			</ul>
+			<hr>
+
+			<h2 id="achievementExists">achievementExists</h2>
+			<p class="methodbox">achievementExists(<span class="variablemarkup">name</span>:String):Bool</p>
+			<p>检查成就是否存在，并返回其对应的 true/false。</p>
+			<ul>
+				<li><b><span class="variablemarkup">name</span></b> - 成就内部名称。</li>
+			</ul>
+		</div>
+	</body>
+</html>

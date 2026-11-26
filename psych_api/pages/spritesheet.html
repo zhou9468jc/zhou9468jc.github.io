@@ -1,0 +1,300 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - Spritesheet 函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>Spritesheet（精灵表）函数</h1>
+			<p><b>用于在屏幕上显示图像的函数。</b></p>
+			<hr>
+			<h2 id="makeLuaSprite">makeLuaSprite</h2>
+			<p class="methodbox">makeLuaSprite(<span class="variablemarkup">tag</span>:String,
+				<span class="isoptional">?</span><span class="variablemarkup">image</span>:String = null,
+				<span class="isoptional">?</span><span class="variablemarkup">x</span>:Float = 0,
+				<span class="isoptional">?</span><span class="variablemarkup">y</span>:Float = 0):Void</p>
+			<p>用指定图像创建一个 Lua 精灵，并以 "tag" 中输入的名称保存它。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 要保存的 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">image</span>（可选）</b> - 要显示的图像，不要包含扩展名！</li>
+				<li><b><span class="variablemarkup">x</span>（可选）</b> - 默认为 0。</li>
+				<li><b><span class="variablemarkup">y</span>（可选）</b> - 默认为 0。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">makeLuaSprite('mySprite', 'funkay')</span> - 创建标签为 "mySprite"、显示图像 <span class="methodexample">assets/shared/images/funkay.png</span> 的 Lua 精灵。</li>
+				<li class="exampleitem"><span class="methodexample">makeLuaSprite('mySprite', 'myStage/myImage')</span> - 创建标签为 "mySprite"、显示图像 <span class="methodexample">mods/My-Mod/images/myStage/myImage.png</span> 的 Lua 精灵。</li>
+			</ul>
+			<p style="color: gray">注意：你仍需要用 <a href="#addLuaSprite">addLuaSprite</a> 将 Lua 精灵添加到场景中，否则它不会显示。</p>
+			<hr>
+			
+			<h2 id="makeAnimatedLuaSprite">makeAnimatedLuaSprite</h2>
+			<p class="methodbox">makeAnimatedLuaSprite(<span class="variablemarkup">tag</span>:String,
+				<span class="isoptional">?</span><span class="variablemarkup">image</span>:String = null,
+				<span class="isoptional">?</span><span class="variablemarkup">x</span>:Float = 0,
+				<span class="isoptional">?</span><span class="variablemarkup">y</span>:Float = 0,
+				<span class="isoptional">?</span><span class="variablemarkup">spriteType</span>:String = 'auto'):Void
+			<p>用指定图像和 .XML/.JSON/.TXT 文件创建一个动画 Lua 精灵，并以 "tag" 中输入的名称保存它。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 要保存的 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">image</span>（可选）</b> - 要显示的图像，不要包含扩展名！</li>
+				<li><b><span class="variablemarkup">x</span>（可选）</b> - 默认为 0。</li>
+				<li><b><span class="variablemarkup">y</span>（可选）</b> - 默认为 0。</li>
+				<li><b><span class="variablemarkup">spriteType</span>（可选）</b> - 强制指定精灵表类型，可以是 "sparrow"（.XML）、"packer"（.TXT）或 "aseprite"（.JSON）。默认为 "auto"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">makeAnimatedLuaSprite('mySprite', 'logoBumpin')</span> - 创建标签为 "mySprite"、显示 <span class="methodexample">assets/shared/images/logoBumpin</span> 的 Lua 精灵，使用其 .PNG 和 .XML 文件。</li>
+				<li class="exampleitem"><span class="methodexample">makeAnimatedLuaSprite('mySprite', 'aseprite-test', 0, 0, 'aseprite')</span> - 创建标签为 "mySprite"、显示 <span class="methodexample">mods/My-Mod/images/aseprite-test</span> 的 Lua 精灵，使用其 .PNG 和 .JSON 文件。</li>
+			</ul>
+			<p style="color: gray">注意：你仍需要用 <a href="#addLuaSprite">addLuaSprite</a> 将 Lua 精灵添加到场景中，否则它不会显示。</p>
+			<p style="color: gray">注意 2：<a href="https://github.com/ShadowMario/FNF-PsychEngine/wiki/Export-and-Import-from-Aseprite">按这些说明从 Aseprite 正确导出</a>。</p>
+			<hr>
+
+			<h2 id="makeGraphic">makeGraphic</h2>
+			<p class="methodbox">makeGraphic(<span class="variablemarkup">tag</span>:String,
+				<span class="isoptional">?</span><span class="variablemarkup">width</span>:Int = 256,
+				<span class="isoptional">?</span><span class="variablemarkup">height</span>:Int = 256,
+				<span class="isoptional">?</span><span class="variablemarkup">color</span>:String = 'FFFFFF'):Void</p>
+			<p>为 Lua 精灵生成一个纯色方块作为图形。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">width</span></b> - 图形宽度（像素）。默认为 256。</li>
+				<li><b><span class="variablemarkup">height</span></b> - 图形高度（像素）。默认为 256。</li>
+				<li><b><span class="variablemarkup">color</span>（可选）</b> - 颜色十六进制字符串或<a href="https://api.haxeflixel.com/flixel/util/FlxColor.html">颜色名称</a>。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">makeGraphic('mySprite', 500, 500, 'FF0000')</span> - 将标签为 "mySprite" 的 Lua 精灵变成 500x500 的红色方块。</li>
+				<li class="exampleitem"><span class="methodexample">makeGraphic('mySprite', 1000, 200, 'green')</span> - 将标签为 "mySprite" 的 Lua 精灵变成 1000x200 的绿色方块。</li>
+			</ul>
+			<hr>
+
+			<h2 id="loadGraphic">loadGraphic</h2>
+			<p class="methodbox">loadGraphic(<span class="variablemarkup">tag</span>:String,
+				<span class="variablemarkup">image</span>:String = null,
+				<span class="isoptional">?</span><span class="variablemarkup">gridX</span>:Int = 0,
+				<span class="isoptional">?</span><span class="variablemarkup">gridY</span>:Int = 0):Void</p>
+			<p>向 Lua 精灵加载一张图像，这张图像可以按统一大小的网格分割成帧，不需要 .XML/.JSON/.TXT，可通过 <a href="#addAnimation">"addAnimation"</a> 用作动画。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">image</span></b> - 要显示的图像，不要包含扩展名！</li>
+				<li><b><span class="variablemarkup">gridX</span>（可选）</b> - 默认为 0。</li>
+				<li><b><span class="variablemarkup">gridY</span>（可选）</b> - 默认为 0。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">loadGraphic('mySprite', 'funkay')</span> - 将名为 "mySprite" 的 Lua 精灵的图形设为 <span class="methodexample">assets/shared/images/funkay.png</span>。</li>
+				<li class="exampleitem"><span class="methodexample">loadGraphic('mySprite', 'icons/icon-bf', 150, 150)</span> - 将 BF 的血量图标精灵以 150x150 网格加载到 Lua 精灵上。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="loadFrames">loadFrames</h2>
+			<p class="methodbox">loadFrames(<span class="variablemarkup">tag</span>:String,
+				<span class="variablemarkup">image</span>:String,
+				<span class="isoptional">?</span><span class="variablemarkup">spriteType</span>:String = 'auto'):Void
+			<p>向 Lua 精灵加载指定的图像和 .XML/.JSON/.TXT 文件。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">image</span></b> - 要显示的图像，不要包含扩展名！</li>
+				<li><b><span class="variablemarkup">spriteType</span>（可选）</b> - 强制指定精灵表类型，可以是 "sparrow"（.XML）、"packer"（.TXT）或 "aseprite"（.JSON）。默认为 "auto"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">loadFrames('mySprite', 'logoBumpin')</span> - 将 <span class="methodexample">assets/shared/images/logoBumpin</span> 加载到标签为 "mySprite" 的 Lua 精灵，使用其 .PNG 和 .XML 文件。</li>
+				<li class="exampleitem"><span class="methodexample">loadFrames('mySprite', 'aseprite-test', 'aseprite')</span> - 加载 <span class="methodexample">mods/My-Mod/images/aseprite-test</span>，使用其 .PNG 和 .JSON 文件。</li>
+			</ul>
+			<p style="color: gray">注意：<a href="https://github.com/ShadowMario/FNF-PsychEngine/wiki/Export-and-Import-from-Aseprite">按这些说明从 Aseprite 正确导出</a>。</p>
+			<hr>
+			
+			<h2 id="loadMultipleFrames">loadMultipleFrames</h2>
+			<p class="methodbox">loadMultipleFrames(<span class="variablemarkup">tag</span>:String,
+				<span class="variablemarkup">images</span>:Array&lt;String&gt;):Void
+			<p>向 Lua 精灵加载多个精灵表。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">images</span></b> - 精灵表列表，文件名中不要包含扩展名！</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">loadMultipleFrames('mySprite', {'spritesheet1', 'spritesheet2', 'spritesheet3'})</span> - 在一个名为 "mySprite" 的 Lua 精灵中加载 3 个精灵表。</li>
+				<li class="exampleitem"><a href="https://pastebin.com/raw/GTTkxV2R">点击此处查看详细用法说明。</a></li>
+			</ul>
+			<hr>
+
+			<h2 id="addAnimationByPrefix">addAnimationByPrefix</h2>
+			<p class="methodbox">addAnimationByPrefix(<span class="variablemarkup">tag</span>:String,
+				<span class="variablemarkup">name</span>:String,
+				<span class="variablemarkup">prefix</span>:String,
+				<span class="isoptional">?</span><span class="variablemarkup">framerate</span>:Float = 24,
+				<span class="isoptional">?</span><span class="variablemarkup">loop</span>:Bool = true):Bool</p>
+			<p>按前缀添加一个动画。
+			<br>操作成功则返回 true。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">name</span></b> - 动画名称。</li>
+				<li><b><span class="variablemarkup">prefix</span></b> - Adobe Animate/Aseprite 中的动画名称。</li>
+				<li><b><span class="variablemarkup">framerate</span>（可选）</b> - 动画 FPS。</li>
+				<li><b><span class="variablemarkup">loop</span>（可选）</b> - 动画是否循环？</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">addAnimationByPrefix('mySprite', 'idle', 'Test Anim Idle')</span> - 添加名为 "idle" 的动画，Animate 中的符号名为 "Test Anim Idle"，以 24 FPS 运行且循环关闭。</li>
+				<li class="exampleitem"><span class="methodexample">addAnimationByPrefix('mySprite', 'spin', 'Test Spin', 30, true)</span> - 添加名为 "spin" 的动画，Animate 中的符号名为 "Test Spin"，以 30 FPS 运行且循环开启。</li>
+			</ul>
+			<hr>
+
+			<h2 id="addAnimationByIndices">addAnimationByIndices</h2>
+			<p class="methodbox">addAnimationByIndices(<span class="variablemarkup">tag</span>:String,
+				<span class="variablemarkup">name</span>:String,
+				<span class="variablemarkup">prefix</span>:String,
+				<span class="variablemarkup">indices</span>:Dynamic = null,
+				<span class="isoptional">?</span><span class="variablemarkup">framerate</span>:Float = 24,
+				<span class="isoptional">?</span><span class="variablemarkup">loop</span>:Bool = false):Bool</p>
+			<p>按符号添加一个动画，只播放指定的帧。
+			<br>操作成功则返回 true。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">name</span></b> - 动画名称。</li>
+				<li><b><span class="variablemarkup">prefix</span></b> - Adobe Animate/Aseprite 中的动画名称。</li>
+				<li><b><span class="variablemarkup">indices</span></b> - 动画帧，可以是逗号分隔的字符串，也可以是一个表。</li>
+				<li><b><span class="variablemarkup">framerate</span>（可选）</b> - 动画 FPS。</li>
+				<li><b><span class="variablemarkup">loop</span>（可选）</b> - 动画是否循环？</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">addAnimationByIndices('mySprite', 'idle', 'Test Anim Idle', '0, 1, 2, 3, 4, 5, 6, 7')</span> - 使用字符串索引添加 "idle"。</li>
+				<li class="exampleitem"><span class="methodexample">addAnimationByIndices('mySprite', 'idle', 'Test Anim Idle', {0, 1, 2, 3, 4, 5, 6, 7})</span> - 使用表索引添加 "idle"。</li>
+			</ul>
+			<hr>
+
+			<h2 id="addAnimation">addAnimation</h2>
+			<p class="methodbox">addAnimation(<span class="variablemarkup">tag</span>:String,
+				<span class="variablemarkup">name</span>:String,
+				<span class="variablemarkup">frames</span>:Dynamic = null,
+				<span class="isoptional">?</span><span class="variablemarkup">framerate</span>:Float = 24,
+				<span class="isoptional">?</span><span class="variablemarkup">loop</span>:Bool = true):Bool</p>
+			<p>添加一个动画，<a href="#loadGraphic">来自通过 "loadGraphic" 创建的网格</a>，只播放指定的帧。
+			<br>操作成功则返回 true。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">name</span></b> - 动画名称。</li>
+				<li><b><span class="variablemarkup">frames</span></b> - 动画帧，可以是逗号分隔的字符串，也可以是一个表。</li>
+				<li><b><span class="variablemarkup">framerate</span>（可选）</b> - 动画 FPS。</li>
+				<li><b><span class="variablemarkup">loop</span>（可选）</b> - 动画是否循环？</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">addAnimation('mySprite', 'idle', '0, 1, 2')</span> - 使用字符串索引添加 "idle"。</li>
+				<li class="exampleitem"><span class="methodexample">addAnimation('mySprite', 'idle', {0, 1, 2})</span> - 使用表索引添加 "idle"。</li>
+			</ul>
+			<hr>
+
+			<h2 id="addOffset">addOffset</h2>
+			<p class="methodbox">addOffset(<span class="variablemarkup">tag</span>:String,
+				<span class="variablemarkup">name</span>:String,
+				<span class="variablemarkup">x</span>:Float,
+				<span class="variablemarkup">y</span>:Float):Bool</p>
+			<p>为动画添加一个偏移量，当你使用 <a href="#playAnim">"playAnim"</a> 时偏移量会自动改变。
+			<br>操作成功则返回 true。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">name</span></b> - 动画名称。</li>
+				<li><b><span class="variablemarkup">x</span></b> - 偏移 X。</li>
+				<li><b><span class="variablemarkup">y</span></b> - 偏移 Y。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">addOffset('mySprite', 'idle', 50, 38)</span> - 为 "idle" 动画添加偏移量（X: 50，Y: 38）。</li>
+			</ul>
+			<hr>
+
+			<h2 id="playAnim">playAnim</h2>
+			<p class="methodbox">playAnim(<span class="variablemarkup">tag</span>:String,
+				<span class="variablemarkup">name</span>:String,
+				<span class="isoptional">?</span><span class="variablemarkup">forced</span>:Bool = false,
+				<span class="isoptional">?</span><span class="variablemarkup">reverse</span>:Bool = false,
+				<span class="isoptional">?</span><span class="variablemarkup">startFrame</span>:Int = 0):Bool</p>
+			<p>在精灵上播放动画，并更新用 <a href="#addOffset">"addOffset"</a> 设置的偏移量。
+			<br>操作成功则返回 true。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 精灵变量名或 Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">name</span></b> - 动画名称。</li>
+				<li><b><span class="variablemarkup">forced</span>（可选）</b> - 为 false 时，再次播放同一动画只会在动画结束后才重置它。默认为 false。</li>
+				<li><b><span class="variablemarkup">reverse</span>（可选）</b> - 动画倒放。默认为 false。</li>
+				<li><b><span class="variablemarkup">startFrame</span>（可选）</b> - 从特定帧开始播放动画。默认为 0。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">playAnim('mySprite', 'idle', true)</span> - 强制 "mySprite" 播放 "idle" 动画。</li>
+			</ul>
+			<hr>
+
+			<h2 id="addLuaSprite">addLuaSprite</h2>
+			<p class="methodbox">addLuaSprite(<span class="variablemarkup">tag</span>:String, <span class="isoptional">?</span><span class="variablemarkup">inFront</span>:Bool = false):Void</p>
+			<p>将 Lua 精灵添加到场景中。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">inFront</span>（可选）</b> - 若为 true，实例会被添加到其摄像机内所有内容的顶层；若为 false，则会被添加到所有角色之后。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">addLuaSprite('mySprite', true)</span> - 将标签为 "mySprite" 的 Lua 精灵添加到所有内容的顶层。</li>
+			</ul>
+			<hr>
+
+			<h2 id="removeLuaSprite">removeLuaSprite</h2>
+			<p class="methodbox">removeLuaSprite(<span class="variablemarkup">tag</span>:String, <span class="isoptional">?</span><span class="variablemarkup">destroy</span>:Bool = true, <span class="isoptional">?</span><span class="variablemarkup">group</span>:String = null):Void</p>
+			<p>从场景中移除一个 Lua 精灵。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - Lua 精灵名称标签。</li>
+				<li><b><span class="variablemarkup">destroy</span>（可选）</b> - 若启用，移除后会把精灵对象从内存中清除；除非你清楚自己在做什么，否则不要关闭它。</li>
+				<li><b><span class="variablemarkup">group</span>（可选）</b> - 要从其中移除精灵的组变量名。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">removeLuaSprite('mySprite')</span> - 移除标签为 "mySprite" 的 Lua 精灵。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="luaSpriteExists">luaSpriteExists</h2>
+			<p class="methodbox">luaSpriteExists(<span class="variablemarkup">tag</span>:String):Bool</p>
+			<p>返回指定标签的 Lua 精灵是否存在。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - Lua 精灵名称标签。</li>
+			</ul>
+		</div>
+	</body>
+</html>

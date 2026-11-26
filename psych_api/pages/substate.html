@@ -1,0 +1,77 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - Substate 函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>Substate（子状态）函数</h1>
+			<p><b>用于自定义子状态（Custom Substate）的函数，适用于游戏内菜单和机制。</b></p>
+			<hr>
+			<h2 id="openCustomSubstate">openCustomSubstate</h2>
+			<p class="methodbox">openCustomSubstate(<span class="variablemarkup">name</span>:String, <span class="isoptional">?</span><span class="variablemarkup">pauseGame</span>:Bool = false):Void</p>
+			<p>打开一个空白的自定义子状态。</p>
+			<ul>
+				<li><b><span class="variablemarkup">name</span></b> - 用于 Lua/HScript 回调的标识符。</li>
+				<li><b><span class="variablemarkup">pauseGame</span>（可选）</b> - 子状态打开期间游戏保持暂停。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">openCustomSubstate('custom_substate')</span> - 打开一个子状态。</li>
+				<li class="exampleitem"><span class="methodexample">openCustomSubstate('custom_pause_menu', true)</span> - 暂停游戏并打开一个子状态。</li>
+			</ul>
+			<p style="color: gray">注意：默认情况下，子状态打开时完全是空白的，你可以用 <a href="#insertToCustomSubstate">"insertToCustomSubstate"</a> 向其中添加对象。</p>
+			<hr>
+
+			<h2 id="closeCustomSubstate">closeCustomSubstate</h2>
+			<p class="methodbox">Usage: <b>closeCustomSubstate()</b></p>
+			<p>关闭自定义子状态。</p>
+			<hr>
+
+			<h2 id="insertToCustomSubstate">insertToCustomSubstate</h2>
+			<p class="methodbox">insertToCustomSubstate(<span class="variablemarkup">tag</span>:String, <span class="isoptional">?</span><span class="variablemarkup">pos</span>:Int = -1):Void</p>
+			<p>将一个 Lua 精灵插入到当前激活的自定义子状态中。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 要添加的 Lua 对象标签。</li>
+				<li><b><span class="variablemarkup">pos</span>（可选）</b> - 层级，默认值为 -1，插入到所有内容的顶层。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">insertToCustomSubstate('mySprite')</span> - 将标签为 "mySprite" 的 Lua 精灵插入到顶层。</li>
+				<li class="exampleitem"><span class="methodexample">insertToCustomSubstate('mySprite', 0)</span> - 将标签为 "mySprite" 的 Lua 精灵插入到底层。</li>
+			</ul>
+		</div>
+	</body>
+</html>

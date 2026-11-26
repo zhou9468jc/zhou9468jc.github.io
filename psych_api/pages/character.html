@@ -1,0 +1,86 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - Character 函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>Character（角色）函数</h1>
+			<p><b>用于更改角色组位置并让角色跳舞的函数。</b></p>
+			<hr>
+			<h2 id="characterDance">characterDance</h2>
+			<p class="methodbox">characterDance(<span class="variablemarkup">character</span>:String):Void</p>
+			<p>让角色尽可能播放其待机动画。
+			<br>这与 <a href="spritesheet.html#playAnim">"playAnim"</a> 不同，因为它会为角色自动循环切换 "danceLeft" 和 "danceRight"。</p>
+			<ul>
+				<li><b><span class="variablemarkup">character</span></b> - "bf"、"dad" 或 "gf"。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getCharacterX">getCharacterX</h2>
+			<p class="methodbox">getCharacterX(<span class="variablemarkup">character</span>:String):Float</p>
+			<p>返回角色组的 X，此值会影响所有角色位置，即使你使用"Change Character"（更换角色）事件也是如此。</p>
+			<ul>
+				<li><b><span class="variablemarkup">character</span></b> - "bf"、"dad" 或 "gf"。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getCharacterY">getCharacterY</h2>
+			<p class="methodbox">getCharacterY(<span class="variablemarkup">character</span>:String):Float</p>
+			<p>返回角色组的 Y，此值会影响所有角色位置，即使你使用"Change Character"（更换角色）事件也是如此。</p>
+			<ul>
+				<li><b><span class="variablemarkup">character</span></b> - "bf"、"dad" 或 "gf"。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setCharacterX">setCharacterX</h2>
+			<p class="methodbox">setCharacterX(<span class="variablemarkup">character</span>:String, <span class="variablemarkup">value</span>:Float):Void</p>
+			<p>设置角色组的 X，此值会影响所有角色位置，即使你使用"Change Character"（更换角色）事件也是如此。</p>
+			<ul>
+				<li><b><span class="variablemarkup">character</span></b> - "bf"、"dad" 或 "gf"。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 要设置的值。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setCharacterY">setCharacterY</h2>
+			<p class="methodbox">setCharacterY(<span class="variablemarkup">character</span>:String, <span class="variablemarkup">value</span>:Float):Void</p>
+			<p>设置角色组的 Y，此值会影响所有角色位置，即使你使用"Change Character"（更换角色）事件也是如此。</p>
+			<ul>
+				<li><b><span class="variablemarkup">character</span></b> - "bf"、"dad" 或 "gf"。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 要设置的值。</li>
+			</ul>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,235 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - Input 函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>Input（输入）函数</h1>
+			<p><b>用于键盘和手柄输入检测的函数。</b></p>
+			<hr>
+			<h2 id="mouseClicked">mouseClicked</h2>
+			<p class="methodbox">mouseClicked(<span class="isoptional">?</span><span class="variablemarkup">button</span>:String = 'left'):Bool</p>
+			<p>返回鼠标按钮是否在本帧刚刚被点击。</p>
+			<ul>
+				<li><b><span class="variablemarkup">button</span></b> - 可以是："left"、"middle" 或 "right"。默认为 "left"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">mouseClicked()</span> - 检测左键点击。</li>
+				<li class="exampleitem"><span class="methodexample">mouseClicked('right')</span> - 检测右键点击。</li>
+			</ul>
+			<hr>
+
+			<h2 id="mousePressed">mousePressed</h2>
+			<p class="methodbox">mousePressed(<span class="isoptional">?</span><span class="variablemarkup">button</span>:String = 'left'):Bool</p>
+			<p>返回鼠标按钮当前是否被按住。</p>
+			<ul>
+				<li><b><span class="variablemarkup">button</span></b> - 可以是："left"、"middle" 或 "right"。默认为 "left"。</li>
+			</ul>
+			<hr>
+
+			<h2 id="mouseReleased">mouseReleased</h2>
+			<p class="methodbox">mouseReleased(<span class="isoptional">?</span><span class="variablemarkup">button</span>:String = 'left'):Bool</p>
+			<p>返回鼠标按钮是否在本帧刚刚被释放。</p>
+			<ul>
+				<li><b><span class="variablemarkup">button</span></b> - 可以是："left"、"middle" 或 "right"。默认为 "left"。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getMouseX">getMouseX</h2>
+			<p class="methodbox">getMouseX(<span class="isoptional">?</span><span class="variablemarkup">camera</span>:String = 'game'):Float</p>
+			<p>返回鼠标相对于某个摄像机的屏幕 X 坐标。</p>
+			<ul>
+				<li><b><span class="variablemarkup">camera</span></b> - 可以是 "game"、"hud" 或 "other"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">getMouseX()</span> - 游戏摄像机上的鼠标 X 坐标。</li>
+				<li class="exampleitem"><span class="methodexample">getMouseX('hud')</span> - HUD 摄像机上的鼠标 X 坐标。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getMouseY">getMouseY</h2>
+			<p class="methodbox">getMouseY(<span class="isoptional">?</span><span class="variablemarkup">camera</span>:String = 'game'):Float</p>
+			<p>返回鼠标相对于某个摄像机的屏幕 Y 坐标。</p>
+			<ul>
+				<li><b><span class="variablemarkup">camera</span></b> - 可以是 "game"、"hud" 或 "other"。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="keyJustPressed">keyJustPressed</h2>
+			<p class="methodbox">keyJustPressed(<span class="variablemarkup">button</span>:String):Bool</p>
+			<p>返回某个按键绑定按钮是否刚在控制器或键盘上被按下。</p>
+			<ul>
+				<li><b><span class="variablemarkup">button</span></b> - 按钮："left"、"down"、"up"、"right"、"ui_left"、"ui_down"、"ui_up"、"ui_right"、"accept"、"back"、"pause"、"reset"、"volume_mute"、"volume_up_down"、"debug_1"、"debug_2"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">keyJustPressed('up')</span> - 按下了<b>上音符</b>按钮。</li>
+				<li class="exampleitem"><span class="methodexample">keyJustPressed('ui_up')</span> - 按下了<b>菜单上</b>按钮，虽然默认按键相同，但这是与上音符不同的按键绑定。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="keyPressed">keyPressed</h2>
+			<p class="methodbox">keyPressed(<span class="variablemarkup">button</span>:String):Bool</p>
+			<p>返回某个按键绑定按钮是否正在控制器或键盘上被按住。</p>
+			<ul>
+				<li><b><span class="variablemarkup">button</span></b> - 同 <a href="#keyJustPressed">"keyJustPressed"</a>。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="keyReleased">keyReleased</h2>
+			<p class="methodbox">keyReleased(<span class="variablemarkup">button</span>:String):Bool</p>
+			<p>返回某个按键绑定按钮是否刚在控制器或键盘上被释放。</p>
+			<ul>
+				<li><b><span class="variablemarkup">button</span></b> - 同 <a href="#keyJustPressed">"keyJustPressed"</a>。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="keyboardJustPressed">keyboardJustPressed</h2>
+			<p class="methodbox">keyboardJustPressed(<span class="variablemarkup">button</span>:String):Bool</p>
+			<p>返回某个特定键盘按钮是否刚刚被按下。</p>
+			<ul>
+				<li><b><span class="variablemarkup">button</span></b> - <a href="https://api.haxeflixel.com/flixel/input/keyboard/FlxKey.html">点击此处查看完整按钮列表</a>。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">keyboardJustPressed('ENTER')</span> - 在键盘上按下了 Enter。</li>
+				<li class="exampleitem"><span class="methodexample">keyboardJustPressed('F5')</span> - 在键盘上按下了 F5。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="keyboardPressed">keyboardPressed</h2>
+			<p class="methodbox">keyboardPressed(<span class="variablemarkup">button</span>:String):Bool</p>
+			<p>返回某个特定键盘按钮是否正在被按下。</p>
+			<ul>
+				<li><b><span class="variablemarkup">button</span></b> - <a href="https://api.haxeflixel.com/flixel/input/keyboard/FlxKey.html">点击此处查看完整按钮列表</a>。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="keyboardReleased">keyboardReleased</h2>
+			<p class="methodbox">keyboardReleased(<span class="variablemarkup">button</span>:String):Bool</p>
+			<p>返回某个特定键盘按钮是否刚刚被释放。</p>
+			<ul>
+				<li><b><span class="variablemarkup">button</span></b> - <a href="https://api.haxeflixel.com/flixel/input/keyboard/FlxKey.html">点击此处查看完整按钮列表</a>。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="anyGamepadJustPressed">anyGamepadJustPressed</h2>
+			<p class="methodbox">anyGamepadJustPressed(<span class="variablemarkup">button</span>:String):Bool</p>
+			<p>返回某个特定手柄按钮是否刚在任意控制器上被按下。</p>
+			<ul>
+				<li><b><span class="variablemarkup">button</span></b> - <a href="https://api.haxeflixel.com/flixel/input/gamepad/FlxGamepadInputID.html">点击此处查看完整按钮列表</a>。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">anyGamepadJustPressed('DPAD_LEFT')</span> - 在任意手柄上按下了左方向键。</li>
+				<li class="exampleitem"><span class="methodexample">anyGamepadJustPressed('X')</span> - 在任意手柄上按下了 X。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="anyGamepadPressed">anyGamepadPressed</h2>
+			<p class="methodbox">anyGamepadPressed(<span class="variablemarkup">button</span>:String):Bool</p>
+			<p>返回某个特定手柄按钮是否正在任意控制器上被按下。</p>
+			<ul>
+				<li><b><span class="variablemarkup">button</span></b> - <a href="https://api.haxeflixel.com/flixel/input/gamepad/FlxGamepadInputID.html">点击此处查看完整按钮列表</a>。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="anyGamepadReleased">anyGamepadReleased</h2>
+			<p class="methodbox">anyGamepadReleased(<span class="variablemarkup">button</span>:String):Bool</p>
+			<p>返回某个特定手柄按钮是否刚在任意控制器上被释放。</p>
+			<ul>
+				<li><b><span class="variablemarkup">button</span></b> - <a href="https://api.haxeflixel.com/flixel/input/gamepad/FlxGamepadInputID.html">点击此处查看完整按钮列表</a>。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="gamepadJustPressed">gamepadJustPressed</h2>
+			<p class="methodbox">gamepadJustPressed(<span class="variablemarkup">id</span>:Int, <span class="variablemarkup">button</span>:String):Bool</p>
+			<p>返回某个特定手柄按钮是否刚在某个特定控制器上被按下。</p>
+			<ul>
+				<li><b><span class="variablemarkup">id</span></b> - 控制器 ID，按检测顺序排列。</li>
+				<li><b><span class="variablemarkup">button</span></b> - <a href="https://api.haxeflixel.com/flixel/input/gamepad/FlxGamepadInputID.html">点击此处查看完整按钮列表</a>。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">gamepadJustPressed(0, 'DPAD_LEFT')</span> - 在控制器 #1 上按下了左方向键。</li>
+				<li class="exampleitem"><span class="methodexample">gamepadJustPressed(1, 'X')</span> - 在控制器 #2 上按下了 X。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="gamepadPressed">gamepadPressed</h2>
+			<p class="methodbox">gamepadPressed(<span class="variablemarkup">id</span>:Int, <span class="variablemarkup">button</span>:String):Bool</p>
+			<p>返回某个特定手柄按钮是否正在某个特定控制器上被按下。</p>
+			<ul>
+				<li><b><span class="variablemarkup">id</span></b> - 控制器 ID，按检测顺序排列。</li>
+				<li><b><span class="variablemarkup">button</span></b> - <a href="https://api.haxeflixel.com/flixel/input/gamepad/FlxGamepadInputID.html">点击此处查看完整按钮列表</a>。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="gamepadReleased">gamepadReleased</h2>
+			<p class="methodbox">gamepadReleased(<span class="variablemarkup">id</span>:Int, <span class="variablemarkup">button</span>:String):Bool</p>
+			<p>返回某个特定手柄按钮是否刚在某个特定控制器上被释放。</p>
+			<ul>
+				<li><b><span class="variablemarkup">id</span></b> - 控制器 ID，按检测顺序排列。</li>
+				<li><b><span class="variablemarkup">button</span></b> - <a href="https://api.haxeflixel.com/flixel/input/gamepad/FlxGamepadInputID.html">点击此处查看完整按钮列表</a>。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="gamepadAnalogX">gamepadAnalogX</h2>
+			<p class="methodbox">gamepadAnalogX(<span class="variablemarkup">id</span>:Int, <span class="isoptional">?</span><span class="variablemarkup">leftStick</span>:Bool = true):Float</p>
+			<p>返回某个特定控制器的模拟 X 值，范围从 -1 到 1。</p>
+			<ul>
+				<li><b><span class="variablemarkup">id</span></b> - 控制器 ID，按检测顺序排列。</li>
+				<li><b><span class="variablemarkup">leftStick</span></b> - 左摇杆还是右摇杆？默认为左（true）。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">gamepadAnalogX(0)</span> - 返回控制器 #1 的左摇杆 X 值。</li>
+				<li class="exampleitem"><span class="methodexample">gamepadAnalogX(1, false)</span> - 返回控制器 #2 的右摇杆 X 值。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="gamepadAnalogY">gamepadAnalogY</h2>
+			<p class="methodbox">gamepadAnalogY(<span class="variablemarkup">id</span>:Int, <span class="isoptional">?</span><span class="variablemarkup">leftStick</span>:Bool = true):Float</p>
+			<p>返回某个特定控制器的模拟 Y 值，范围从 -1 到 1。</p>
+			<ul>
+				<li><b><span class="variablemarkup">id</span></b> - 控制器 ID，按检测顺序排列。</li>
+				<li><b><span class="variablemarkup">leftStick</span></b> - 左摇杆还是右摇杆？默认为左（true）。</li>
+			</ul>
+		</div>
+	</body>
+</html>

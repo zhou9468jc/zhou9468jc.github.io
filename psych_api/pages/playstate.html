@@ -1,0 +1,156 @@
+<html lang="zh-CN"></html>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - PlayState 函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>PlayState 函数</h1>
+			<p><b>与游戏状态（Game State）、歌曲（Song）和过场动画（Cutscene）相关的通用函数。</b></p>
+			<hr>
+			<h2 id="startCountdown">startCountdown</h2>
+			<p class="methodbox">Usage: <b>startCountdown()</b></p>
+			<p>开始倒计时，应在完成歌曲前的过场动画后调用。</p>
+			<hr>
+			
+			<h2 id="endSong">endSong</h2>
+			<p class="methodbox">Usage: <b>endSong()</b></p>
+			<p>结束歌曲，可通过 Lua/HScript 回调 "onEndSong" 取消，用于制作过场动画。</p>
+			<hr>
+
+			<h2 id="getSongPosition">getSongPosition</h2>
+			<p class="methodbox">Usage: <b>getSongPosition()</b></p>
+			<p>返回当前歌曲的播放位置，单位为毫秒。</p>
+			<hr>
+			
+			<h2 id="restartSong">restartSong</h2>
+			<p class="methodbox">restartSong(<span class="isoptional">?</span><span class="variablemarkup">skipTransition</span>:Bool = false):Void</p>
+			<p>重新开始歌曲，顾名思义。</p>
+			<ul>
+				<li><b><span class="variablemarkup">skipTransition</span>（可选）</b> - 跳过淡入/淡出转场，默认为 false。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="exitSong">exitSong</h2>
+			<p class="methodbox">exitSong(<span class="isoptional">?</span><span class="variablemarkup">skipTransition</span>:Bool = false):Void</p>
+			<p>退出歌曲，并根据你开始的位置返回自由模式（Freeplay）或故事模式（Story Mode）。</p>
+			<ul>
+				<li><b><span class="variablemarkup">skipTransition</span>（可选）</b> - 跳过淡入/淡出转场，默认为 false。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="loadSong">loadSong</h2>
+			<p class="methodbox">loadSong(<span class="isoptional">?</span><span class="variablemarkup">name</span>:String = null, <span class="isoptional">?</span><span class="variablemarkup">difficultyNum</span>:Int = -1):Void</p>
+			<p>加载歌曲的谱面。</p>
+			<ul>
+				<li><b><span class="variablemarkup">name</span>（可选）</b> - 歌曲名称（例如 "Bopeebo"、"Lit Up"）。</li>
+				<li><b><span class="variablemarkup">difficultyNum</span>（可选）</b> - 周目难度编号（0 = 简单，1 = 普通，2 = 困难），使用 -1 保持当前难度不变。</li>
+			</ul>
+			<hr>
+			
+			<h2 id="triggerEvent">triggerEvent</h2>
+			<p class="methodbox">triggerEvent(<span class="variablemarkup">name</span>:String, <span class="isoptional">?</span><span class="variablemarkup">value1</span>:String = '', <span class="isoptional">?</span><span class="variablemarkup">value2</span>:String = ''):Bool</p>
+			<p>调用一个事件，并传入两个参数，与谱面编辑器（Chart Editor）完全一致。
+			<br>应始终返回 "true"。</p>
+			<ul>
+				<li><b><span class="variablemarkup">name</span></b> - 事件名称。</li>
+				<li><b><span class="variablemarkup">value1</span>（可选）</b> - 与谱面编辑器中该事件的作用一致。</li>
+				<li><b><span class="variablemarkup">value2</span>（可选）</b> - 与谱面编辑器中该事件的作用一致。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">triggerEvent('Hey!', 'BF', 0.6)</span> - 调用 "Hey!" 事件。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setHealthBarColors">setHealthBarColors</h2>
+			<p class="methodbox">setHealthBarColors(<span class="variablemarkup">left</span>:String, <span class="variablemarkup">right</span>:String):Void</p>
+			<p>修改血量条（Health Bar）的颜色。</p>
+			<ul>
+				<li><b><span class="variablemarkup">left</span></b> - 血条左侧的颜色十六进制字符串或<a href="https://api.haxeflixel.com/flixel/util/FlxColor.html">颜色名称</a>。</li>
+				<li><b><span class="variablemarkup">right</span></b> - 血条右侧的颜色十六进制字符串或<a href="https://api.haxeflixel.com/flixel/util/FlxColor.html">颜色名称</a>。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setHealthBarColors('FF0000', '00FF00')</span> - 让左侧为红色、右侧为黄绿色。</li>
+				<li class="exampleitem"><span class="methodexample">setHealthBarColors('red', 'lime')</span> - 同上，但改用颜色名称。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setTimeBarColors">setTimeBarColors</h2>
+			<p class="methodbox">setTimeBarColors(<span class="variablemarkup">left</span>:String, <span class="variablemarkup">right</span>:String):Void</p>
+			<p>修改时间条（Time Bar）的颜色。</p>
+			<ul>
+				<li><b><span class="variablemarkup">left</span></b> - 时间条左侧的颜色十六进制字符串或<a href="https://api.haxeflixel.com/flixel/util/FlxColor.html">颜色名称</a>。</li>
+				<li><b><span class="variablemarkup">right</span></b> - 时间条右侧的颜色十六进制字符串或<a href="https://api.haxeflixel.com/flixel/util/FlxColor.html">颜色名称</a>。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setTimeBarColors('FF0000', '00FF00')</span> - 让左侧为红色、右侧为黄绿色。</li>
+				<li class="exampleitem"><span class="methodexample">setTimeBarColors('red', 'lime')</span> - 同上，但改用颜色名称。</li>
+			</ul>
+			<hr>
+
+			<h2 id="startDialogue">startDialogue</h2>
+			<p class="methodbox">startDialogue(<span class="variablemarkup">dialogueFile</span>:String, <span class="isoptional">?</span><span class="variablemarkup">music</span>:String):Void</p>
+			<p>加载谱面文件夹中的对话（Dialogue） .JSON 文件，并自动处理翻译加载。</p>
+			<ul>
+				<li><b><span class="variablemarkup">dialogueFile</span></b> - 对话 .JSON 文件名。</li>
+				<li><b><span class="variablemarkup">music</span>（可选）</b> - 播放 "music/" 文件夹中的背景音乐。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">startDialogue('dialogue')</span> - 加载谱面文件夹中的 "dialogue.json"，如果你使用葡萄牙语（巴西）游玩，会优先加载 "dialogue_pt-BR.json"。</li>
+				<li class="exampleitem"><span class="methodexample">startDialogue('dialogue', 'breakfast')</span> - 同上，但会播放 "Breakfast" 作为背景音乐。</li>
+			</ul>
+			<hr>
+
+			<h2 id="startVideo">startVideo</h2>
+			<p class="methodbox">startVideo(<span class="variablemarkup">videoFile</span>:String, <span class="isoptional">?</span><span class="variablemarkup">canSkip</span>:Bool = true, <span class="isoptional">?</span><span class="variablemarkup">forMidSong</span>:Bool = false, <span class="isoptional">?</span><span class="variablemarkup">shouldLoop</span>:Bool = false, <span class="isoptional">?</span><span class="variablemarkup">playOnLoad</span>:Bool = true):Void</p>
+			<p>播放视频过场动画。</p>
+			<ul>
+				<li><b><span class="variablemarkup">videoFile</span></b> - 位于 "videos/" 文件夹中的 .MP4 视频文件，不要包含扩展名！</li>
+				<li><b><span class="variablemarkup">canSkip</span>（可选）</b> - 允许通过按住 Enter 键一秒钟来跳过视频。默认为 true。</li>
+				<li><b><span class="variablemarkup">forMidSong</span>（可选）</b> - 视频结束后不开始/结束歌曲，用于歌曲中途的过场动画。默认为 false。</li>
+				<li><b><span class="variablemarkup">shouldLoop</span>（可选）</b> - 视频播放完成后循环播放。默认为 false。</li>
+				<li><b><span class="variablemarkup">playOnLoad</span>（可选）</b> - 视频加载后立即播放。默认为 true。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">startVideo('test_video')</span> - 播放视频 <span class="methodexample">mods/My-Mod/videos/test_video.mp4</span>。</li>
+			</ul>
+		</div>
+	</body>
+</html>

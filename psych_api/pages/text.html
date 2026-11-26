@@ -1,0 +1,286 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - Text 函数（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>Text（文本）函数</h1>
+			<p><b>用于在屏幕上显示文本的函数。</b></p>
+			<hr>
+			<h2 id="makeLuaText">makeLuaText</h2>
+			<p class="methodbox">makeLuaText(<span class="variablemarkup">tag</span>:String,
+				<span class="isoptional">?</span><span class="variablemarkup">text</span>:String = '',
+				<span class="isoptional">?</span><span class="variablemarkup">width</span>:Int = 0,
+				<span class="isoptional">?</span><span class="variablemarkup">x</span>:Float = 0,
+				<span class="isoptional">?</span><span class="variablemarkup">y</span>:Float = 0):Void</p>
+			<p>创建一个 Lua 文本，并以 "tag" 中输入的名称保存它。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 要保存的 Lua 文本名称标签。</li>
+				<li><b><span class="variablemarkup">text</span>（可选）</b> - 要显示的文本。</li>
+				<li><b><span class="variablemarkup">width</span>（可选）</b> - 设为 0 可使其自动调整，但如果你频繁更改文本会造成内存泄漏。默认为 0。</li>
+				<li><b><span class="variablemarkup">x</span>（可选）</b> - 默认为 0。</li>
+				<li><b><span class="variablemarkup">y</span>（可选）</b> - 默认为 0。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">makeLuaText('myText', 'This is a Test')</span> - 创建一个显示 "This is a Test" 的简单文本。</li>
+				<li class="exampleitem"><span class="methodexample">makeLuaText('myText', 'Hello World!', 300, 400, 320)</span> - 创建一个显示 "Hello World!"、具有指定宽度、X 和 Y 的文本。</li>
+			</ul>
+			<p style="color: gray">注意：你仍需要用 <a href="#addLuaText">addLuaText</a> 将 Lua 文本添加到场景中，否则它不会显示。</p>
+			<hr>
+
+			<h2 id="addLuaText">addLuaText</h2>
+			<p class="methodbox">addLuaText(<span class="variablemarkup">tag</span>:String):Void</p>
+			<p>将之前创建的 Lua 文本添加到场景的顶层。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - Lua 文本名称标签。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">addLuaText('myText')</span> - 将用 <span class="methodexample">makeLuaText('myText', 'This is a Test')</span> 创建的 Lua 文本添加到场景中。</li>
+			</ul>
+			<hr>
+
+			<h2 id="removeLuaText">removeLuaText</h2>
+			<p class="methodbox">removeLuaText(<span class="variablemarkup">tag</span>:String, <span class="isoptional">?</span><span class="variablemarkup">destroy</span>:Bool = true):Void</p>
+			<p>移除之前添加的 Lua 文本。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - Lua 文本名称标签。</li>
+				<li><b><span class="variablemarkup">destroy</span>（可选）</b> - 若启用，移除后会把文本对象从内存中清除；除非你清楚自己在做什么，否则不要关闭它。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">removeLuaText('myText')</span> - 移除用 <span class="methodexample">makeLuaText('myText', 'This is a Test')</span> 创建的 Lua 文本。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setTextString">setTextString</h2>
+			<p class="methodbox">setTextString(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">text</span>:String):Bool</p>
+			<p>更改文本的字符串。
+			<br>操作成功则返回 true；如果文本对象缺失，抛出错误并返回 false。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 文本实例变量/Lua 文本名称标签。</li>
+				<li><b><span class="variablemarkup">text</span></b> - 要设置的文本。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setTextString('myText', 'Goodbye World!')</span> - 将 Lua 文本的文本改为 "Goodbye World!"。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setTextSize">setTextSize</h2>
+			<p class="methodbox">setTextSize(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">size</span>:Int):Bool</p>
+			<p>更改文本的字体大小。
+			<br>操作成功则返回 true；如果文本对象缺失，抛出错误并返回 false。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 文本实例变量/Lua 文本名称标签。</li>
+				<li><b><span class="variablemarkup">size</span></b> - 新字体大小。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setTextSize('myText', 32)</span> - 让文本变得非常大。</li>
+				<li class="exampleitem"><span class="methodexample">setTextSize('myText', 4)</span> - 让文本变得非常小。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setTextWidth">setTextWidth</h2>
+			<p class="methodbox">setTextWidth(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">width</span>:Float):Bool</p>
+			<p>更改文本每行的最大宽度（像素）。
+			<br>操作成功则返回 true；如果文本对象缺失，抛出错误并返回 false。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 文本实例变量/Lua 文本名称标签。</li>
+				<li><b><span class="variablemarkup">size</span></b> - 新宽度，设为 0 可使其自动调整。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setTextWidth('myText', 150)</span> - 让文本的最大宽度为 150 像素。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setTextHeight">setTextHeight</h2>
+			<p class="methodbox">setTextHeight(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">height</span>:Float):Bool</p>
+			<p>更改文本的最大高度（像素）。
+			<br>操作成功则返回 true；如果文本对象缺失，抛出错误并返回 false。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 文本实例变量/Lua 文本名称标签。</li>
+				<li><b><span class="variablemarkup">size</span></b> - 新高度，设为 0 可使其自动调整。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setTextHeight('myText', 50)</span> - 让文本的最大高度为 50 像素。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setTextAutoSize">setTextAutoSize</h2>
+			<p class="methodbox">setTextAutoSize(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">value</span>:Bool):Bool</p>
+			<p>更改文本的自动大小（Auto Size）属性。
+			<br>操作成功则返回 true；如果文本对象缺失，抛出错误并返回 false。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 文本实例变量/Lua 文本名称标签。</li>
+				<li><b><span class="variablemarkup">value</span></b> - 要设置的值。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setTextAutoSize('myText', false)</span> - 禁用自动大小。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setTextBorder">setTextBorder</h2>
+			<p class="methodbox">setTextBorder(<span class="variablemarkup">tag</span>:String,
+				<span class="variablemarkup">size</span>:Float,
+				<span class="variablemarkup">color</span>:String,
+				<span class="isoptional">?</span><span class="variablemarkup">style</span>:String = 'outline'):Bool</p>
+			<p>更改文本的边框（Border）属性。
+			<br>操作成功则返回 true；如果文本对象缺失，抛出错误并返回 false。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 文本实例变量/Lua 文本名称标签。</li>
+				<li><b><span class="variablemarkup">size</span></b> - 边框厚度。</li>
+				<li><b><span class="variablemarkup">color</span></b> - 颜色十六进制字符串或<a href="https://api.haxeflixel.com/flixel/util/FlxColor.html">颜色名称</a>。</li>
+				<li><b><span class="variablemarkup">style</span>（可选）</b> - 可以是："none"、"outline"、"outline_fast"、"shadow"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setTextBorder('myText', 3, 'black')</span> - 为文本设置粗的黑色描边。</li>
+				<li class="exampleitem"><span class="methodexample">setTextBorder('myText', 1, 'FF0000', 'outline_fast')</span> - 为文本设置快速/优化的细红色描边。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setTextColor">setTextColor</h2>
+			<p class="methodbox">setTextColor(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">color</span>:String):Bool</p>
+			<p>更改文本的颜色。
+			<br>操作成功则返回 true；如果文本对象缺失，抛出错误并返回 false。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 文本实例变量/Lua 文本名称标签。</li>
+				<li><b><span class="variablemarkup">color</span></b> - 颜色十六进制字符串或<a href="https://api.haxeflixel.com/flixel/util/FlxColor.html">颜色名称</a>。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setTextColor('myText', '7F7F7F')</span> - 让文本变成灰色。</li>
+				<li class="exampleitem"><span class="methodexample">setTextColor('myText', 'red')</span> - 让文本变成红色。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setTextFont">setTextFont</h2>
+			<p class="methodbox">setTextFont(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">font</span>:String):Bool</p>
+			<p>更改文本的字体。
+			<br>操作成功则返回 true；如果文本对象缺失，抛出错误并返回 false。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 文本实例变量/Lua 文本名称标签。</li>
+				<li><b><span class="variablemarkup">font</span></b> - 文本字体路径。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setTextFont('myText', 'comicSans.ttf')</span> - 从 "mods/My-Mod/fonts/comicSans.ttf" 加载字体到 "myText" Lua 文本。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setTextItalic">setTextItalic</h2>
+			<p class="methodbox">setTextItalic(<span class="variablemarkup">tag</span>:String, <span class="variablemarkup">italic</span>:Bool):Bool</p>
+			<p>切换文本的斜体（Italic）。
+			<br>操作成功则返回 true；如果文本对象缺失，抛出错误并返回 false。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 文本实例变量/Lua 文本名称标签。</li>
+				<li><b><span class="variablemarkup">italic</span></b> - 要设置的值。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setTextItalic('myText', true)</span> - 在 Lua 文本上开启斜体。</li>
+			</ul>
+			<hr>
+
+			<h2 id="setTextAlignment">setTextAlignment</h2>
+			<p class="methodbox">setTextAlignment(<span class="variablemarkup">tag</span>:String, <span class="isoptional">?</span><span class="variablemarkup">alignment</span>:String = 'left'):Bool</p>
+			<p>更改文本的对齐方式（Alignment）。
+			<br>操作成功则返回 true；如果文本对象缺失，抛出错误并返回 false。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 文本实例变量/Lua 文本名称标签。</li>
+				<li><b><span class="variablemarkup">alignment</span></b> - 可以是："left"、"right"、"center"、"justify"。默认为 "left"。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">setTextAlignment('myText', 'center')</span> - 让 Lua 文本居中。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getTextString">getTextString</h2>
+			<p class="methodbox">getTextString(<span class="variablemarkup">tag</span>:String):String</p>
+			<p>返回文本的字符串。
+			<br>如果文本对象缺失，抛出错误并返回 null。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 文本实例变量/Lua 文本名称标签。</li>
+			</ul>
+			<h4>示例：</h4>
+			<ul class="methoddiv">
+				<li class="exampleitem"><span class="methodexample">getTextString('myText')</span> - 从名为 "myText" 的 Lua 文本返回文本字符串。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getTextSize">getTextSize</h2>
+			<p class="methodbox">getTextSize(<span class="variablemarkup">tag</span>:String):Int</p>
+			<p>返回文本的字体大小。
+			<br>如果文本对象缺失，抛出错误并返回 -1。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 文本实例变量/Lua 文本名称标签。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getTextFont">getTextFont</h2>
+			<p class="methodbox">getTextFont(<span class="variablemarkup">tag</span>:String):String</p>
+			<p>返回文本的字体路径。
+			<br>如果文本对象缺失，抛出错误并返回 null。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 文本实例变量/Lua 文本名称标签。</li>
+			</ul>
+			<hr>
+
+			<h2 id="getTextWidth">getTextWidth</h2>
+			<p class="methodbox">getTextWidth(<span class="variablemarkup">tag</span>:String):Int</p>
+			<p>返回文本的最大宽度。
+			<br>如果文本对象缺失，抛出错误并返回 0。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - 文本实例变量/Lua 文本名称标签。</li>
+			</ul>
+			<hr>
+
+			<h2 id="luaTextExists">luaTextExists</h2>
+			<p class="methodbox">luaTextExists(<span class="variablemarkup">tag</span>:String):Bool</p>
+			<p>返回指定标签的 Lua 文本是否存在。</p>
+			<ul>
+				<li><b><span class="variablemarkup">tag</span></b> - Lua 文本名称标签。</li>
+			</ul>
+		</div>
+	</body>
+</html>

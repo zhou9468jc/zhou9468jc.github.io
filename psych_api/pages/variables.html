@@ -1,0 +1,186 @@
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Psych Engine - Lua 变量（中文）</title>
+		<link rel="stylesheet" href="../css/main.css">
+		<link rel="stylesheet" href="../css/header.css">
+		<link rel="stylesheet" href="../css/search.css">
+		<link rel="stylesheet" href="../css/theme.css">
+		<link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+	</head>
+
+	<body>
+		<!-- Create Search Bar and Theme Boxes-->
+		<div class="sidebar"></div>
+		<div class="themeBox" onclick="switchTheme()">
+			<div class="themeDot"></div>
+			<div class="themeDot" style="margin-left: 70px"></div>
+			<button class="themeBtn" id="themeSelector"></button>
+		</div>
+
+		<!-- Load JavaScript-->
+		<script src="../js/selector.js"></script>
+		<script>createSidebarContent();</script>
+		<script src="../js/searchbar.js"></script>
+		<script src="../js/theme.js"></script>
+
+		<!-- Header -->
+		<div class="headerbox">
+			<div class="header">
+				<a href="../index.html">
+					<img width="64" src="../assets/icon.ico" alt="Psych Engine Logo" draggable="false">
+					<div class="headertext">Psych Engine - Lua Script API</div>
+				</a>
+			</div>
+		</div>
+
+		<!-- Page Info -->
+		<div class="infobox">
+			<h1>变量（Variables）</h1>
+			<hr>
+			<p>所有这些变量都可以直接在 Lua 中访问，无需使用像 <a href="reflection.html#getProperty">"getProperty"</a> 这样的函数，不过修改它们不会对其他脚本或游戏本身产生直接影响。</p>
+			<hr>
+			<h3>Lua 脚本变量</h3>
+			<li class="variableitem"><span class="methodexample">luaDebugMode</span> - 切换是否显示错误。默认值：false</li>
+			<li class="variableitem"><span class="methodexample">luaDeprecatedWarnings</span> - 显示应被更新函数替换的函数。需要 <span class="methodexample">luaDebugMode</span> 为 true。默认值：true</li>
+			<br>
+			<li class="variableitem"><span class="methodexample">scriptName</span> - 正在运行的 Lua 脚本所在的位置。</li>
+			<li class="variableitem"><span class="methodexample">modFolder</span> - Lua 脚本正在其中运行的 Mod 文件夹。</li>
+			<li class="variableitem"><span class="methodexample">currentModDirectory</span> - 正在游玩的自定义周的 Mod 文件夹，基础游戏周中为空。</li>
+			<hr>
+			<h3>Psych Engine 信息变量</h3>
+			<li class="variableitem"><span class="methodexample">version</span> - Psych Engine 的版本字符串。</li>
+			<li class="variableitem"><span class="methodexample">buildTarget</span> - 你正在运行的 Psych 构建类型，可以是："windows"、"windows_x86" 或 "linux"。</li>
+			<hr>
+			<h3>函数返回变量</h3>
+			<li class="variableitem"><span class="methodexample">Function_StopLua</span> - 只停止在接下来的 Lua 脚本中调用该函数。</li>
+			<li class="variableitem"><span class="methodexample">Function_StopHScript</span> - 只停止在接下来的 HScript 中调用该函数。</li>
+			<li class="variableitem"><span class="methodexample">Function_StopAll</span> - 停止在接下来的 Lua 脚本和 HScript 中调用该函数。</li>
+			<li class="variableitem"><span class="methodexample">Function_Stop</span> - 取消像 startCountdown 或 endSong 这样的函数，主要用于过场动画。</li>
+			<li class="variableitem"><span class="methodexample">Function_Continue</span> - 一旦你的脚本运行，就照常继续。</li>
+			<hr>
+			<h3>flixel.FlxG 变量</h3>
+			<li class="variableitem"><span class="methodexample">screenWidth</span> - <a href="https://api.haxeflixel.com/flixel/FlxG.html#width">FlxG.width</a></li>
+			<li class="variableitem"><span class="methodexample">screenHeight</span> - <a href="https://api.haxeflixel.com/flixel/FlxG.html#height">FlxG.height</a></li>
+			<hr>
+			<h3>歌曲变量</h3>
+			<li class="variableitem"><span class="methodexample">songName</span> - 伴奏（Instrumental）的名称，如暂停界面所示。</li>
+			<li class="variableitem"><span class="methodexample">songPath</span> - <b>songName</b> 的格式化版本，所有字母小写，并把空格替换为连字符。</li>
+			<li class="variableitem"><span class="methodexample">loadedSongName</span> - 来自自由选歌/故事菜单的歌曲名。</li>
+			<li class="variableitem"><span class="methodexample">loadedSongPath</span> - <b>loadedSongName</b> 的格式化版本，所有字母小写，并把空格替换为连字符。</li>
+			<br>
+			<li class="variableitem"><span class="methodexample">bpm</span> - 起始 BPM。</li>
+			<li class="variableitem"><span class="methodexample">songLength</span> - 歌曲长度，单位为毫秒。</li>
+			<li class="variableitem"><span class="methodexample">startedCountdown</span> - 倒计时是否已开始，初始为 false。</li>
+			<li class="variableitem"><span class="methodexample">seenCutscene</span> - 在歌曲的第一次尝试时为 false，当你重开歌曲或被罚下场时设为 true，用于过场动画检查。</li>
+			<li class="variableitem"><span class="methodexample">inGameOver</span> - 你是否处于游戏结束界面？初始为 false。</li>
+			<hr>
+			<h3>谱面变量</h3>
+			<li class="variableitem"><span class="methodexample">chartPath</span> - 谱面的目录，包含文件扩展名。</li>
+			<li class="variableitem"><span class="methodexample">curStage</span> - 歌曲的舞台，如谱面编辑器中所示。</li>
+			<li class="variableitem"><span class="methodexample">scrollSpeed</span> - 起始滚动速度。</li>
+			<li class="variableitem"><span class="methodexample">hasVocals</span> - 歌曲是否启用了人声。</li>
+			<hr>
+			<h3>难度变量</h3>
+			<li class="variableitem"><span class="methodexample">difficulty</span> - 难度 ID。</li>
+			<li class="variableitem"><span class="methodexample">difficultyName</span> - 原始难度名称。</li>
+			<li class="variableitem"><span class="methodexample">difficultyPath</span> - 把难度名称格式化为小写并以连字符开头，普通难度下为空。</li>
+			<li class="variableitem"><span class="methodexample">difficultyNameTranslation</span> - 已翻译的难度名称。</li>
+			<hr>
+			<h3>故事模式/周变量</h3>
+			<li class="variableitem"><span class="methodexample">isStoryMode</span> - 游戏模式的布尔值。</li>
+			<li class="variableitem"><span class="methodexample">weekRaw</span> - 周 ID。</li>
+			<li class="variableitem"><span class="methodexample">week</span> - <span class="methodexample">weeks/</span> 文件夹中找到的周名称。</li>
+			<hr>
+			<h3>小节变量</h3>
+			<li class="variableitem"><span class="methodexample">curBpm</span> - 当前小节的 BPM。</li>
+			<li class="variableitem"><span class="methodexample">curSection</span> - 小节 ID。</li>
+			<li class="variableitem"><span class="methodexample">curBeat</span> - 当前拍 ID。</li>
+			<li class="variableitem"><span class="methodexample">curStep</span> - 当前步 ID。</li>
+			<li class="variableitem"><span class="methodexample">curDecBeat</span> - 当前拍 ID，但其小数部分显示离下一拍还有多远。</li>
+			<li class="variableitem"><span class="methodexample">curDecStep</span> - 当前步 ID，但其小数部分显示离下一步还有多远。</li>
+			<li class="variableitem"><span class="methodexample">crochet</span> - 当前小节中一拍持续多少毫秒。</li>
+			<li class="variableitem"><span class="methodexample">stepCrochet</span> - 当前小节中一步持续多少毫秒。</li>
+			<br>
+			<li class="variableitem"><span class="methodexample">mustHitSection</span> - 当前小节是否瞄准玩家？</li>
+			<li class="variableitem"><span class="methodexample">altAnim</span> - 当前小节是否启用了替换动画（Alt Animation）？</li>
+			<li class="variableitem"><span class="methodexample">gfSection</span> - 当前小节是否瞄准 GF？</li>
+			<hr>
+			<h3>得分变量</h3>
+			<li class="variableitem"><span class="methodexample">score</span> - 当前得分。</li>
+			<li class="variableitem"><span class="methodexample">misses</span> - 当前未击中的音符数。</li>
+			<li class="variableitem"><span class="methodexample">hits</span> - 当前击中的音符数。</li>
+			<li class="variableitem"><span class="methodexample">combo</span> - 当前连击数。初始为 0。</li>
+			<li class="variableitem"><span class="methodexample">deaths</span> - 到目前为止你的死亡次数。</li>
+			<br>
+			<li class="variableitem"><span class="methodexample">rating</span> - 评级百分比，范围从 0 到 1。</li>
+			<li class="variableitem"><span class="methodexample">ratingName</span> - "?"、"Sick!"、"Good" 等。</li>
+			<li class="variableitem"><span class="methodexample">ratingFC</span> - 可以是："Clear"、"SDBC"、"FC"、"GFC"、"SFC"。</li>
+			<li class="variableitem"><span class="methodexample">totalPlayed</span> - Misses + Hits，用于评级计算。</li>
+			<li class="variableitem"><span class="methodexample">totalNotesHit</span> - 用于评级计算的击打评级累计得分，"Sick" = +1，"Good" = +0.67，"Bad" = +0.34，"Shit" = 0。</li>
+			<hr>
+			<h3>游戏玩法修改器变量</h3>
+			<li class="variableitem"><span class="methodexample">playbackRate</span> - 默认值：1</li>
+			<li class="variableitem"><span class="methodexample">healthGainMult</span> - 默认值：1</li>
+			<li class="variableitem"><span class="methodexample">healthLossMult</span> - 默认值：1</li>
+			<li class="variableitem"><span class="methodexample">instakillOnMiss</span> - 默认值：false</li>
+			<li class="variableitem"><span class="methodexample">practice</span> - 默认值：false</li>
+			<li class="variableitem"><span class="methodexample">botPlay</span> - 默认值：false</li>
+			<hr>
+			<h3>音符轨变量</h3>
+			<li class="variableitem"><span class="methodexample">defaultPlayerStrumX0</span> - 玩家的左音符 X：732</li>
+			<li class="variableitem"><span class="methodexample">defaultPlayerStrumY0</span> - 玩家的左音符 Y：50（上滚）- 570（下滚）</li>
+			<li class="variableitem"><span class="methodexample">defaultPlayerStrumX1</span> - 玩家的下音符 X：844</li>
+			<li class="variableitem"><span class="methodexample">defaultPlayerStrumY1</span> - 玩家的下音符 Y：50（上滚）- 570（下滚）</li>
+			<li class="variableitem"><span class="methodexample">defaultPlayerStrumX2</span> - 玩家的上音符 X：956</li>
+			<li class="variableitem"><span class="methodexample">defaultPlayerStrumY2</span> - 玩家的上音符 Y：50（上滚）- 570（下滚）</li>
+			<li class="variableitem"><span class="methodexample">defaultPlayerStrumX3</span> - 玩家的右音符 X：1068</li>
+			<li class="variableitem"><span class="methodexample">defaultPlayerStrumY3</span> - 玩家的右音符 Y：50（上滚）- 570（下滚）</li>
+			<li class="variableitem"><span class="methodexample">defaultOpponentStrumX0</span> - 对手方的左音符 X：92</li>
+			<li class="variableitem"><span class="methodexample">defaultOpponentStrumY0</span> - 对手方的左音符 Y：50（上滚）- 570（下滚）</li>
+			<li class="variableitem"><span class="methodexample">defaultOpponentStrumX1</span> - 对手方的下音符 X：204</li>
+			<li class="variableitem"><span class="methodexample">defaultOpponentStrumY1</span> - 对手方的下音符 Y：50（上滚）- 570（下滚）</li>
+			<li class="variableitem"><span class="methodexample">defaultOpponentStrumX2</span> - 对手方的上音符 X：316</li>
+			<li class="variableitem"><span class="methodexample">defaultOpponentStrumY2</span> - 对手方的上音符 Y：50（上滚）- 570（下滚）</li>
+			<li class="variableitem"><span class="methodexample">defaultOpponentStrumX3</span> - 对手方的右音符 X：428</li>
+			<li class="variableitem"><span class="methodexample">defaultOpponentStrumY3</span> - 对手方的右音符 Y：50（上滚）- 570（下滚）</li>
+			<p style="color: gray">注意：所有音符轨变量只在 "onCountdownStarted" 被调用后才可用，否则它们的值为 0。</p>
+			<hr>
+			<h3>角色变量</h3>
+			<li class="variableitem"><span class="methodexample">defaultBoyfriendX</span> - 玩家组 X，如舞台 .JSON 所示</li>
+			<li class="variableitem"><span class="methodexample">defaultBoyfriendY</span> - 玩家组 Y，如舞台 .JSON 所示</li>
+			<li class="variableitem"><span class="methodexample">defaultOpponentX</span> - 对手组 X，如舞台 .JSON 所示</li>
+			<li class="variableitem"><span class="methodexample">defaultOpponentY</span> - 对手组 Y，如舞台 .JSON 所示</li>
+			<li class="variableitem"><span class="methodexample">defaultGirlfriendX</span> - 女友组 X，如舞台 .JSON 所示</li>
+			<li class="variableitem"><span class="methodexample">defaultGirlfriendY</span> - 女友组 Y，如舞台 .JSON 所示</li>
+			<br>
+			<li class="variableitem"><span class="methodexample">boyfriendName</span> - 当前玩家角色的 .JSON 名称（不含扩展名）。</li>
+			<li class="variableitem"><span class="methodexample">dadName</span> - 当前对手角色的 .JSON 名称（不含扩展名）。</li>
+			<li class="variableitem"><span class="methodexample">gfName</span> - 当前女友角色的 .JSON 名称（不含扩展名）。</li>
+			<hr>
+			<h3>backend.ClientPrefs 变量</h3>
+			<li class="variableitem"><span class="methodexample">downscroll</span> - 默认值：false</li>
+			<li class="variableitem"><span class="methodexample">middlescroll</span> - 默认值：false</li>
+			<li class="variableitem"><span class="methodexample">framerate</span> - 默认值：60</li>
+			<li class="variableitem"><span class="methodexample">ghostTapping</span> - 默认值：true</li>
+			<li class="variableitem"><span class="methodexample">hideHud</span> - 默认值：false</li>
+			<li class="variableitem"><span class="methodexample">timeBarType</span> - 默认值："Time Left"</li>
+			<li class="variableitem"><span class="methodexample">scoreZoom</span> - 默认值：true</li>
+			<li class="variableitem"><span class="methodexample">cameraZoomOnBeat</span> - 默认值：true</li>
+			<li class="variableitem"><span class="methodexample">flashingLights</span> - 默认值：true</li>
+			<li class="variableitem"><span class="methodexample">noteOffset</span> - 默认值：0</li>
+			<li class="variableitem"><span class="methodexample">healthBarAlpha</span> - 默认值：1.0</li>
+			<li class="variableitem"><span class="methodexample">noResetButton</span> - 默认值：false</li>
+			<li class="variableitem"><span class="methodexample">lowQuality</span> - 默认值：false</li>
+			<li class="variableitem"><span class="methodexample">shadersEnabled</span> - 默认值：true</li>
+			<li class="variableitem"><span class="methodexample">guitarHeroSustains</span> - 默认值：true</li>
+			<li class="variableitem"><span class="methodexample">noteSkin</span> - 默认值："Default"</li>
+			<li class="variableitem"><span class="methodexample">splashSkin</span> - 默认值："Psych"</li>
+			<li class="variableitem"><span class="methodexample">splashAlpha</span> - 默认值：0.6</li>
+			<br>
+			<li class="variableitem"><span class="methodexample">noteSkinPostfix</span> - 音符皮肤文件路径后缀（示例："-future"、"-chip"，Default 为空）。</li>
+			<li class="variableitem"><span class="methodexample">splashSkinPostfix</span> - 音符溅射文件路径后缀（示例："-diamond"、"-vanilla"，Psych 为空）。</li>
+		</div>
+	</body>
+</html>

@@ -120,7 +120,7 @@
     <h2 class="sec">常见问题 FAQ</h2>
     <article>
       <h4>Q：我想编译游戏，但一直失败！</h4>
-      <p>试试更换你的库版本，或下载旧版本的 Haxe，<a href="https://github.com/ShadowMario/FNF-PsychEngine/wiki/Libraries-versions" target="_blank">点击这里查看已确认可用的版本。</a></p>
+      <p>试试更换你的库版本，或下载旧版本的 Haxe，<a href="#libs" target="_blank">点击这里查看已确认可用的版本。</a></p>
 
       <h4>Q：我使用的是下载版构建，引擎找不到某个文件！</h4>
       <p>请确保你把文件放进了 <code>mods/</code> 文件夹，而不是 <code>assets/</code> 文件夹。</p>
@@ -147,10 +147,10 @@ Shadow Mario::shadowmario::Main Programmer of Psych Engine::https://ko-fi.com/sh
 BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbsub3::FFDD33</code></pre>
 
       <h4>Q：如何添加自定义成就 / 奖杯？</h4>
-      <p><a href="https://pastebin.com/raw/3pJKDX6v" target="_blank">复制这段文本</a>，粘贴到 <code>YourModFolder/data/achievements.json</code>。你可以把成就图片放进 <code>YourModFolder/images/achievements/</code>，如果你解压了 Mod 模板 zip，请务必阅读其中自带的 readme 文件。</p>
+      <p><a href="assets/wiki/files/achievements.json" target="_blank">复制这段文本</a>，粘贴到 <code>YourModFolder/data/achievements.json</code>。你可以把成就图片放进 <code>YourModFolder/images/achievements/</code>，如果你解压了 Mod 模板 zip，请务必阅读其中自带的 readme 文件。</p>
 
       <h4>Q：如何为我的模组添加设置项？</h4>
-      <p><a href="https://pastebin.com/raw/EMu20Fyx" target="_blank">复制这段文本</a>，粘贴到 <code>YourModFolder/data/settings.json</code>。</p>
+      <p><a href="assets/wiki/files/settings.json" target="_blank">复制这段文本</a>，粘贴到 <code>YourModFolder/data/settings.json</code>。</p>
 
       <h4>纹理图集帮助</h4>
       <p><a href="https://lib.haxe.org/p/flxanimate/" target="_blank">在本页面底部阅读相关内容。</a></p>
@@ -167,11 +167,11 @@ BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbs
       <h3>方法一（Lua 与源码均可）</h3>
       <h4>打开主编辑器菜单</h4>
       <p>在主菜单中按下 <span class="kbd">7</span>，然后选择 <strong>Week Editor（周目编辑器）</strong>。</p>
-      <img src="https://i.imgur.com/LLFVnhn.png" alt="主菜单按下7后打开的编辑器主菜单">
+      <img src="assets/wiki/img/img_01.png" alt="主菜单按下7后打开的编辑器主菜单">
       <div class="img-cap">编辑器主菜单</div>
 
       <p>切换到 <strong>"Other"</strong> 标签页，在 <strong>"Difficulties"</strong> 一栏中写入你的难度名称。</p>
-      <img src="https://i.imgur.com/ppvOPJj.png" alt="周目编辑器 Other 标签页中的 Difficulties 设置">
+      <img src="assets/wiki/img/img_02.png" alt="周目编辑器 Other 标签页中的 Difficulties 设置">
       <div class="img-cap">在 Difficulties 中填写难度名称</div>
 
       <p>保存你的周目，就基本大功告成了！跳过本页的方法二，直接前往 <a href="#difficulty-files">"所需文件"</a> 部分。</p>
@@ -180,19 +180,19 @@ BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbs
       <h4>添加到难度列表</h4>
       <p>这可能是最简单的部分。我们的难度将命名为 <code>Crazy</code>，谱面后缀为 <code>-crazy</code>。</p>
       <p>打开 <code>source/</code> 中的 <code>CoolUtil.hx</code>，在文件最开头你会看到这个数组：</p>
-      <img src="https://i.imgur.com/qjzt2vG.png" alt="CoolUtil.hx 中的难度数组">
+      <img src="assets/wiki/img/img_03.png" alt="CoolUtil.hx 中的难度数组">
       <div class="img-cap">难度数组</div>
       <p>把你的新难度添加进去，就像这样：</p>
-      <img src="https://i.imgur.com/bgHCHYF.png" alt="向难度数组中添加新难度">
+      <img src="assets/wiki/img/img_04.png" alt="向难度数组中添加新难度">
       <div class="img-cap">添加新难度</div>
 
       <h3 id="difficulty-files">所需文件</h3>
       <p>你需要一张用于剧情模式菜单的难度图片，同时还得为所有歌曲制作 Crazy 难度的谱面。下面是我的 Crazy 难度示例图片：</p>
-      <img src="https://i.imgur.com/mvaseyY.png" alt="Crazy 难度示例图片">
+      <img src="assets/wiki/img/img_05.png" alt="Crazy 难度示例图片">
       <div class="img-cap">Crazy 难度图片</div>
       <p>把这张图片放进 <code>assets/preload/images/menudifficulties/</code>，命名为 <code>crazy.png</code>，就大功告成了！如果你一切操作正确，它应当能正常显示并工作。</p>
-      <img src="https://i.imgur.com/MDzP1PF.png" alt="难度设置完成后的效果">
-      <img src="https://i.imgur.com/qHY7beU.png" alt="难度选择界面效果">
+      <img src="assets/wiki/img/img_06.png" alt="难度设置完成后的效果">
+      <img src="assets/wiki/img/img_07.png" alt="难度选择界面效果">
     </article>
   </section>
 
@@ -210,17 +210,17 @@ BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbs
       <h3>打开周目编辑器</h3>
       <p>进入主菜单，按下 <span class="kbd">7</span> 打开编辑器主菜单。</p>
       <p>（这就是主菜单，以防你不知道它指的是什么。）</p>
-      <img src="https://camo.githubusercontent.com/4a941d0ab91ba6cbe9d132b824b7d018a40962434e4a942276c53abe3248984d/68747470733a2f2f692e696d6775722e636f6d2f4e7038754e726f2e706e67" alt="主菜单界面">
+      <img src="assets/wiki/img/img_08.png" alt="主菜单界面">
       <div class="img-cap">主菜单</div>
 
       <p>选择 <strong>"Week Editor"</strong> 选项，你应该会看到：</p>
-      <img src="https://i.imgur.com/1QWKtA5.png" alt="周目编辑器界面">
+      <img src="assets/wiki/img/img_09.png" alt="周目编辑器界面">
       <div class="img-cap">周目编辑器</div>
 
       <h3>编辑你的周目</h3>
       <p>现在你已进入周目编辑器，直接填写所有字段并把你的歌曲添加进去。</p>
       <p>之后，点击 <strong>"Freeplay"</strong> 按钮。</p>
-      <img src="https://i.imgur.com/gw8bBhN.png" alt="周目编辑器中的 Freeplay 按钮">
+      <img src="assets/wiki/img/img_10.png" alt="周目编辑器中的 Freeplay 按钮">
       <div class="img-cap">Freeplay 按钮</div>
       <p>现在，设置你的周目在 Freeplay 菜单中的外观。</p>
       <p>完成后，你就可以把它保存到 <code>mods/weeks/</code> 了，保存时<strong>不要更改文件名</strong>！</p>
@@ -228,7 +228,7 @@ BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbs
       <h3>菜单 / 剧情模式角色</h3>
       <p>进入编辑器主菜单，选择 <strong>Menu Characters Editor（菜单角色编辑器）</strong>。</p>
       <p>角色的图片和 XML 文件应放在 <code>mods/images/menucharacters/</code> 内。</p>
-      <img src="https://i.imgur.com/saAxAQz.png" alt="菜单角色编辑器界面">
+      <img src="assets/wiki/img/img_11.png" alt="菜单角色编辑器界面">
       <div class="img-cap">菜单角色编辑器</div>
       <p>编辑完成后，将生成的 .json 保存在你的角色所使用图片的同一个文件夹中。</p>
     </article>
@@ -247,24 +247,24 @@ BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbs
       <p>在歌曲进行中按下 <span class="kbd">8</span> 打开角色编辑器。</p>
       <p>在本例中，我将制作一个名为 <code>bf-bald</code> 的角色，其 .png/.xml 文件名为 <code>BaldBF_Assets</code>，血条图标文件名为 <code>bf-bald.png</code>。</p>
       <p>打开角色编辑器后，你应该看到：</p>
-      <img src="https://i.imgur.com/tR05EMP.png" alt="角色编辑器界面">
+      <img src="assets/wiki/img/img_12.png" alt="角色编辑器界面">
       <div class="img-cap">角色编辑器</div>
 
       <p>首先，非常重要的一点：你需要勾选 / 取消勾选该角色是否为 <strong>可游玩（Playable）</strong> 的复选框。在我的例子中，我将制作一个可游玩角色。</p>
-      <img src="https://i.imgur.com/9hc8TQg.png" alt="Playable 复选框">
+      <img src="assets/wiki/img/img_13.png" alt="Playable 复选框">
       <div class="img-cap">Playable 选项</div>
 
       <p>现在只需输入角色图片和血条图标的名称，然后点击 <strong>"Reload image"</strong>（重新加载图片）按钮：</p>
-      <img src="https://i.imgur.com/CaCGvu7.png" alt="Reload image 按钮">
+      <img src="assets/wiki/img/img_14.png" alt="Reload image 按钮">
       <div class="img-cap">Reload image</div>
 
       <p>加载完成后，你还需要将角色调整到你喜欢的位置。</p>
       <p>在我的例子中，我的设置如下：</p>
-      <img src="https://i.imgur.com/NbK8ezF.png" alt="角色位置设置">
+      <img src="assets/wiki/img/img_15.png" alt="角色位置设置">
       <div class="img-cap">位置设置</div>
 
       <p>现在，你只需要添加动画并配置偏移（Offsets）：</p>
-      <img src="https://i.imgur.com/3YxaDNB.png" alt="添加动画与配置偏移">
+      <img src="assets/wiki/img/img_16.png" alt="添加动画与配置偏移">
       <div class="img-cap">动画与偏移</div>
 
       <p>完成后，转到 <strong>Character</strong> 标签页并点击 <strong>"Save Character"</strong>（保存角色）按钮。</p>
@@ -272,7 +272,7 @@ BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbs
 
       <h3>最终结果</h3>
       <p>打开谱面编辑器（Chart Editor），把 Boyfriend/Opponent（男友/对手）设置为你的新角色，如果一切正确，它应该能正常工作。</p>
-      <img src="https://i.imgur.com/Bd6f3GW.png" alt="最终角色效果">
+      <img src="assets/wiki/img/img_17.png" alt="最终角色效果">
     </article>
   </section>
 
@@ -281,14 +281,14 @@ BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbs
     <h2 class="sec">创建事件</h2>
     <article>
       <h3>在下载版构建中</h3>
-      <p>最简单的方式是编辑我的<a href="https://drive.google.com/file/d/1ysrKh-C7u9hb-uF2HUDs2fo8ch1QszPe" target="_blank">示例事件脚本</a>，把里面的文件解压到 <code>mods/custom_events/</code> 中。</p>
+      <p>最简单的方式是编辑我的<a href="assets/wiki/files/OpponentFadeEvent.zip" target="_blank">示例事件脚本</a>，把里面的文件解压到 <code>mods/custom_events/</code> 中。</p>
 
       <hr>
 
       <h3>在源码中</h3>
       <h4>添加到谱面编辑器</h4>
       <p><strong>1.</strong> 打开 <code>states/editors/ChartingState.hx</code>，在第 70 行左右你会看到 <code>defaultEvents</code> 数组。</p>
-      <img src="https://github.com/user-attachments/assets/4b2dc450-34f9-4647-a178-652b6acfbd8f" alt="ChartingState.hx 中的 defaultEvents 数组">
+      <img src="assets/wiki/img/img_18.png" alt="ChartingState.hx 中的 defaultEvents 数组">
       <div class="img-cap">defaultEvents 数组</div>
       <p><strong>2.</strong> 把你的新事件名称和描述添加进去。</p>
 
@@ -297,7 +297,7 @@ BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbs
       <h4>编写你的事件代码</h4>
       <p><strong>1.</strong> 打开 <code>PlayState.hx</code>。</p>
       <p><strong>2.</strong> 搜索名为 <code>triggerEventNote</code> 的函数，添加一个使用你事件名称的新 case，并在那里编写你的事件逻辑。</p>
-      <img src="https://user-images.githubusercontent.com/44785097/127798675-d56631da-6fb6-4926-b267-9f5f81ba4d91.png" alt="triggerEventNote 函数">
+      <img src="assets/wiki/img/img_19.png" alt="triggerEventNote 函数">
       <div class="img-cap">triggerEventNote</div>
 
       <hr>
@@ -361,8 +361,8 @@ BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbs
 
       <h3>示例</h3>
       <ul>
-        <li><a href="https://drive.google.com/file/d/1pZNK2Y2KrWOMxA-Iegmt0n1XcvAduGGp/view?usp=sharing" target="_blank">基础游戏复刻 / 模板</a> —— 将其作为 <code>mods/My-Mod/data/LoadingScreen.hx</code> 使用。</li>
-        <li><a href="https://drive.google.com/file/d/1sXR-tmOOeeHk2T0_fBajpuigesDug6c0/view?usp=sharing" target="_blank">龙珠Z：布欧的愤怒 —— 加载小游戏</a> —— 赛亚人随机出现在屏幕上，狂按 WASD / 方向键让它们生成得更快，同时会把加载界面延迟 10 秒（用于测试）。</li>
+        <li><a href="assets/wiki/files/LoadingScreen.hx" target="_blank">基础游戏复刻 / 模板</a> —— 将其作为 <code>mods/My-Mod/data/LoadingScreen.hx</code> 使用。</li>
+        <li><a href="assets/wiki/files/Budokai3-LoadingScreen.zip" target="_blank">龙珠Z：布欧的愤怒 —— 加载小游戏</a> —— 赛亚人随机出现在屏幕上，狂按 WASD / 方向键让它们生成得更快，同时会把加载界面延迟 10 秒（用于测试）。</li>
       </ul>
     </article>
   </section>
@@ -374,17 +374,17 @@ BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbs
       <h3>角色 / 立绘</h3>
       <h4>所需文件</h4>
       <p>角色的立绘 .png 和 .xml 文件。</p>
-      <img src="https://i.imgur.com/jtXKRaT.png" alt="角色立绘文件示例">
+      <img src="assets/wiki/img/img_20.png" alt="角色立绘文件示例">
       <div class="img-cap">立绘文件</div>
 
       <h4>制作立绘</h4>
       <p>进入主菜单，按下 <span class="kbd">7</span> 打开编辑器主菜单。</p>
       <p>（这就是主菜单，以防你不知道它指的是什么。）</p>
-      <img src="https://i.imgur.com/Np8uNro.png" alt="主菜单界面">
+      <img src="assets/wiki/img/img_21.png" alt="主菜单界面">
       <div class="img-cap">主菜单</div>
       <p>然后选择 <strong>"Dialogue Portrait Editor"（对话立绘编辑器）</strong>。</p>
       <p>进入后，你应该会看到：</p>
-      <img src="https://i.imgur.com/nlWlNpp.png" alt="对话立绘编辑器界面">
+      <img src="assets/wiki/img/img_22.png" alt="对话立绘编辑器界面">
       <div class="img-cap">对话立绘编辑器</div>
       <p>填写字段并添加你想要的动画。</p>
       <p>之后，将你的新对话立绘 JSON 文件保存到 <code>mods/images/dialogues/</code>。</p>
@@ -392,20 +392,20 @@ BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbs
 
       <h3>对话</h3>
       <p>打开编辑器主菜单，选择 <strong>"Dialogue Editor"（对话编辑器）</strong>。</p>
-      <img src="https://i.imgur.com/PvoWMVs.png" alt="对话编辑器界面">
+      <img src="assets/wiki/img/img_23.png" alt="对话编辑器界面">
       <div class="img-cap">对话编辑器</div>
       <p>只需阅读屏幕上方显示的文字，它会解释如何使用该编辑器。</p>
       <p>按你的需求填写字段，然后将生成的 dialogue.json 文件保存到与你的歌曲谱面相同的文件夹中。</p>
 
       <h3>播放你的对话（Lua / 下载版构建）</h3>
-      <p><a href="https://drive.google.com/file/d/15SMMmz5xpNompGne6S7GgEjfqEOu48xx" target="_blank">点击这里下载此脚本（把它放进你歌曲的谱面文件夹中）。</a></p>
+      <p><a href="assets/wiki/files/DragNDropDialogue.zip" target="_blank">点击这里下载此脚本（把它放进你歌曲的谱面文件夹中）。</a></p>
 
       <h3>播放你的对话（源码）</h3>
       <p>进入 <code>source/PlayState.hx</code>，搜索这一行：</p>
-      <img src="https://i.imgur.com/RrcgUzv.png" alt="PlayState.hx 中需要修改的行">
+      <img src="assets/wiki/img/img_24.png" alt="PlayState.hx 中需要修改的行">
       <div class="img-cap">需要修改的位置</div>
       <p>现在把它改成这样（显然要把 "your-song-name" 替换为……你的歌曲名称）：</p>
-      <img src="https://i.imgur.com/jjS6zGB.png" alt="修改后的代码">
+      <img src="assets/wiki/img/img_25.png" alt="修改后的代码">
       <div class="img-cap">修改后</div>
       <p>编译你的构建，就可以使用了！</p>
     </article>
@@ -416,16 +416,16 @@ BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbs
     <h2 class="sec">从 Aseprite 导出 / 导入</h2>
     <article>
       <p>首先，你必须为你的所有动画<strong>打好标签（Tag）</strong>：</p>
-      <img src="https://github.com/ShadowMario/FNF-PsychEngine/assets/44785097/969e4710-5ee8-46a4-b085-5241843eee24" alt="Aseprite 中为动画打标签">
-      <img src="https://github.com/ShadowMario/FNF-PsychEngine/assets/44785097/801b5a59-61b1-494a-8a44-ca1b4de294f3" alt="Aseprite 标签设置">
+      <img src="assets/wiki/img/img_26.png" alt="Aseprite 中为动画打标签">
+      <img src="assets/wiki/img/img_27.png" alt="Aseprite 标签设置">
       <div class="img-cap">为动画打标签</div>
 
       <p>现在你可以<strong>导出</strong>它了，进入 <code>文件 &gt; 导出精灵表（Export Sprite Sheet）</code>：</p>
-      <img src="https://github.com/ShadowMario/FNF-PsychEngine/assets/44785097/0cf04206-b041-4a36-829f-eaf03698b62d" alt="Aseprite 导出精灵表">
+      <img src="assets/wiki/img/img_28.png" alt="Aseprite 导出精灵表">
       <div class="img-cap">导出精灵表</div>
 
       <p>现在，<strong>修改所有标红的方框</strong>，这里是 Item Filename 文本 <code>{tag}{tagframe0000}</code>：</p>
-      <img src="https://github.com/ShadowMario/FNF-PsychEngine/assets/44785097/7096d1f5-3bdf-4af4-8ed1-5753deb22233" alt="Aseprite 导出设置中的文件名格式">
+      <img src="assets/wiki/img/img_29.png" alt="Aseprite 导出设置中的文件名格式">
       <div class="img-cap">修改导出文件名格式</div>
 
       <p>现在你应该可以像处理 Animate .fla 文件一样，在游戏内的角色编辑器中导入它了！</p>
@@ -508,8 +508,8 @@ BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbs
   <section id="lua-api">
     <h2 class="sec">Lua 脚本 API</h2>
     <article>
-      <p>此页面已迁移，<a href="https://shadowmario.github.io/psychengine.lua/" target="_blank">点击这里前往。</a></p>
-      <p>或者去中文页，<a href="https://zhou9468jc.dev.ybccode.com/project10/pewiki/psychluaapi" target="_blank">点击这里前往。</a></p>
+      <p>此页面已迁移，<a href="psych_api/index.html" target="_blank">点击这里前往。</a></p>
+      <p>或者去中文页，<a href="psych_api/index.html" target="_blank">点击这里前往。</a></p>
     </article>
   </section>
 

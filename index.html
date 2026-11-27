@@ -1,526 +1,743 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Psych Engine 官方 Wiki（中文版）</title>
-<style>
-  :root{
-    --bg:#f5f6f8; --card:#ffffff; --text:#23272f; --muted:#5b6472;
-    --border:#e4e7ec; --accent:#e04a7a; --accent-soft:#fdeef3;
-    --code-bg:#282c34; --code-text:#e6e6e6; --head:#1c1f26;
-    --link:#2b6cb0; --shadow:0 1px 3px rgba(0,0,0,.06);
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.7;font-size:15px}
-  /* 顶部导航 */
-  .topbar{position:sticky;top:0;z-index:50;background:#1c1f26;color:#fff;
-    box-shadow:0 1px 6px rgba(0,0,0,.25)}
-  .topbar-inner{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
-  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:0 0 auto}
-  .topnav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-  .topnav a{color:#cfd3da;text-decoration:none;font-size:13px;padding:5px 9px;border-radius:6px}
-  .topnav a:hover{background:#343a45;color:#fff}
-  .wrap{max-width:1000px;margin:0 auto;padding:26px 20px 70px}
-  /* 首页 hero */
-  .hero{background:linear-gradient(135deg,#2a2f3a 0%,#1c1f26 100%);color:#fff;border-radius:14px;
-    padding:36px 34px;margin-bottom:26px}
-  .hero h1{margin:0 0 8px;font-size:28px}
-  .hero p{margin:4px 0;color:#c9ced6;font-size:15px}
-  .hero .tag{display:inline-block;margin-top:14px;background:var(--accent);color:#fff;font-size:12px;
-    padding:4px 12px;border-radius:20px;font-weight:600}
-  h2.sec{font-size:23px;border-left:5px solid var(--accent);padding-left:12px;margin:44px 0 6px;color:var(--head)}
-  .sec-desc{color:var(--muted);font-size:14px;margin:0 0 16px;padding-left:17px}
-  /* 目录卡片 */
-  .toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:6px}
-  .toc-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;
-    text-decoration:none;color:var(--text);box-shadow:var(--shadow);transition:.15s}
-  .toc-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-  .toc-card b{display:block;font-size:15px;color:var(--head);margin-bottom:3px}
-  .toc-card span{font-size:12.5px;color:var(--muted)}
-  /* 内容卡片 */
-  article{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:26px 30px;margin-bottom:22px;box-shadow:var(--shadow)}
-  article h3{margin:26px 0 8px;font-size:19px;color:var(--head)}
-  article h4{margin:20px 0 6px;font-size:16px;color:var(--head)}
-  article p{margin:8px 0}
-  article ul,article ol{margin:8px 0;padding-left:24px}
-  article li{margin:4px 0}
-  article hr{border:none;border-top:1px solid var(--border);margin:22px 0}
-  code{background:#eef0f3;color:#b0345e;padding:2px 6px;border-radius:5px;font-family:Consolas,Menlo,monospace;font-size:13px}
-  pre{background:var(--code-bg);color:var(--code-text);padding:16px 18px;border-radius:10px;overflow-x:auto;
-    font-family:Consolas,Menlo,monospace;font-size:13px;line-height:1.6}
-  pre code{background:none;color:var(--code-text);padding:0}
-  a{color:var(--link)}
-  a:hover{text-decoration:none}
-  .note{background:#fff8e6;border:1px solid #f0dfae;border-left:4px solid #e6b93c;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px}
-  .tip{background:var(--accent-soft);border:1px solid #f6c9d8;border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px}
-  .kbd{background:#eef0f3;border:1px solid #d4d8de;border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:12.5px;font-family:Consolas,monospace}
-  img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--border);margin:8px 0}
-  .img-cap{color:var(--muted);font-size:12.5px;margin:-2px 0 14px}
-  .foot{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0 8px}
-  .divider{height:1px;background:var(--border);margin:34px 0}
-  @media(max-width:640px){.wrap{padding:18px 14px}.hero{padding:24px 20px}article{padding:20px 18px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <title>个人主页 · 快捷导航</title>
+
+  <!-- ============================================================
+       ⚙️ 自定义配置区 —— 所有可调整的内容都在这里集中修改
+       修改后保存刷新即可生效，无需改动下方任何代码
+  ============================================================ -->
+  <script>
+    // ---------- 1. 个人基本信息 ----------
+    const siteConfig = {
+      // 浏览器标签页标题 (同时用于页面标题)
+      pageTitle: '难寄期许的主页',
+
+      // 头像 Emoji 图标
+      avatarEmoji: '',
+
+      // 头像图片地址（留空就用上面的 Emoji；填了图片会自动裁成圆形铺满这个彩色圈）
+      // 支持外链 https://... ，也支持站内路径 /project10/xxx.png
+      avatarImage: 'favicon.png',
+
+      // 主标题 (大字显示) 现在支持 HTML 标签了！
+	  title: '你好，我是 难寄期许',
+
+      // 副标题 (标题下方的小胶囊)
+      subtitle: '我之前服务器炸了 /(ㄒoㄒ)/~~<br>👨‍💻 个人主页 · 快捷导航',
+
+      // 底部签名区域 (数组，将自动用圆点连接)
+	  footerItems: [
+				'由 <del>猿编程</del> <a href="https://www.github.com">GitHub Pages</a> 提供服务器支持',
+				"网页均由个人制作",
+				'致谢：<a href="https://www.chatgpt.com">ChatGPT</a> (主要贡献)  <a href="https://www.doubao.com">豆包</a> (UI设计与次要贡献)',
+				'我<b>没备案</b>bro😈'
+			]
+    };
+
+    // ---------- 2. 导航链接配置 ----------
+    // 要增加导航：在数组末尾按格式加一行 { icon: '🎵', name: '网易云', url: 'https://music.163.com' }
+    // name 也支持 HTML 标签了，比如 name: '<u>必应</u>'
+    const quickLinks = [
+      /*纪念一下吧
+	  { icon: '⬇️', name: '<b style="color:#e11d48;">NEW!</b><br>海外地址<br>高速下载代理',     url: 'https://zhou9468jc.dev.ybccode.com/project10/proxy/' },
+      { icon: '🔗', name: '<b style="color:#e11d48;">NEW!</b><br>他人托管页面',     url: 'https://zhou9468jc.dev.ybccode.com/project10/website/' },
+      { icon: '📂', name: '我的资源库',     url: 'https://zhou9468jc.dev.ybccode.com/project10/english/' },
+      { icon: '🐙', name: '我的GitHub',   url: 'https://github.com/zhou9468jc' },
+      { icon: '📖', name: 'FNF Psych Engine Wiki 中文版',     url: 'https://zhou9468jc.dev.ybccode.com/project10/pewiki/' },
+      { icon: '🖥️', name: 'FNF PE Lua API<br>中文版', url: 'https://zhou9468jc.dev.ybccode.com/project10/pewiki/psychluaapi/' },
+      { icon: '⚙️', name: '沙箱管理页面',     url: 'https://zhou9468jc.dev.ybccode.com/project10/admin/' },
+      { icon: '😀', name: '其他敬请期待',   url: 'https://zhou9468jc.dev.ybccode.com/project10/iwantshow404' }*/
+      { icon: '🐙', name: '我的GitHub',   url: 'pe_wiki.html' },
+	  { icon: '⬇️', name: '直链下载代理',     url: 'https://zhou9468jc.dev.ybccode.com/project12/' },
+      { icon: '📖', name: 'FNF Psych Engine Wiki 中文版',     url: 'psych_api/pe_wiki.html' },
+      { icon: '🖥️', name: 'FNF PE Lua API<br>中文版', url: 'psych_api/index.html' },
+      { icon: '😀', name: '其他敬请期待',   url: 'https://zhou9468jc.github.io/6767676767676767' },
+      { icon: '😢', name: '纪念我原来的服务器',   url: 'https://zhou9468jc.dev.ybccode.com/project10/' }
+    ];
+  </script>
+
+  <!-- ============================================================
+       🎬 入场动画随机选择 —— 每次打开 / 刷新都随机换一种入场方式
+       · 想加新动作：在 ANIM_PRESETS 数组里加一行即可
+       · ix/iy 起始偏移，is 起始缩放，ir 起始角度，ib 起始模糊
+       · 不需要随机时可把 RANDOM_ANIM 改成 false（固定用第一种）
+  ============================================================ -->
+  <script>
+    const RANDOM_ANIM = true;
+
+    const ANIM_PRESETS = [
+      { name: '上浮',    ix: '0px',    iy: '26px',  is: '0.976', ir: '0deg',   ib: '10px' },
+      { name: '下落',    ix: '0px',    iy: '-26px', is: '0.976', ir: '0deg',   ib: '10px' },
+      { name: '左滑',    ix: '-38px',  iy: '0px',   is: '0.990', ir: '-1.6deg', ib: '8px'  },
+      { name: '右滑',    ix: '38px',   iy: '0px',   is: '0.990', ir: '1.6deg',  ib: '8px'  },
+      { name: '放大浮现', ix: '0px',    iy: '8px',   is: '0.925', ir: '0deg',   ib: '14px' },
+      { name: '收拢',    ix: '0px',    iy: '0px',   is: '1.045', ir: '0deg',   ib: '12px' },
+      { name: '斜入',    ix: '-30px',  iy: '24px',  is: '0.970', ir: '-1.8deg', ib: '10px' },
+      { name: '反向斜入', ix: '30px',   iy: '24px',  is: '0.970', ir: '1.8deg',  ib: '10px' },
+      { name: '微微斜下', ix: '-18px',  iy: '-22px', is: '0.980', ir: '-1deg',   ib: '10px' }
+    ];
+
+    (function applyEntryAnim() {
+      const el = document.documentElement;
+      const p = RANDOM_ANIM
+        ? ANIM_PRESETS[Math.floor(Math.random() * ANIM_PRESETS.length)]
+        : ANIM_PRESETS[0];
+
+      el.style.setProperty('--ix', p.ix);
+      el.style.setProperty('--iy', p.iy);
+      el.style.setProperty('--is', p.is);
+      el.style.setProperty('--ir', p.ir);
+      el.style.setProperty('--ib', p.ib);
+
+      // 时长与错峰偶尔也随机一下，避免每次节奏完全一样
+      el.style.setProperty('--dur', (0.62 + Math.random() * 0.34).toFixed(2) + 's');
+      el.style.setProperty('--stag', (0.85 + Math.random() * 0.5).toFixed(2));
+    })();
+  </script>
+
+  <style>
+    /* ============================================================
+       现代化样式（只改外观，DOM 与渲染逻辑未动）
+    ============================================================ */
+    :root {
+      --bg: #eef1f8;
+      --card: rgba(255, 255, 255, 0.72);
+      --card-brd: rgba(255, 255, 255, 0.85);
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --ink-3: #8b95a7;
+      --link-bg: rgba(255, 255, 255, 0.6);
+      --link-bg-h: rgba(255, 255, 255, 0.94);
+      --link-brd: rgba(148, 163, 184, 0.22);
+      --accent: #6366f1;
+      --accent-2: #8b5cf6;
+      --accent-3: #ec4899;
+      --title-a: #0f172a;
+      --title-b: #4338ca;
+      --title-c: #7e22ce;
+      --title-faded: rgba(67, 56, 202, 0.42);
+      --title-line: rgba(15, 23, 42, 0.55);
+      --card-shadow: 0 32px 64px -28px rgba(30, 41, 59, 0.24), 0 2px 8px -4px rgba(30, 41, 59, 0.06);
+      --link-shadow-h: 0 18px 32px -20px rgba(79, 70, 229, 0.55);
+
+      /* 入场动画的默认参数（脚本会随机覆盖，脚本失效时也有兜底） */
+      --ix: 0px;
+      --iy: 26px;
+      --is: 0.976;
+      --ir: 0deg;
+      --ib: 10px;
+      --dur: 0.8s;
+      --stag: 1;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0e1a;
+        --card: rgba(20, 26, 42, 0.66);
+        --card-brd: rgba(148, 163, 184, 0.16);
+        --ink: #e8edf7;
+        --ink-2: #b6c1d4;
+        --ink-3: #7c879b;
+        --link-bg: rgba(148, 163, 184, 0.08);
+        --link-bg-h: rgba(148, 163, 184, 0.18);
+        --link-brd: rgba(148, 163, 184, 0.18);
+        --title-a: #f1f5f9;
+        --title-b: #c7d2fe;
+        --title-c: #e9d5ff;
+        --title-faded: rgba(199, 210, 254, 0.46);
+        --title-line: rgba(226, 232, 240, 0.55);
+        --card-shadow: 0 32px 64px -28px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+        --link-shadow-h: 0 18px 32px -20px rgba(0, 0, 0, 0.9);
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2.2rem 1.4rem;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.6;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(1100px 640px at 8% -12%, rgba(99, 102, 241, 0.22), transparent 62%),
+        radial-gradient(980px 580px at 92% -6%, rgba(236, 72, 153, 0.16), transparent 58%),
+        radial-gradient(820px 720px at 50% 118%, rgba(56, 189, 248, 0.18), transparent 62%);
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    /* ---------- 主卡片：玻璃拟态 ---------- */
+    .home-card {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      padding: 3.4rem 2.6rem 2.4rem;
+      border-radius: 32px;
+      background: var(--card);
+      border: 1px solid var(--card-brd);
+      box-shadow: var(--card-shadow);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      backdrop-filter: blur(22px) saturate(150%);
+      overflow: hidden;
+      animation: cardIn var(--dur) cubic-bezier(0.22, 0.75, 0.3, 1) backwards;
+    }
+
+    /* 卡片顶部的一道光，纯 CSS，不加 DOM */
+    .home-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), var(--accent-3), transparent);
+      opacity: 0.75;
+      animation: lineSweep 1s 0.12s cubic-bezier(0.2, 0.75, 0.3, 1) backwards;
+    }
+
+    /* 左上角的柔光，让卡片有体积感 */
+    .home-card::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -10%;
+      width: 60%;
+      height: 90%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), transparent 62%);
+      pointer-events: none;
+      opacity: 0.9;
+      animation: glowIn 1.1s ease backwards;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .home-card::after {
+        background: radial-gradient(circle at 30% 30%, rgba(129, 140, 248, 0.16), transparent 62%);
+      }
+    }
+
+    /* ---------- 关键帧：方向由 --ix/--iy/--is/--ir/--ib 决定 ---------- */
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translate3d(var(--ix), var(--iy), 0) scale(var(--is)) rotate(var(--ir));
+        filter: blur(var(--ib));
+      }
+      to {
+        opacity: 1;
+        transform: none;
+        filter: blur(0);
+      }
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform:
+          translate3d(calc(var(--ix) * 0.68), calc(var(--iy) * 0.68), 0)
+          scale(calc(1 - (1 - var(--is)) * 0.6))
+          rotate(calc(var(--ir) * 0.5));
+        filter: blur(calc(var(--ib) * 0.6));
+      }
+      to {
+        opacity: 1;
+        transform: none;
+        filter: blur(0);
+      }
+    }
+
+    @keyframes avatarPop {
+      0%   { opacity: 0; transform: scale(0.52) rotate(calc(-24deg + var(--ir) * 3)); }
+      62%  { opacity: 1; transform: scale(1.09) rotate(calc(3deg + var(--ir))); }
+      100% { opacity: 1; transform: none; }
+    }
+
+    @keyframes lineSweep {
+      from { transform: scaleX(0); opacity: 0; }
+      to   { transform: scaleX(1); opacity: 0.75; }
+    }
+
+    @keyframes glowIn {
+      from { opacity: 0; transform: translateX(-14%); }
+      to   { opacity: 0.9; transform: none; }
+    }
+
+    /* ---------- 头像 ---------- */
+    .avatar-badge {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.6rem;
+    }
+
+    .avatar-icon {
+      width: 74px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      line-height: 1;
+      border-radius: 50%;
+      background: linear-gradient(140deg, var(--accent) 0%, var(--accent-2) 58%, var(--accent-3) 100%);
+      box-shadow:
+        0 16px 30px -14px rgba(99, 102, 241, 0.75),
+        0 0 0 6px rgba(255, 255, 255, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1), box-shadow 0.35s ease;
+      animation: avatarPop calc(var(--dur) + 0.05s) 0.04s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+    }
+
+    /* 图片头像：父级圆圈标记（is-img），图片本身用 .avatar-img */
+    .avatar-icon.is-img {
+      padding: 0;
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
+      flex: 0 0 auto;
+    }
+
+    .avatar-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .avatar-icon:hover {
+      transform: translateY(-2px) rotate(-6deg) scale(1.06);
+      box-shadow:
+        0 22px 38px -16px rgba(99, 102, 241, 0.85),
+        0 0 0 6px rgba(255, 255, 255, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .avatar-icon {
+        box-shadow:
+          0 16px 30px -14px rgba(0, 0, 0, 0.85),
+          0 0 0 6px rgba(148, 163, 184, 0.12),
+          inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+    }
+
+    /* ---------- 标题区 ---------- */
+    .greeting {
+      text-align: center;
+      margin-bottom: 2.4rem;
+    }
+
+    .greeting h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+      background-image: linear-gradient(120deg, var(--title-a) 0%, var(--title-b) 58%, var(--title-c) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--title-a);
+      animation: riseIn calc(var(--dur) * 0.95) calc(0.20s * var(--stag)) cubic-bezier(0.22, 0.75, 0.3, 1) backwards;
+    }
+
+    /* “个给”两个字：跟随标题文字颜色，只是半透明 */
+    .strike-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .strike-text {
+      /* 克隆标题同款渐变，再用整体 opacity 做半透明（跟随文字颜色，只是变淡） */
+      background-image: linear-gradient(120deg, var(--title-a) 0%, var(--title-b) 58%, var(--title-c) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      opacity: 0.48;
+      font-style: italic;
+    }
+
+    .strike-line {
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: 50%;
+      height: 3px;
+      transform: translateY(-50%);
+      border-radius: 3px;
+      background: var(--title-line);
+      opacity: 0.62;
+    }
+
+    .greeting p {
+      display: inline-block;
+      padding: 0.42rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      background: var(--link-bg);
+      border: 1px solid var(--link-brd);
+      box-shadow: 0 2px 10px -6px rgba(15, 23, 42, 0.25);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      animation: riseIn calc(var(--dur) * 0.95) calc(0.30s * var(--stag)) cubic-bezier(0.22, 0.75, 0.3, 1) backwards;
+    }
+
+    /* ---------- 导航网格 ---------- */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+      gap: 0.95rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .nav-link {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      padding: 1.35rem 0.7rem 1.25rem;
+      border-radius: 22px;
+      background: var(--link-bg);
+      border: 1px solid var(--link-brd);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 550;
+      line-height: 1.35;
+      text-align: center;
+      overflow: hidden;
+      transform: translateY(0);
+      transition:
+        transform 0.28s cubic-bezier(0.2, 0.75, 0.3, 1),
+        box-shadow 0.28s ease,
+        background-color 0.28s ease,
+        border-color 0.28s ease;
+      animation: riseIn var(--dur) cubic-bezier(0.22, 0.75, 0.3, 1) backwards;
+    }
+
+    /* 依次入场（纯 CSS 延迟，不用改 JS） */
+    .nav-link:nth-child(1) { animation-delay: calc(0.18s * var(--stag)); }
+    .nav-link:nth-child(2) { animation-delay: calc(0.24s * var(--stag)); }
+    .nav-link:nth-child(3) { animation-delay: calc(0.30s * var(--stag)); }
+    .nav-link:nth-child(4) { animation-delay: calc(0.36s * var(--stag)); }
+    .nav-link:nth-child(5) { animation-delay: calc(0.42s * var(--stag)); }
+    .nav-link:nth-child(6) { animation-delay: calc(0.48s * var(--stag)); }
+    .nav-link:nth-child(7) { animation-delay: calc(0.54s * var(--stag)); }
+    .nav-link:nth-child(8) { animation-delay: calc(0.60s * var(--stag)); }
+
+    .nav-link:hover {
+      background: var(--link-bg-h);
+      border-color: rgba(99, 102, 241, 0.42);
+      transform: translateY(-5px);
+      box-shadow: var(--link-shadow-h);
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-link:active {
+      transform: translateY(-2px) scale(0.99);
+    }
+
+    .nav-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* 底部渐变细条，hover 时展开 */
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 0;
+      height: 3px;
+      border-radius: 999px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      opacity: 0.9;
+      transition: width 0.32s cubic-bezier(0.2, 0.75, 0.3, 1);
+    }
+
+    .nav-link:hover::after {
+      width: 48px;
+    }
+
+    /* 图标做成柔和的圆形底托 */
+    .nav-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      font-size: 1.65rem;
+      line-height: 1;
+      background: linear-gradient(150deg, rgba(99, 102, 241, 0.14), rgba(139, 92, 246, 0.08));
+      border: 1px solid rgba(99, 102, 241, 0.16);
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1), background 0.3s ease;
+    }
+
+    .nav-link:hover .nav-icon {
+      transform: scale(1.08) rotate(-4deg);
+      background: linear-gradient(150deg, rgba(99, 102, 241, 0.24), rgba(236, 72, 153, 0.14));
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .nav-icon {
+        background: linear-gradient(150deg, rgba(148, 163, 184, 0.14), rgba(148, 163, 184, 0.06));
+        border-color: rgba(148, 163, 184, 0.16);
+      }
+      .nav-link:hover .nav-icon {
+        background: linear-gradient(150deg, rgba(129, 140, 248, 0.28), rgba(236, 72, 153, 0.18));
+      }
+    }
+
+    /* ---------- 底部签名 ---------- */
+    .footer-note {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.35rem 0.6rem;
+      margin-top: 1.9rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 0.78rem;
+      color: var(--ink-3);
+      letter-spacing: 0.01em;
+      animation: riseIn calc(var(--dur) * 0.9) calc(0.66s * var(--stag)) cubic-bezier(0.22, 0.75, 0.3, 1) backwards;
+    }
+
+    .footer-note span {
+      opacity: 1;
+    }
+
+    .footer-note .f-entry {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .footer-note .dot {
+      opacity: 0.45;
+    }
+
+    .footer-note a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(99, 102, 241, 0.45);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .footer-note a:hover {
+      color: var(--accent-3);
+      border-bottom-color: rgba(236, 72, 153, 0.6);
+    }
+
+    /* ---------- 移动端 ---------- */
+    @media (max-width: 560px) {
+      body {
+        padding: 1.4rem 0.9rem;
+        align-items: start;
+      }
+
+      .home-card {
+        padding: 2.3rem 1.25rem 1.7rem;
+        border-radius: 26px;
+      }
+
+      .avatar-icon {
+        width: 64px;
+        height: 64px;
+        font-size: 1.75rem;
+        box-shadow: 0 12px 24px -12px rgba(99, 102, 241, 0.7), 0 0 0 5px rgba(255, 255, 255, 0.35);
+      }
+
+      .greeting h1 {
+        font-size: 1.6rem;
+      }
+
+      .greeting p {
+        font-size: 0.84rem;
+        padding: 0.34rem 0.95rem;
+      }
+
+      .nav-grid {
+        grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+        gap: 0.7rem;
+      }
+
+      .nav-link {
+        padding: 1.05rem 0.4rem 0.95rem;
+        border-radius: 18px;
+        font-size: 0.84rem;
+      }
+
+      .nav-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.45rem;
+        border-radius: 13px;
+      }
+
+      .footer-note {
+        font-size: 0.72rem;
+        gap: 0.4rem;
+      }
+    }
+
+    /* ---------- 无障碍：尊重系统“减少动态效果” ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      .home-card,
+      .home-card::before,
+      .home-card::after,
+      .nav-link,
+      .avatar-icon,
+      .nav-icon,
+      .greeting h1,
+      .greeting p,
+      .footer-note,
+      .nav-link::after {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="home-card">
+    <div class="avatar-badge">
+      <div class="avatar-icon" id="avatarIcon" aria-hidden="true">👋</div>
+    </div>
 
-<div class="topbar">
-  <div class="topbar-inner">
-    <div class="brand"><span class="dot"></span>Psych Engine 官方 Wiki（中文版）</div>
-    <nav class="topnav">
-      <a href="#home">主页</a>
-      <a href="#faq">FAQ</a>
-      <a href="#difficulty">新难度</a>
-      <a href="#week">新周目</a>
-      <a href="#character">角色</a>
-      <a href="#event">事件</a>
-      <a href="#loading">加载屏</a>
-      <a href="#dialogue">对话</a>
-      <a href="#aseprite">Aseprite</a>
-      <a href="#fix-lua">修复旧 Mod</a>
-      <a href="#libs">库版本</a>
-      <a href="#lua-api">Lua API</a>
-    </nav>
-  </div>
-</div>
+    <div class="greeting">
+      <h1 id="mainTitle">你好，我是 Alex</h1>
+      <p id="subTitle">👨‍💻 个人主页 · 快捷导航</p>
+    </div>
 
-<div class="wrap">
+    <!-- 导航卡片容器，由下方 JavaScript 根据配置数组动态生成 -->
+    <div class="nav-grid" id="navGrid"></div>
 
-  <!-- 主页 -->
-  <section id="home" class="hero">
-    <h1>欢迎来到 Psych Engine 官方 Wiki 中文版</h1>
-    <p>本页面将官方 Psych Engine Wiki 的全部文档内容整理为一份中文单页文档，方便中文模组开发者查阅。</p>
-    <p>说明文字、教程与常见问题均已汉化；函数名、API、代码与路径一律保留英文原文，以确保可直接对照实际代码使用。</p>
-    <span class="tag">Friday Night Funkin' · Psych Engine · Mod 开发指南</span>
-  </section>
-
-  <h2 class="sec" style="margin-top:6px">📖 目录</h2>
-  <p class="sec-desc">点击任意卡片即可跳转到对应章节。</p>
-  <div class="toc">
-    <a class="toc-card" href="#faq"><b>常见问题 FAQ</b><span>编译、文件路径、自定义内容</span></a>
-    <a class="toc-card" href="#difficulty"><b>添加新难度</b><span>编辑器与源码两种方式</span></a>
-    <a class="toc-card" href="#week"><b>添加新周目</b><span>周目编辑器与菜单角色</span></a>
-    <a class="toc-card" href="#character"><b>创建角色</b><span>角色编辑器使用指南</span></a>
-    <a class="toc-card" href="#event"><b>创建事件</b><span>下载版与源码实现</span></a>
-    <a class="toc-card" href="#loading"><b>自定义加载界面</b><span>HScript 加载屏</span></a>
-    <a class="toc-card" href="#dialogue"><b>对话</b><span>立绘与对话制作</span></a>
-    <a class="toc-card" href="#aseprite"><b>Aseprite 导出/导入</b><span>精灵表工作流</span></a>
-    <a class="toc-card" href="#fix-lua"><b>修复旧 Lua Mod</b><span>0.6.x → 1.0 迁移</span></a>
-    <a class="toc-card" href="#libs"><b>库版本参考</b><span>可用的编译依赖版本</span></a>
-    <a class="toc-card" href="#lua-api"><b>Lua 脚本 API</b><span>已迁移至独立站点</span></a>
+    <div class="footer-note" id="footerNote">
+      <!-- 由 JavaScript 动态生成 -->
+    </div>
   </div>
 
-  <div class="divider"></div>
-
-  <!-- FAQ -->
-  <section id="faq">
-    <h2 class="sec">常见问题 FAQ</h2>
-    <article>
-      <h4>Q：我想编译游戏，但一直失败！</h4>
-      <p>试试更换你的库版本，或下载旧版本的 Haxe，<a href="#libs" target="_blank">点击这里查看已确认可用的版本。</a></p>
-
-      <h4>Q：我使用的是下载版构建，引擎找不到某个文件！</h4>
-      <p>请确保你把文件放进了 <code>mods/</code> 文件夹，而不是 <code>assets/</code> 文件夹。</p>
-
-      <h4>Q：如何制作自定义角色？</h4>
-      <p>答：<a href="#character">查看本页"创建角色"章节。</a></p>
-
-      <h4>Q：菜单角色保存在哪里？周目保存在哪里？</h4>
-      <p>答：<a href="#week">查看本页"添加新周目"章节。</a></p>
-
-      <h4>Q：对话立绘保存在哪里？自定义对话存在哪里？如何让对话在歌曲中播放？</h4>
-      <p>答：<a href="#dialogue">查看本页"对话"章节。</a></p>
-
-      <h4>Q：如何创建自定义事件？</h4>
-      <p>答：<a href="#event">查看本页"创建事件"章节。</a></p>
-
-      <h4>Q：如何创建自定义 Credits（制作人员名单）？</h4>
-      <p>创建一个 <code>credits.txt</code>，放在 <code>mods/data/</code> 或 <code>mods/My-Mod/data</code> 文件夹中，每一行应形如：</p>
-      <pre><code>name::iconname::description::link::colorHex</code></pre>
-      <p>对于标题行，只需写名字即可。</p>
-      <p>示例：</p>
-      <pre><code>Main Credits
-Shadow Mario::shadowmario::Main Programmer of Psych Engine::https://ko-fi.com/shadowmario::FFDD33
-BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbsub3::FFDD33</code></pre>
-
-      <h4>Q：如何添加自定义成就 / 奖杯？</h4>
-      <p><a href="assets/wiki/files/achievements.json" target="_blank">复制这段文本</a>，粘贴到 <code>YourModFolder/data/achievements.json</code>。你可以把成就图片放进 <code>YourModFolder/images/achievements/</code>，如果你解压了 Mod 模板 zip，请务必阅读其中自带的 readme 文件。</p>
-
-      <h4>Q：如何为我的模组添加设置项？</h4>
-      <p><a href="assets/wiki/files/settings.json" target="_blank">复制这段文本</a>，粘贴到 <code>YourModFolder/data/settings.json</code>。</p>
-
-      <h4>纹理图集帮助</h4>
-      <p><a href="https://lib.haxe.org/p/flxanimate/" target="_blank">在本页面底部阅读相关内容。</a></p>
-    </article>
-  </section>
-
-  <!-- 新难度 -->
-  <section id="difficulty">
-    <h2 class="sec">添加新难度</h2>
-    <article>
-      <p>在本示例中，我将添加一个名为 <strong>"Crazy"</strong> 的新难度，该难度的所有谱面文件都应以 <code>-crazy</code> 结尾。</p>
-      <p class="tip"><strong>注意：</strong>要在源码中新增难度，你可以选择下面任意一种方法。</p>
-
-      <h3>方法一（Lua 与源码均可）</h3>
-      <h4>打开主编辑器菜单</h4>
-      <p>在主菜单中按下 <span class="kbd">7</span>，然后选择 <strong>Week Editor（周目编辑器）</strong>。</p>
-      <img src="assets/wiki/img/img_01.png" alt="主菜单按下7后打开的编辑器主菜单">
-      <div class="img-cap">编辑器主菜单</div>
-
-      <p>切换到 <strong>"Other"</strong> 标签页，在 <strong>"Difficulties"</strong> 一栏中写入你的难度名称。</p>
-      <img src="assets/wiki/img/img_02.png" alt="周目编辑器 Other 标签页中的 Difficulties 设置">
-      <div class="img-cap">在 Difficulties 中填写难度名称</div>
-
-      <p>保存你的周目，就基本大功告成了！跳过本页的方法二，直接前往 <a href="#difficulty-files">"所需文件"</a> 部分。</p>
-
-      <h3>方法二（仅源码）</h3>
-      <h4>添加到难度列表</h4>
-      <p>这可能是最简单的部分。我们的难度将命名为 <code>Crazy</code>，谱面后缀为 <code>-crazy</code>。</p>
-      <p>打开 <code>source/</code> 中的 <code>CoolUtil.hx</code>，在文件最开头你会看到这个数组：</p>
-      <img src="assets/wiki/img/img_03.png" alt="CoolUtil.hx 中的难度数组">
-      <div class="img-cap">难度数组</div>
-      <p>把你的新难度添加进去，就像这样：</p>
-      <img src="assets/wiki/img/img_04.png" alt="向难度数组中添加新难度">
-      <div class="img-cap">添加新难度</div>
-
-      <h3 id="difficulty-files">所需文件</h3>
-      <p>你需要一张用于剧情模式菜单的难度图片，同时还得为所有歌曲制作 Crazy 难度的谱面。下面是我的 Crazy 难度示例图片：</p>
-      <img src="assets/wiki/img/img_05.png" alt="Crazy 难度示例图片">
-      <div class="img-cap">Crazy 难度图片</div>
-      <p>把这张图片放进 <code>assets/preload/images/menudifficulties/</code>，命名为 <code>crazy.png</code>，就大功告成了！如果你一切操作正确，它应当能正常显示并工作。</p>
-      <img src="assets/wiki/img/img_06.png" alt="难度设置完成后的效果">
-      <img src="assets/wiki/img/img_07.png" alt="难度选择界面效果">
-    </article>
-  </section>
-
-  <!-- 新周目 -->
-  <section id="week">
-    <h2 class="sec">添加新周目</h2>
-    <article>
-      <h3>需求</h3>
-      <ul>
-        <li>（可选）用于你周目的背景，建议为 <strong>1280x386</strong> 的 PNG 文件，且文件名必须以 <code>menu_</code> 开头。</li>
-        <li>（可选）你的菜单角色的 <strong>.png</strong> 和 <strong>.xml</strong> 文件。</li>
-        <li>一张用于周目可选条目（歌曲条目）的图片。</li>
-      </ul>
-
-      <h3>打开周目编辑器</h3>
-      <p>进入主菜单，按下 <span class="kbd">7</span> 打开编辑器主菜单。</p>
-      <p>（这就是主菜单，以防你不知道它指的是什么。）</p>
-      <img src="assets/wiki/img/img_08.png" alt="主菜单界面">
-      <div class="img-cap">主菜单</div>
-
-      <p>选择 <strong>"Week Editor"</strong> 选项，你应该会看到：</p>
-      <img src="assets/wiki/img/img_09.png" alt="周目编辑器界面">
-      <div class="img-cap">周目编辑器</div>
-
-      <h3>编辑你的周目</h3>
-      <p>现在你已进入周目编辑器，直接填写所有字段并把你的歌曲添加进去。</p>
-      <p>之后，点击 <strong>"Freeplay"</strong> 按钮。</p>
-      <img src="assets/wiki/img/img_10.png" alt="周目编辑器中的 Freeplay 按钮">
-      <div class="img-cap">Freeplay 按钮</div>
-      <p>现在，设置你的周目在 Freeplay 菜单中的外观。</p>
-      <p>完成后，你就可以把它保存到 <code>mods/weeks/</code> 了，保存时<strong>不要更改文件名</strong>！</p>
-
-      <h3>菜单 / 剧情模式角色</h3>
-      <p>进入编辑器主菜单，选择 <strong>Menu Characters Editor（菜单角色编辑器）</strong>。</p>
-      <p>角色的图片和 XML 文件应放在 <code>mods/images/menucharacters/</code> 内。</p>
-      <img src="assets/wiki/img/img_11.png" alt="菜单角色编辑器界面">
-      <div class="img-cap">菜单角色编辑器</div>
-      <p>编辑完成后，将生成的 .json 保存在你的角色所使用图片的同一个文件夹中。</p>
-    </article>
-  </section>
-
-  <!-- 角色 -->
-  <section id="character">
-    <h2 class="sec">创建角色</h2>
-    <article>
-      <h3>所需文件</h3>
-      <p>你需要角色的 <code>.png</code> 和 <code>.xml</code> 文件，两者必须同名。</p>
-      <p>虽然这是可选的，但你还需要角色的血条图标（Health Icon），建议为 <strong>300x150</strong> 的 .PNG 文件（其中普通图标和失败图标各为 <strong>150x150</strong>）！</p>
-      <p>把角色的 .png/.xml 文件放进 <code>mods/images/characters/</code>，把血条图标放进 <code>mods/images/icons/</code>。</p>
-
-      <h3>开始操作</h3>
-      <p>在歌曲进行中按下 <span class="kbd">8</span> 打开角色编辑器。</p>
-      <p>在本例中，我将制作一个名为 <code>bf-bald</code> 的角色，其 .png/.xml 文件名为 <code>BaldBF_Assets</code>，血条图标文件名为 <code>bf-bald.png</code>。</p>
-      <p>打开角色编辑器后，你应该看到：</p>
-      <img src="assets/wiki/img/img_12.png" alt="角色编辑器界面">
-      <div class="img-cap">角色编辑器</div>
-
-      <p>首先，非常重要的一点：你需要勾选 / 取消勾选该角色是否为 <strong>可游玩（Playable）</strong> 的复选框。在我的例子中，我将制作一个可游玩角色。</p>
-      <img src="assets/wiki/img/img_13.png" alt="Playable 复选框">
-      <div class="img-cap">Playable 选项</div>
-
-      <p>现在只需输入角色图片和血条图标的名称，然后点击 <strong>"Reload image"</strong>（重新加载图片）按钮：</p>
-      <img src="assets/wiki/img/img_14.png" alt="Reload image 按钮">
-      <div class="img-cap">Reload image</div>
-
-      <p>加载完成后，你还需要将角色调整到你喜欢的位置。</p>
-      <p>在我的例子中，我的设置如下：</p>
-      <img src="assets/wiki/img/img_15.png" alt="角色位置设置">
-      <div class="img-cap">位置设置</div>
-
-      <p>现在，你只需要添加动画并配置偏移（Offsets）：</p>
-      <img src="assets/wiki/img/img_16.png" alt="添加动画与配置偏移">
-      <div class="img-cap">动画与偏移</div>
-
-      <p>完成后，转到 <strong>Character</strong> 标签页并点击 <strong>"Save Character"</strong>（保存角色）按钮。</p>
-      <p>将你的角色文件保存到 <code>mods/characters/</code>。</p>
-
-      <h3>最终结果</h3>
-      <p>打开谱面编辑器（Chart Editor），把 Boyfriend/Opponent（男友/对手）设置为你的新角色，如果一切正确，它应该能正常工作。</p>
-      <img src="assets/wiki/img/img_17.png" alt="最终角色效果">
-    </article>
-  </section>
-
-  <!-- 事件 -->
-  <section id="event">
-    <h2 class="sec">创建事件</h2>
-    <article>
-      <h3>在下载版构建中</h3>
-      <p>最简单的方式是编辑我的<a href="assets/wiki/files/OpponentFadeEvent.zip" target="_blank">示例事件脚本</a>，把里面的文件解压到 <code>mods/custom_events/</code> 中。</p>
-
-      <hr>
-
-      <h3>在源码中</h3>
-      <h4>添加到谱面编辑器</h4>
-      <p><strong>1.</strong> 打开 <code>states/editors/ChartingState.hx</code>，在第 70 行左右你会看到 <code>defaultEvents</code> 数组。</p>
-      <img src="assets/wiki/img/img_18.png" alt="ChartingState.hx 中的 defaultEvents 数组">
-      <div class="img-cap">defaultEvents 数组</div>
-      <p><strong>2.</strong> 把你的新事件名称和描述添加进去。</p>
-
-      <hr>
-
-      <h4>编写你的事件代码</h4>
-      <p><strong>1.</strong> 打开 <code>PlayState.hx</code>。</p>
-      <p><strong>2.</strong> 搜索名为 <code>triggerEventNote</code> 的函数，添加一个使用你事件名称的新 case，并在那里编写你的事件逻辑。</p>
-      <img src="assets/wiki/img/img_19.png" alt="triggerEventNote 函数">
-      <div class="img-cap">triggerEventNote</div>
-
-      <hr>
-
-      <h4>提前触发</h4>
-      <p>有些事件（例如 "Kill Henchmen"）会比其谱面位置更早触发（提前 280ms）。</p>
-      <p>如果你想实现类似效果，搜索 <code>eventNoteEarlyTrigger</code> 函数，用你的事件名称设置一个新 case，并写明它应提前多少毫秒触发。</p>
-    </article>
-  </section>
-
-  <!-- 加载屏 -->
-  <section id="loading">
-    <h2 class="sec">自定义加载界面</h2>
-    <article>
-      <p class="note"><strong>注意：</strong>以下说明仅适用于 1.0.3+ 的下载版构建，因为它只能在当前加载模组的 Mod 文件夹中工作。</p>
-      <p>加载界面文件相比 PlayState 脚本要简单得多，并且只支持 HScript（因为 Lua 初始化时间太长）。</p>
-
-      <hr>
-
-      <h3>设置</h3>
-      <p>进入 <code>mods/My-Mod/data/</code>，创建一个 <code>LoadingScreen.hx</code> 文件，之后你模组中的每首歌曲都会使用这个加载界面脚本。</p>
-      <p>如果你想针对特定歌曲做检查，可以使用这样的 switch case：</p>
-      <pre><code>switch(Paths.formatToSongPath(PlayState.SONG.song))
-{
-    case 'darnell':
-        // 只在 Darnell 中加载这段代码
-    case 'lit-up':
-        // 只在 Lit Up 中加载这段代码
-    case '2hot':
-        // 只在 2Hot 中加载这段代码
-    case 'blazin':
-        // 只在 Blazin 中加载这段代码
-}</code></pre>
-
-      <hr>
-
-      <h3>函数、方法与变量</h3>
-      <h4>函数</h4>
-      <ul>
-        <li><code>onCreate()</code> —— super.create 之后的函数，在加载界面开始时调用一次。</li>
-        <li><code>onUpdate(elapsed:Float)</code> —— super.update 之后的函数，每一帧调用。</li>
-      </ul>
-      <h4>方法</h4>
-      <ul>
-        <li><code>getLoaded()</code> —— 获取当前已成功加载或加载失败的文件数量。</li>
-        <li><code>getLoadMax()</code> —— 获取本应加载的文件总数。</li>
-        <li><code>addBehindBar(obj:FlxBasic)</code> —— 将实例插入到进度条后方，推荐优先于 <code>add</code> 使用。</li>
-      </ul>
-      <h4>变量</h4>
-      <ul>
-        <li><code>intendedPercent</code> —— 等同于 <code>getLoaded() / getLoadMax()</code>，取值范围从 <code>0</code> 到 <code>1</code>。</li>
-        <li><code>curPercent</code> —— 进度条的视觉百分比，它会缓慢地向 <code>intendedPercent</code> 值逼近（lerp）。</li>
-        <li><code>barGroup</code> —— 一个包含 <code>barBackground</code> 和 <code>bar</code> 的 <a href="https://api.haxeflixel.com/flixel/group/FlxSpriteGroup.html" target="_blank">FlxSpriteGroup</a>。</li>
-        <li><code>barBackground</code> —— 包含在 <code>barGroup</code> 内，是移动进度条背后的黑色背景。</li>
-        <li><code>bar</code> —— 包含在 <code>barGroup</code> 内，是根据 <code>curPercent</code> 值缩放尺寸的白色移动进度条。</li>
-        <li><code>barWidth</code> —— 当 <code>curPercent</code> 等于 <code>1</code> 时 <code>bar</code> 应有的宽度。</li>
-        <li><code>game.stateChangeDelay</code> —— 让加载界面更久才结束，推荐用于开发调试或自定义转场。</li>
-      </ul>
-
-      <hr>
-
-      <h3>示例</h3>
-      <ul>
-        <li><a href="assets/wiki/files/LoadingScreen.hx" target="_blank">基础游戏复刻 / 模板</a> —— 将其作为 <code>mods/My-Mod/data/LoadingScreen.hx</code> 使用。</li>
-        <li><a href="assets/wiki/files/Budokai3-LoadingScreen.zip" target="_blank">龙珠Z：布欧的愤怒 —— 加载小游戏</a> —— 赛亚人随机出现在屏幕上，狂按 WASD / 方向键让它们生成得更快，同时会把加载界面延迟 10 秒（用于测试）。</li>
-      </ul>
-    </article>
-  </section>
-
-  <!-- 对话 -->
-  <section id="dialogue">
-    <h2 class="sec">对话</h2>
-    <article>
-      <h3>角色 / 立绘</h3>
-      <h4>所需文件</h4>
-      <p>角色的立绘 .png 和 .xml 文件。</p>
-      <img src="assets/wiki/img/img_20.png" alt="角色立绘文件示例">
-      <div class="img-cap">立绘文件</div>
-
-      <h4>制作立绘</h4>
-      <p>进入主菜单，按下 <span class="kbd">7</span> 打开编辑器主菜单。</p>
-      <p>（这就是主菜单，以防你不知道它指的是什么。）</p>
-      <img src="assets/wiki/img/img_21.png" alt="主菜单界面">
-      <div class="img-cap">主菜单</div>
-      <p>然后选择 <strong>"Dialogue Portrait Editor"（对话立绘编辑器）</strong>。</p>
-      <p>进入后，你应该会看到：</p>
-      <img src="assets/wiki/img/img_22.png" alt="对话立绘编辑器界面">
-      <div class="img-cap">对话立绘编辑器</div>
-      <p>填写字段并添加你想要的动画。</p>
-      <p>之后，将你的新对话立绘 JSON 文件保存到 <code>mods/images/dialogues/</code>。</p>
-      <p>现在你就可以开始制作你的对话了。</p>
-
-      <h3>对话</h3>
-      <p>打开编辑器主菜单，选择 <strong>"Dialogue Editor"（对话编辑器）</strong>。</p>
-      <img src="assets/wiki/img/img_23.png" alt="对话编辑器界面">
-      <div class="img-cap">对话编辑器</div>
-      <p>只需阅读屏幕上方显示的文字，它会解释如何使用该编辑器。</p>
-      <p>按你的需求填写字段，然后将生成的 dialogue.json 文件保存到与你的歌曲谱面相同的文件夹中。</p>
-
-      <h3>播放你的对话（Lua / 下载版构建）</h3>
-      <p><a href="assets/wiki/files/DragNDropDialogue.zip" target="_blank">点击这里下载此脚本（把它放进你歌曲的谱面文件夹中）。</a></p>
-
-      <h3>播放你的对话（源码）</h3>
-      <p>进入 <code>source/PlayState.hx</code>，搜索这一行：</p>
-      <img src="assets/wiki/img/img_24.png" alt="PlayState.hx 中需要修改的行">
-      <div class="img-cap">需要修改的位置</div>
-      <p>现在把它改成这样（显然要把 "your-song-name" 替换为……你的歌曲名称）：</p>
-      <img src="assets/wiki/img/img_25.png" alt="修改后的代码">
-      <div class="img-cap">修改后</div>
-      <p>编译你的构建，就可以使用了！</p>
-    </article>
-  </section>
-
-  <!-- Aseprite -->
-  <section id="aseprite">
-    <h2 class="sec">从 Aseprite 导出 / 导入</h2>
-    <article>
-      <p>首先，你必须为你的所有动画<strong>打好标签（Tag）</strong>：</p>
-      <img src="assets/wiki/img/img_26.png" alt="Aseprite 中为动画打标签">
-      <img src="assets/wiki/img/img_27.png" alt="Aseprite 标签设置">
-      <div class="img-cap">为动画打标签</div>
-
-      <p>现在你可以<strong>导出</strong>它了，进入 <code>文件 &gt; 导出精灵表（Export Sprite Sheet）</code>：</p>
-      <img src="assets/wiki/img/img_28.png" alt="Aseprite 导出精灵表">
-      <div class="img-cap">导出精灵表</div>
-
-      <p>现在，<strong>修改所有标红的方框</strong>，这里是 Item Filename 文本 <code>{tag}{tagframe0000}</code>：</p>
-      <img src="assets/wiki/img/img_29.png" alt="Aseprite 导出设置中的文件名格式">
-      <div class="img-cap">修改导出文件名格式</div>
-
-      <p>现在你应该可以像处理 Animate .fla 文件一样，在游戏内的角色编辑器中导入它了！</p>
-      <p>如果你想在源码中使用它，可以这样做：<code>spr.frames = Paths.getAsepriteAtlas('file-path')</code></p>
-    </article>
-  </section>
-
-  <!-- 修复旧Lua -->
-  <section id="fix-lua">
-    <h2 class="sec">修复 0.6.x 到 1.0 的 Lua Mods</h2>
-    <article>
-      <h3>简介</h3>
-      <p>自 0.7 版本起，源码结构发生了大量改动，由于命名规则的变更，导致许多旧模组无法正常工作，这引发了不少争议，但毫无疑问这是往更好的方向发展的——因为现在的源码组织得清晰多了。</p>
-      <p>通过这些小的修改，你也许就能修复你的问题：</p>
-
-      <hr>
-
-      <h4>getPropertyFromClass</h4>
-      <p>将 <code>getPropertyFromClass('ClientPrefs', 'variableNameHere')</code> 改为 <code>getPropertyFromClass('backend.ClientPrefs', 'data.variableNameHere')</code></p>
-
-      <hr>
-
-      <h4>setPropertyFromClass</h4>
-      <p>将 <code>setPropertyFromClass('ClientPrefs', 'variableNameHere', value)</code> 改为 <code>setPropertyFromClass('backend.ClientPrefs', 'data.variableNameHere', value)</code></p>
-      <p>如果你想修复 Game Over（游戏结束）角色 / 音效失效的问题，请把类改为 <code>substates.GameOverSubstate</code>，或通过 <strong>谱面编辑器（Chart Editor）的 Data 标签页</strong>添加 <strong>Game Over 角色</strong>。</p>
-
-      <hr>
-
-      <h4>camFollowPos</h4>
-      <p><code>camFollowPos</code> 已被移除，请改用 <code>setCameraScroll(x, y)</code> 或 <code>addCameraScroll(x, y)</code>，以及 <code>getCameraScrollX()</code>/<code>getCameraScrollY()</code></p>
-
-      <hr>
-
-      <h4>Note Splash 数据</h4>
-      <p>所有 Note Splash（音符特效）变量都已被替换，请看新的变量：</p>
-      <ol>
-        <li><code>noteSplashData.disabled</code>，设为 true 将不再生成音符特效。</li>
-        <li><code>noteSplashData.texture</code>，例如你可以通过将其设为 <code>noteSplashes/noteSplashes-diamond</code> 来强制使用钻石音符特效。</li>
-        <li><code>noteSplashData.useGlobalShader</code>，设为 true 将让你的自定义音符使用默认的音符特效颜色。</li>
-        <li><code>noteSplashData.r</code>，默认值为 -1，你应当在这里填入一个颜色十六进制值。</li>
-        <li><code>noteSplashData.g</code>，默认值为 -1，你应当在这里填入一个颜色十六进制值。</li>
-        <li><code>noteSplashData.b</code>，默认值为 -1，你应当在这里填入一个颜色十六进制值。</li>
-        <li><code>noteSplashData.a</code>，默认值为 0.6。</li>
-      </ol>
-
-      <hr>
-
-      <h4>添加版本检查器</h4>
-      <p>别忘了，你还可以通过 <code>if stringStartsWith(version, '0.6')</code> 进行版本检查，让你的模组同时兼容两个版本。</p>
-    </article>
-  </section>
-
-  <!-- 库版本 -->
-  <section id="libs">
-    <h2 class="sec">库版本参考</h2>
-    <article>
-      <p>以下是我下载的库的版本，如果你在编译时遇到困难，可以试试它们，因为已经确认这些版本可用于 Psych 1.0+：</p>
-      <p><a href="https://haxe.org/download/version/4.3.2/" target="_blank"><strong>Haxe 4.3.2</strong></a></p>
-      <ul>
-        <li>flixel: 5.6.1</li>
-        <li>flixel-addons: 3.2.2</li>
-        <li>flixel-tools: 1.5.1</li>
-        <li>hxvlc: 2.0.1</li>
-        <li>lime: 8.1.2</li>
-        <li>openfl: 9.3.3</li>
-        <li>tjson: 1.4.0</li>
-        <li>hxdiscord_rpc: 1.2.4</li>
-        <li>hxcpp-debug-server: 1.2.4</li>
-        <li>flxanimate: git，安装命令：<code>haxelib git flxanimate https://github.com/Dot-Stuff/flxanimate 768740a56b26aa0c072720e0d1236b94afe68e3e</code></li>
-        <li>linc_luajit: git，安装命令：<code>haxelib git linc_luajit https://github.com/superpowers04/linc_luajit.git</code></li>
-        <li>funkin.vis: git，安装命令：<code>haxelib git funkin.vis https://github.com/FunkinCrew/funkVis 22b1ce089dd924f15cdc4632397ef3504d464e90</code></li>
-        <li>grig.audio: git，安装命令：<code>haxelib git grig.audio https://gitlab.com/haxe-grig/grig.audio.git cbf91e2180fd2e374924fe74844086aab7891666</code></li>
-      </ul>
-      <p>如果你想安装特定版本的 Haxe 默认库（例如 Flixel），可以使用 <code>haxelib set library version</code>，示例如下：</p>
-      <p><code>haxelib set flixel 5.6.1</code></p>
-    </article>
-  </section>
-
-  <!-- Lua API -->
-  <section id="lua-api">
-    <h2 class="sec">Lua 脚本 API</h2>
-    <article>
-      <p>此页面已迁移，<a href="psych_api/index.html" target="_blank">点击这里前往。</a></p>
-      <p>或者去中文页，<a href="psych_api/index.html" target="_blank">点击这里前往。</a></p>
-    </article>
-  </section>
-
-  <div class="divider"></div>
-
-  <div class="foot">
-    本页面由 <strong>Psych Engine 官方 Wiki</strong> 的 Markdown 文档整理并汉化生成。<br>
-    函数名、API、代码与路径保留英文原文；图片为原 Wiki 外链，需联网查看。<br>
-    仅供学习交流使用，版权归原作者及 Psych Engine 团队所有。
-  </div>
-
-</div>
+  <script>
+    // ============================================================
+    // 以下为渲染逻辑，一般不需要改动
+    // ============================================================
+    (function applyConfigAndRender() {
+      // --- 1. 应用页面标题 ---
+      if (siteConfig.pageTitle) {
+        document.title = siteConfig.pageTitle;
+      }
+
+      // --- 2. 应用头像（图片优先；图片为空或加载失败时回退到 Emoji） ---
+      const avatarEl = document.getElementById('avatarIcon');
+      if (avatarEl) {
+        if (siteConfig.avatarImage) {
+          const img = document.createElement('img');
+          img.className = 'avatar-img';
+          img.alt = '';
+          img.src = siteConfig.avatarImage;
+          img.onerror = function () {
+            avatarEl.classList.remove('is-img');
+            avatarEl.textContent = siteConfig.avatarEmoji || '';
+          };
+          avatarEl.classList.add('is-img');
+          avatarEl.replaceChildren(img);
+        } else if (siteConfig.avatarEmoji) {
+          avatarEl.textContent = siteConfig.avatarEmoji;
+        }
+      }
+
+      // --- 3. 应用主标题 (改为 innerHTML 以支持格式标签) ---
+      const titleEl = document.getElementById('mainTitle');
+      if (titleEl && siteConfig.title) {
+        titleEl.innerHTML = siteConfig.title; // 这里改成了 innerHTML
+      }
+
+      // --- 4. 应用副标题 (改为 innerHTML) ---
+      const subtitleEl = document.getElementById('subTitle');
+      if (subtitleEl && siteConfig.subtitle) {
+        subtitleEl.innerHTML = siteConfig.subtitle; // 这里也改了
+      }
+
+      // --- 5. 渲染底部信息 (用圆点分隔) ---
+      const footerEl = document.getElementById('footerNote');
+      if (footerEl && siteConfig.footerItems && siteConfig.footerItems.length > 0) {
+        footerEl.innerHTML = ''; // 清空
+        siteConfig.footerItems.forEach((item, index) => {
+          const entry = document.createElement('span');
+          entry.className = 'f-entry';
+
+          // 圆点放在条目前面（第一项除外），换行时圆点跟着条目走，不会留在上一行末尾
+          if (index > 0) {
+            const dot = document.createElement('span');
+            dot.className = 'dot';
+            dot.textContent = '•';
+            entry.appendChild(dot);
+          }
+
+          const span = document.createElement('span');
+          span.innerHTML = item; // 这里也支持标签了
+          entry.appendChild(span);
+          footerEl.appendChild(entry);
+        });
+      } else if (footerEl) {
+        footerEl.innerHTML = '';
+      }
+
+      // --- 6. 渲染导航网格 ---
+      const grid = document.getElementById('navGrid');
+      if (!grid) return;
+
+      grid.innerHTML = '';
+
+      quickLinks.forEach(item => {
+        const link = document.createElement('a');
+        link.className = 'nav-link';
+        link.href = item.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'nav-icon';
+        iconSpan.setAttribute('aria-hidden', 'true');
+        iconSpan.textContent = item.icon;
+
+        const textSpan = document.createElement('span');
+        textSpan.innerHTML = item.name; // 这里也支持标签了
+
+        link.appendChild(iconSpan);
+        link.appendChild(textSpan);
+        grid.appendChild(link);
+      });
+    })();
+  </script>
 </body>
 </html>

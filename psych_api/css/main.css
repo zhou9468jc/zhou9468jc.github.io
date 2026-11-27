@@ -8,7 +8,7 @@
 
 *
 {
- 	font-family: 'Franklin Gothic Book', 'Calibri';
+ 	font-family: 'Franklin Gothic Book', 'Calibri', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
 	scroll-padding-top: 90px;
 }
 
@@ -49,6 +49,12 @@ hr
 	padding: 5px;
 	border: 2px solid #0000003F;
 	width: fit-content;
+}
+
+.methodbox,
+.methodbox *
+{
+	font-family: Consolas, 'Courier New', 'Microsoft YaHei', monospace;
 }
 
 .methoddiv

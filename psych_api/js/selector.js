@@ -279,8 +279,7 @@ function createSidebarContent(prefix) {
 		'setShaderSampler2D': 'shaders.html',
 
 		// Uncategorized
-		'FlxColor': 'uncategorized.html',
-		'getColorFromName': 'uncategorized.html',
+		'FlxColor': 'uncategorized.html',		'getColorFromName': 'uncategorized.html',
 		'getColorFromString': 'uncategorized.html',
 		'getColorFromHex': 'uncategorized.html',
 		'stringStartsWith': 'uncategorized.html',
@@ -291,7 +290,10 @@ function createSidebarContent(prefix) {
 		'getRandomInt': 'uncategorized.html',
 		'getRandomFloat': 'uncategorized.html',
 		'debugPrint': 'uncategorized.html',
-		'getModSetting': 'uncategorized.html'
+		'getModSetting': 'uncategorized.html',
+
+		// Terminology
+		'专业术语解释': 'terminology.html'
 	};
 
 	// Create list elements and append to itemList

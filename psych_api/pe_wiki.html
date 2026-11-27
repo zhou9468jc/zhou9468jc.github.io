@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psych Engine 官方 Wiki（中文版）</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --text:#23272f; --muted:#5b6472;
+    --border:#e4e7ec; --accent:#e04a7a; --accent-soft:#fdeef3;
+    --code-bg:#282c34; --code-text:#e6e6e6; --head:#1c1f26;
+    --link:#2b6cb0; --shadow:0 1px 3px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.7;font-size:15px}
+  /* 顶部导航 */
+  .topbar{position:sticky;top:0;z-index:50;background:#1c1f26;color:#fff;
+    box-shadow:0 1px 6px rgba(0,0,0,.25)}
+  .topbar-inner{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+  .topnav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+  .topnav a{color:#cfd3da;text-decoration:none;font-size:13px;padding:5px 9px;border-radius:6px}
+  .topnav a:hover{background:#343a45;color:#fff}
+  .wrap{max-width:1000px;margin:0 auto;padding:26px 20px 70px}
+  /* 首页 hero */
+  .hero{background:linear-gradient(135deg,#2a2f3a 0%,#1c1f26 100%);color:#fff;border-radius:14px;
+    padding:36px 34px;margin-bottom:26px}
+  .hero h1{margin:0 0 8px;font-size:28px}
+  .hero p{margin:4px 0;color:#c9ced6;font-size:15px}
+  .hero .tag{display:inline-block;margin-top:14px;background:var(--accent);color:#fff;font-size:12px;
+    padding:4px 12px;border-radius:20px;font-weight:600}
+  h2.sec{font-size:23px;border-left:5px solid var(--accent);padding-left:12px;margin:44px 0 6px;color:var(--head)}
+  .sec-desc{color:var(--muted);font-size:14px;margin:0 0 16px;padding-left:17px}
+  /* 目录卡片 */
+  .toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:6px}
+  .toc-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;
+    text-decoration:none;color:var(--text);box-shadow:var(--shadow);transition:.15s}
+  .toc-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .toc-card b{display:block;font-size:15px;color:var(--head);margin-bottom:3px}
+  .toc-card span{font-size:12.5px;color:var(--muted)}
+  /* 内容卡片 */
+  article{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:26px 30px;margin-bottom:22px;box-shadow:var(--shadow)}
+  article h3{margin:26px 0 8px;font-size:19px;color:var(--head)}
+  article h4{margin:20px 0 6px;font-size:16px;color:var(--head)}
+  article p{margin:8px 0}
+  article ul,article ol{margin:8px 0;padding-left:24px}
+  article li{margin:4px 0}
+  article hr{border:none;border-top:1px solid var(--border);margin:22px 0}
+  code{background:#eef0f3;color:#b0345e;padding:2px 6px;border-radius:5px;font-family:Consolas,Menlo,monospace;font-size:13px}
+  pre{background:var(--code-bg);color:var(--code-text);padding:16px 18px;border-radius:10px;overflow-x:auto;
+    font-family:Consolas,Menlo,monospace;font-size:13px;line-height:1.6}
+  pre code{background:none;color:var(--code-text);padding:0}
+  a{color:var(--link)}
+  a:hover{text-decoration:none}
+  .note{background:#fff8e6;border:1px solid #f0dfae;border-left:4px solid #e6b93c;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px}
+  .tip{background:var(--accent-soft);border:1px solid #f6c9d8;border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px}
+  .kbd{background:#eef0f3;border:1px solid #d4d8de;border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:12.5px;font-family:Consolas,monospace}
+  img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--border);margin:8px 0}
+  .img-cap{color:var(--muted);font-size:12.5px;margin:-2px 0 14px}
+  .foot{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0 8px}
+  .divider{height:1px;background:var(--border);margin:34px 0}
+  @media(max-width:640px){.wrap{padding:18px 14px}.hero{padding:24px 20px}article{padding:20px 18px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="dot"></span>Psych Engine 官方 Wiki（中文版）</div>
+    <nav class="topnav">
+      <a href="#home">主页</a>
+      <a href="#faq">FAQ</a>
+      <a href="#difficulty">新难度</a>
+      <a href="#week">新周目</a>
+      <a href="#character">角色</a>
+      <a href="#event">事件</a>
+      <a href="#loading">加载屏</a>
+      <a href="#dialogue">对话</a>
+      <a href="#aseprite">Aseprite</a>
+      <a href="#fix-lua">修复旧 Mod</a>
+      <a href="#libs">库版本</a>
+      <a href="#lua-api">Lua API</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 主页 -->
+  <section id="home" class="hero">
+    <h1>欢迎来到 Psych Engine 官方 Wiki 中文版</h1>
+    <p>本页面将官方 Psych Engine Wiki 的全部文档内容整理为一份中文单页文档，方便中文模组开发者查阅。</p>
+    <p>说明文字、教程与常见问题均已汉化；函数名、API、代码与路径一律保留英文原文，以确保可直接对照实际代码使用。</p>
+    <span class="tag">Friday Night Funkin' · Psych Engine · Mod 开发指南</span>
+  </section>
+
+  <h2 class="sec" style="margin-top:6px">📖 目录</h2>
+  <p class="sec-desc">点击任意卡片即可跳转到对应章节。</p>
+  <div class="toc">
+    <a class="toc-card" href="#faq"><b>常见问题 FAQ</b><span>编译、文件路径、自定义内容</span></a>
+    <a class="toc-card" href="#difficulty"><b>添加新难度</b><span>编辑器与源码两种方式</span></a>
+    <a class="toc-card" href="#week"><b>添加新周目</b><span>周目编辑器与菜单角色</span></a>
+    <a class="toc-card" href="#character"><b>创建角色</b><span>角色编辑器使用指南</span></a>
+    <a class="toc-card" href="#event"><b>创建事件</b><span>下载版与源码实现</span></a>
+    <a class="toc-card" href="#loading"><b>自定义加载界面</b><span>HScript 加载屏</span></a>
+    <a class="toc-card" href="#dialogue"><b>对话</b><span>立绘与对话制作</span></a>
+    <a class="toc-card" href="#aseprite"><b>Aseprite 导出/导入</b><span>精灵表工作流</span></a>
+    <a class="toc-card" href="#fix-lua"><b>修复旧 Lua Mod</b><span>0.6.x → 1.0 迁移</span></a>
+    <a class="toc-card" href="#libs"><b>库版本参考</b><span>可用的编译依赖版本</span></a>
+    <a class="toc-card" href="#lua-api"><b>Lua 脚本 API</b><span>已迁移至独立站点</span></a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <h2 class="sec">常见问题 FAQ</h2>
+    <article>
+      <h4>Q：我想编译游戏，但一直失败！</h4>
+      <p>试试更换你的库版本，或下载旧版本的 Haxe，<a href="#libs" target="_blank">点击这里查看已确认可用的版本。</a></p>
+
+      <h4>Q：我使用的是下载版构建，引擎找不到某个文件！</h4>
+      <p>请确保你把文件放进了 <code>mods/</code> 文件夹，而不是 <code>assets/</code> 文件夹。</p>
+
+      <h4>Q：如何制作自定义角色？</h4>
+      <p>答：<a href="#character">查看本页"创建角色"章节。</a></p>
+
+      <h4>Q：菜单角色保存在哪里？周目保存在哪里？</h4>
+      <p>答：<a href="#week">查看本页"添加新周目"章节。</a></p>
+
+      <h4>Q：对话立绘保存在哪里？自定义对话存在哪里？如何让对话在歌曲中播放？</h4>
+      <p>答：<a href="#dialogue">查看本页"对话"章节。</a></p>
+
+      <h4>Q：如何创建自定义事件？</h4>
+      <p>答：<a href="#event">查看本页"创建事件"章节。</a></p>
+
+      <h4>Q：如何创建自定义 Credits（制作人员名单）？</h4>
+      <p>创建一个 <code>credits.txt</code>，放在 <code>mods/data/</code> 或 <code>mods/My-Mod/data</code> 文件夹中，每一行应形如：</p>
+      <pre><code>name::iconname::description::link::colorHex</code></pre>
+      <p>对于标题行，只需写名字即可。</p>
+      <p>示例：</p>
+      <pre><code>Main Credits
+Shadow Mario::shadowmario::Main Programmer of Psych Engine::https://ko-fi.com/shadowmario::FFDD33
+BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbsub3::FFDD33</code></pre>
+
+      <h4>Q：如何添加自定义成就 / 奖杯？</h4>
+      <p><a href="assets/wiki/files/achievements.json" target="_blank">复制这段文本</a>，粘贴到 <code>YourModFolder/data/achievements.json</code>。你可以把成就图片放进 <code>YourModFolder/images/achievements/</code>，如果你解压了 Mod 模板 zip，请务必阅读其中自带的 readme 文件。</p>
+
+      <h4>Q：如何为我的模组添加设置项？</h4>
+      <p><a href="assets/wiki/files/settings.json" target="_blank">复制这段文本</a>，粘贴到 <code>YourModFolder/data/settings.json</code>。</p>
+
+      <h4>纹理图集帮助</h4>
+      <p><a href="https://lib.haxe.org/p/flxanimate/" target="_blank">在本页面底部阅读相关内容。</a></p>
+    </article>
+  </section>
+
+  <!-- 新难度 -->
+  <section id="difficulty">
+    <h2 class="sec">添加新难度</h2>
+    <article>
+      <p>在本示例中，我将添加一个名为 <strong>"Crazy"</strong> 的新难度，该难度的所有谱面文件都应以 <code>-crazy</code> 结尾。</p>
+      <p class="tip"><strong>注意：</strong>要在源码中新增难度，你可以选择下面任意一种方法。</p>
+
+      <h3>方法一（Lua 与源码均可）</h3>
+      <h4>打开主编辑器菜单</h4>
+      <p>在主菜单中按下 <span class="kbd">7</span>，然后选择 <strong>Week Editor（周目编辑器）</strong>。</p>
+      <img src="assets/wiki/img/img_01.png" alt="主菜单按下7后打开的编辑器主菜单">
+      <div class="img-cap">编辑器主菜单</div>
+
+      <p>切换到 <strong>"Other"</strong> 标签页，在 <strong>"Difficulties"</strong> 一栏中写入你的难度名称。</p>
+      <img src="assets/wiki/img/img_02.png" alt="周目编辑器 Other 标签页中的 Difficulties 设置">
+      <div class="img-cap">在 Difficulties 中填写难度名称</div>
+
+      <p>保存你的周目，就基本大功告成了！跳过本页的方法二，直接前往 <a href="#difficulty-files">"所需文件"</a> 部分。</p>
+
+      <h3>方法二（仅源码）</h3>
+      <h4>添加到难度列表</h4>
+      <p>这可能是最简单的部分。我们的难度将命名为 <code>Crazy</code>，谱面后缀为 <code>-crazy</code>。</p>
+      <p>打开 <code>source/</code> 中的 <code>CoolUtil.hx</code>，在文件最开头你会看到这个数组：</p>
+      <img src="assets/wiki/img/img_03.png" alt="CoolUtil.hx 中的难度数组">
+      <div class="img-cap">难度数组</div>
+      <p>把你的新难度添加进去，就像这样：</p>
+      <img src="assets/wiki/img/img_04.png" alt="向难度数组中添加新难度">
+      <div class="img-cap">添加新难度</div>
+
+      <h3 id="difficulty-files">所需文件</h3>
+      <p>你需要一张用于剧情模式菜单的难度图片，同时还得为所有歌曲制作 Crazy 难度的谱面。下面是我的 Crazy 难度示例图片：</p>
+      <img src="assets/wiki/img/img_05.png" alt="Crazy 难度示例图片">
+      <div class="img-cap">Crazy 难度图片</div>
+      <p>把这张图片放进 <code>assets/preload/images/menudifficulties/</code>，命名为 <code>crazy.png</code>，就大功告成了！如果你一切操作正确，它应当能正常显示并工作。</p>
+      <img src="assets/wiki/img/img_06.png" alt="难度设置完成后的效果">
+      <img src="assets/wiki/img/img_07.png" alt="难度选择界面效果">
+    </article>
+  </section>
+
+  <!-- 新周目 -->
+  <section id="week">
+    <h2 class="sec">添加新周目</h2>
+    <article>
+      <h3>需求</h3>
+      <ul>
+        <li>（可选）用于你周目的背景，建议为 <strong>1280x386</strong> 的 PNG 文件，且文件名必须以 <code>menu_</code> 开头。</li>
+        <li>（可选）你的菜单角色的 <strong>.png</strong> 和 <strong>.xml</strong> 文件。</li>
+        <li>一张用于周目可选条目（歌曲条目）的图片。</li>
+      </ul>
+
+      <h3>打开周目编辑器</h3>
+      <p>进入主菜单，按下 <span class="kbd">7</span> 打开编辑器主菜单。</p>
+      <p>（这就是主菜单，以防你不知道它指的是什么。）</p>
+      <img src="assets/wiki/img/img_08.png" alt="主菜单界面">
+      <div class="img-cap">主菜单</div>
+
+      <p>选择 <strong>"Week Editor"</strong> 选项，你应该会看到：</p>
+      <img src="assets/wiki/img/img_09.png" alt="周目编辑器界面">
+      <div class="img-cap">周目编辑器</div>
+
+      <h3>编辑你的周目</h3>
+      <p>现在你已进入周目编辑器，直接填写所有字段并把你的歌曲添加进去。</p>
+      <p>之后，点击 <strong>"Freeplay"</strong> 按钮。</p>
+      <img src="assets/wiki/img/img_10.png" alt="周目编辑器中的 Freeplay 按钮">
+      <div class="img-cap">Freeplay 按钮</div>
+      <p>现在，设置你的周目在 Freeplay 菜单中的外观。</p>
+      <p>完成后，你就可以把它保存到 <code>mods/weeks/</code> 了，保存时<strong>不要更改文件名</strong>！</p>
+
+      <h3>菜单 / 剧情模式角色</h3>
+      <p>进入编辑器主菜单，选择 <strong>Menu Characters Editor（菜单角色编辑器）</strong>。</p>
+      <p>角色的图片和 XML 文件应放在 <code>mods/images/menucharacters/</code> 内。</p>
+      <img src="assets/wiki/img/img_11.png" alt="菜单角色编辑器界面">
+      <div class="img-cap">菜单角色编辑器</div>
+      <p>编辑完成后，将生成的 .json 保存在你的角色所使用图片的同一个文件夹中。</p>
+    </article>
+  </section>
+
+  <!-- 角色 -->
+  <section id="character">
+    <h2 class="sec">创建角色</h2>
+    <article>
+      <h3>所需文件</h3>
+      <p>你需要角色的 <code>.png</code> 和 <code>.xml</code> 文件，两者必须同名。</p>
+      <p>虽然这是可选的，但你还需要角色的血条图标（Health Icon），建议为 <strong>300x150</strong> 的 .PNG 文件（其中普通图标和失败图标各为 <strong>150x150</strong>）！</p>
+      <p>把角色的 .png/.xml 文件放进 <code>mods/images/characters/</code>，把血条图标放进 <code>mods/images/icons/</code>。</p>
+
+      <h3>开始操作</h3>
+      <p>在歌曲进行中按下 <span class="kbd">8</span> 打开角色编辑器。</p>
+      <p>在本例中，我将制作一个名为 <code>bf-bald</code> 的角色，其 .png/.xml 文件名为 <code>BaldBF_Assets</code>，血条图标文件名为 <code>bf-bald.png</code>。</p>
+      <p>打开角色编辑器后，你应该看到：</p>
+      <img src="assets/wiki/img/img_12.png" alt="角色编辑器界面">
+      <div class="img-cap">角色编辑器</div>
+
+      <p>首先，非常重要的一点：你需要勾选 / 取消勾选该角色是否为 <strong>可游玩（Playable）</strong> 的复选框。在我的例子中，我将制作一个可游玩角色。</p>
+      <img src="assets/wiki/img/img_13.png" alt="Playable 复选框">
+      <div class="img-cap">Playable 选项</div>
+
+      <p>现在只需输入角色图片和血条图标的名称，然后点击 <strong>"Reload image"</strong>（重新加载图片）按钮：</p>
+      <img src="assets/wiki/img/img_14.png" alt="Reload image 按钮">
+      <div class="img-cap">Reload image</div>
+
+      <p>加载完成后，你还需要将角色调整到你喜欢的位置。</p>
+      <p>在我的例子中，我的设置如下：</p>
+      <img src="assets/wiki/img/img_15.png" alt="角色位置设置">
+      <div class="img-cap">位置设置</div>
+
+      <p>现在，你只需要添加动画并配置偏移（Offsets）：</p>
+      <img src="assets/wiki/img/img_16.png" alt="添加动画与配置偏移">
+      <div class="img-cap">动画与偏移</div>
+
+      <p>完成后，转到 <strong>Character</strong> 标签页并点击 <strong>"Save Character"</strong>（保存角色）按钮。</p>
+      <p>将你的角色文件保存到 <code>mods/characters/</code>。</p>
+
+      <h3>最终结果</h3>
+      <p>打开谱面编辑器（Chart Editor），把 Boyfriend/Opponent（男友/对手）设置为你的新角色，如果一切正确，它应该能正常工作。</p>
+      <img src="assets/wiki/img/img_17.png" alt="最终角色效果">
+    </article>
+  </section>
+
+  <!-- 事件 -->
+  <section id="event">
+    <h2 class="sec">创建事件</h2>
+    <article>
+      <h3>在下载版构建中</h3>
+      <p>最简单的方式是编辑我的<a href="assets/wiki/files/OpponentFadeEvent.zip" target="_blank">示例事件脚本</a>，把里面的文件解压到 <code>mods/custom_events/</code> 中。</p>
+
+      <hr>
+
+      <h3>在源码中</h3>
+      <h4>添加到谱面编辑器</h4>
+      <p><strong>1.</strong> 打开 <code>states/editors/ChartingState.hx</code>，在第 70 行左右你会看到 <code>defaultEvents</code> 数组。</p>
+      <img src="assets/wiki/img/img_18.png" alt="ChartingState.hx 中的 defaultEvents 数组">
+      <div class="img-cap">defaultEvents 数组</div>
+      <p><strong>2.</strong> 把你的新事件名称和描述添加进去。</p>
+
+      <hr>
+
+      <h4>编写你的事件代码</h4>
+      <p><strong>1.</strong> 打开 <code>PlayState.hx</code>。</p>
+      <p><strong>2.</strong> 搜索名为 <code>triggerEventNote</code> 的函数，添加一个使用你事件名称的新 case，并在那里编写你的事件逻辑。</p>
+      <img src="assets/wiki/img/img_19.png" alt="triggerEventNote 函数">
+      <div class="img-cap">triggerEventNote</div>
+
+      <hr>
+
+      <h4>提前触发</h4>
+      <p>有些事件（例如 "Kill Henchmen"）会比其谱面位置更早触发（提前 280ms）。</p>
+      <p>如果你想实现类似效果，搜索 <code>eventNoteEarlyTrigger</code> 函数，用你的事件名称设置一个新 case，并写明它应提前多少毫秒触发。</p>
+    </article>
+  </section>
+
+  <!-- 加载屏 -->
+  <section id="loading">
+    <h2 class="sec">自定义加载界面</h2>
+    <article>
+      <p class="note"><strong>注意：</strong>以下说明仅适用于 1.0.3+ 的下载版构建，因为它只能在当前加载模组的 Mod 文件夹中工作。</p>
+      <p>加载界面文件相比 PlayState 脚本要简单得多，并且只支持 HScript（因为 Lua 初始化时间太长）。</p>
+
+      <hr>
+
+      <h3>设置</h3>
+      <p>进入 <code>mods/My-Mod/data/</code>，创建一个 <code>LoadingScreen.hx</code> 文件，之后你模组中的每首歌曲都会使用这个加载界面脚本。</p>
+      <p>如果你想针对特定歌曲做检查，可以使用这样的 switch case：</p>
+      <pre><code>switch(Paths.formatToSongPath(PlayState.SONG.song))
+{
+    case 'darnell':
+        // 只在 Darnell 中加载这段代码
+    case 'lit-up':
+        // 只在 Lit Up 中加载这段代码
+    case '2hot':
+        // 只在 2Hot 中加载这段代码
+    case 'blazin':
+        // 只在 Blazin 中加载这段代码
+}</code></pre>
+
+      <hr>
+
+      <h3>函数、方法与变量</h3>
+      <h4>函数</h4>
+      <ul>
+        <li><code>onCreate()</code> —— super.create 之后的函数，在加载界面开始时调用一次。</li>
+        <li><code>onUpdate(elapsed:Float)</code> —— super.update 之后的函数，每一帧调用。</li>
+      </ul>
+      <h4>方法</h4>
+      <ul>
+        <li><code>getLoaded()</code> —— 获取当前已成功加载或加载失败的文件数量。</li>
+        <li><code>getLoadMax()</code> —— 获取本应加载的文件总数。</li>
+        <li><code>addBehindBar(obj:FlxBasic)</code> —— 将实例插入到进度条后方，推荐优先于 <code>add</code> 使用。</li>
+      </ul>
+      <h4>变量</h4>
+      <ul>
+        <li><code>intendedPercent</code> —— 等同于 <code>getLoaded() / getLoadMax()</code>，取值范围从 <code>0</code> 到 <code>1</code>。</li>
+        <li><code>curPercent</code> —— 进度条的视觉百分比，它会缓慢地向 <code>intendedPercent</code> 值逼近（lerp）。</li>
+        <li><code>barGroup</code> —— 一个包含 <code>barBackground</code> 和 <code>bar</code> 的 <a href="https://api.haxeflixel.com/flixel/group/FlxSpriteGroup.html" target="_blank">FlxSpriteGroup</a>。</li>
+        <li><code>barBackground</code> —— 包含在 <code>barGroup</code> 内，是移动进度条背后的黑色背景。</li>
+        <li><code>bar</code> —— 包含在 <code>barGroup</code> 内，是根据 <code>curPercent</code> 值缩放尺寸的白色移动进度条。</li>
+        <li><code>barWidth</code> —— 当 <code>curPercent</code> 等于 <code>1</code> 时 <code>bar</code> 应有的宽度。</li>
+        <li><code>game.stateChangeDelay</code> —— 让加载界面更久才结束，推荐用于开发调试或自定义转场。</li>
+      </ul>
+
+      <hr>
+
+      <h3>示例</h3>
+      <ul>
+        <li><a href="assets/wiki/files/LoadingScreen.hx" target="_blank">基础游戏复刻 / 模板</a> —— 将其作为 <code>mods/My-Mod/data/LoadingScreen.hx</code> 使用。</li>
+        <li><a href="assets/wiki/files/Budokai3-LoadingScreen.zip" target="_blank">龙珠Z：布欧的愤怒 —— 加载小游戏</a> —— 赛亚人随机出现在屏幕上，狂按 WASD / 方向键让它们生成得更快，同时会把加载界面延迟 10 秒（用于测试）。</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- 对话 -->
+  <section id="dialogue">
+    <h2 class="sec">对话</h2>
+    <article>
+      <h3>角色 / 立绘</h3>
+      <h4>所需文件</h4>
+      <p>角色的立绘 .png 和 .xml 文件。</p>
+      <img src="assets/wiki/img/img_20.png" alt="角色立绘文件示例">
+      <div class="img-cap">立绘文件</div>
+
+      <h4>制作立绘</h4>
+      <p>进入主菜单，按下 <span class="kbd">7</span> 打开编辑器主菜单。</p>
+      <p>（这就是主菜单，以防你不知道它指的是什么。）</p>
+      <img src="assets/wiki/img/img_21.png" alt="主菜单界面">
+      <div class="img-cap">主菜单</div>
+      <p>然后选择 <strong>"Dialogue Portrait Editor"（对话立绘编辑器）</strong>。</p>
+      <p>进入后，你应该会看到：</p>
+      <img src="assets/wiki/img/img_22.png" alt="对话立绘编辑器界面">
+      <div class="img-cap">对话立绘编辑器</div>
+      <p>填写字段并添加你想要的动画。</p>
+      <p>之后，将你的新对话立绘 JSON 文件保存到 <code>mods/images/dialogues/</code>。</p>
+      <p>现在你就可以开始制作你的对话了。</p>
+
+      <h3>对话</h3>
+      <p>打开编辑器主菜单，选择 <strong>"Dialogue Editor"（对话编辑器）</strong>。</p>
+      <img src="assets/wiki/img/img_23.png" alt="对话编辑器界面">
+      <div class="img-cap">对话编辑器</div>
+      <p>只需阅读屏幕上方显示的文字，它会解释如何使用该编辑器。</p>
+      <p>按你的需求填写字段，然后将生成的 dialogue.json 文件保存到与你的歌曲谱面相同的文件夹中。</p>
+
+      <h3>播放你的对话（Lua / 下载版构建）</h3>
+      <p><a href="assets/wiki/files/DragNDropDialogue.zip" target="_blank">点击这里下载此脚本（把它放进你歌曲的谱面文件夹中）。</a></p>
+
+      <h3>播放你的对话（源码）</h3>
+      <p>进入 <code>source/PlayState.hx</code>，搜索这一行：</p>
+      <img src="assets/wiki/img/img_24.png" alt="PlayState.hx 中需要修改的行">
+      <div class="img-cap">需要修改的位置</div>
+      <p>现在把它改成这样（显然要把 "your-song-name" 替换为……你的歌曲名称）：</p>
+      <img src="assets/wiki/img/img_25.png" alt="修改后的代码">
+      <div class="img-cap">修改后</div>
+      <p>编译你的构建，就可以使用了！</p>
+    </article>
+  </section>
+
+  <!-- Aseprite -->
+  <section id="aseprite">
+    <h2 class="sec">从 Aseprite 导出 / 导入</h2>
+    <article>
+      <p>首先，你必须为你的所有动画<strong>打好标签（Tag）</strong>：</p>
+      <img src="assets/wiki/img/img_26.png" alt="Aseprite 中为动画打标签">
+      <img src="assets/wiki/img/img_27.png" alt="Aseprite 标签设置">
+      <div class="img-cap">为动画打标签</div>
+
+      <p>现在你可以<strong>导出</strong>它了，进入 <code>文件 &gt; 导出精灵表（Export Sprite Sheet）</code>：</p>
+      <img src="assets/wiki/img/img_28.png" alt="Aseprite 导出精灵表">
+      <div class="img-cap">导出精灵表</div>
+
+      <p>现在，<strong>修改所有标红的方框</strong>，这里是 Item Filename 文本 <code>{tag}{tagframe0000}</code>：</p>
+      <img src="assets/wiki/img/img_29.png" alt="Aseprite 导出设置中的文件名格式">
+      <div class="img-cap">修改导出文件名格式</div>
+
+      <p>现在你应该可以像处理 Animate .fla 文件一样，在游戏内的角色编辑器中导入它了！</p>
+      <p>如果你想在源码中使用它，可以这样做：<code>spr.frames = Paths.getAsepriteAtlas('file-path')</code></p>
+    </article>
+  </section>
+
+  <!-- 修复旧Lua -->
+  <section id="fix-lua">
+    <h2 class="sec">修复 0.6.x 到 1.0 的 Lua Mods</h2>
+    <article>
+      <h3>简介</h3>
+      <p>自 0.7 版本起，源码结构发生了大量改动，由于命名规则的变更，导致许多旧模组无法正常工作，这引发了不少争议，但毫无疑问这是往更好的方向发展的——因为现在的源码组织得清晰多了。</p>
+      <p>通过这些小的修改，你也许就能修复你的问题：</p>
+
+      <hr>
+
+      <h4>getPropertyFromClass</h4>
+      <p>将 <code>getPropertyFromClass('ClientPrefs', 'variableNameHere')</code> 改为 <code>getPropertyFromClass('backend.ClientPrefs', 'data.variableNameHere')</code></p>
+
+      <hr>
+
+      <h4>setPropertyFromClass</h4>
+      <p>将 <code>setPropertyFromClass('ClientPrefs', 'variableNameHere', value)</code> 改为 <code>setPropertyFromClass('backend.ClientPrefs', 'data.variableNameHere', value)</code></p>
+      <p>如果你想修复 Game Over（游戏结束）角色 / 音效失效的问题，请把类改为 <code>substates.GameOverSubstate</code>，或通过 <strong>谱面编辑器（Chart Editor）的 Data 标签页</strong>添加 <strong>Game Over 角色</strong>。</p>
+
+      <hr>
+
+      <h4>camFollowPos</h4>
+      <p><code>camFollowPos</code> 已被移除，请改用 <code>setCameraScroll(x, y)</code> 或 <code>addCameraScroll(x, y)</code>，以及 <code>getCameraScrollX()</code>/<code>getCameraScrollY()</code></p>
+
+      <hr>
+
+      <h4>Note Splash 数据</h4>
+      <p>所有 Note Splash（音符特效）变量都已被替换，请看新的变量：</p>
+      <ol>
+        <li><code>noteSplashData.disabled</code>，设为 true 将不再生成音符特效。</li>
+        <li><code>noteSplashData.texture</code>，例如你可以通过将其设为 <code>noteSplashes/noteSplashes-diamond</code> 来强制使用钻石音符特效。</li>
+        <li><code>noteSplashData.useGlobalShader</code>，设为 true 将让你的自定义音符使用默认的音符特效颜色。</li>
+        <li><code>noteSplashData.r</code>，默认值为 -1，你应当在这里填入一个颜色十六进制值。</li>
+        <li><code>noteSplashData.g</code>，默认值为 -1，你应当在这里填入一个颜色十六进制值。</li>
+        <li><code>noteSplashData.b</code>，默认值为 -1，你应当在这里填入一个颜色十六进制值。</li>
+        <li><code>noteSplashData.a</code>，默认值为 0.6。</li>
+      </ol>
+
+      <hr>
+
+      <h4>添加版本检查器</h4>
+      <p>别忘了，你还可以通过 <code>if stringStartsWith(version, '0.6')</code> 进行版本检查，让你的模组同时兼容两个版本。</p>
+    </article>
+  </section>
+
+  <!-- 库版本 -->
+  <section id="libs">
+    <h2 class="sec">库版本参考</h2>
+    <article>
+      <p>以下是我下载的库的版本，如果你在编译时遇到困难，可以试试它们，因为已经确认这些版本可用于 Psych 1.0+：</p>
+      <p><a href="https://haxe.org/download/version/4.3.2/" target="_blank"><strong>Haxe 4.3.2</strong></a></p>
+      <ul>
+        <li>flixel: 5.6.1</li>
+        <li>flixel-addons: 3.2.2</li>
+        <li>flixel-tools: 1.5.1</li>
+        <li>hxvlc: 2.0.1</li>
+        <li>lime: 8.1.2</li>
+        <li>openfl: 9.3.3</li>
+        <li>tjson: 1.4.0</li>
+        <li>hxdiscord_rpc: 1.2.4</li>
+        <li>hxcpp-debug-server: 1.2.4</li>
+        <li>flxanimate: git，安装命令：<code>haxelib git flxanimate https://github.com/Dot-Stuff/flxanimate 768740a56b26aa0c072720e0d1236b94afe68e3e</code></li>
+        <li>linc_luajit: git，安装命令：<code>haxelib git linc_luajit https://github.com/superpowers04/linc_luajit.git</code></li>
+        <li>funkin.vis: git，安装命令：<code>haxelib git funkin.vis https://github.com/FunkinCrew/funkVis 22b1ce089dd924f15cdc4632397ef3504d464e90</code></li>
+        <li>grig.audio: git，安装命令：<code>haxelib git grig.audio https://gitlab.com/haxe-grig/grig.audio.git cbf91e2180fd2e374924fe74844086aab7891666</code></li>
+      </ul>
+      <p>如果你想安装特定版本的 Haxe 默认库（例如 Flixel），可以使用 <code>haxelib set library version</code>，示例如下：</p>
+      <p><code>haxelib set flixel 5.6.1</code></p>
+    </article>
+  </section>
+
+  <!-- Lua API -->
+  <section id="lua-api">
+    <h2 class="sec">Lua 脚本 API</h2>
+    <article>
+      <p>此页面已迁移，<a href="psych_api/index.html" target="_blank">点击这里前往。</a></p>
+      <p>或者去中文页，<a href="psych_api/index.html" target="_blank">点击这里前往。</a></p>
+    </article>
+  </section>
+
+  <div class="divider"></div>
+
+  <div class="foot">
+    本页面由 <strong>Psych Engine 官方 Wiki</strong> 的 Markdown 文档整理并汉化生成。<br>
+    函数名、API、代码与路径保留英文原文；图片为原 Wiki 外链，需联网查看。<br>
+    仅供学习交流使用，版权归原作者及 Psych Engine 团队所有。
+  </div>
+
+</div>
+</body>
+</html>

@@ -30,7 +30,7 @@
 			<div class="header">
 				<a href="index.html">
 					<img width="64" src="assets/icon.ico" alt="Psych Engine Logo" draggable="false">
-					<div class="headertext">Psych Engine - Lua Script API</div>
+					<div class="headertext">Psych Engine - Lua 	脚本 API</div>
 				</a>
 			</div>
 		</div>
@@ -39,24 +39,25 @@
 		<div class="infobox">
 			<h1>首页</h1>
 			<hr>
-			<p>本网站深受 Flixel API 官方站点的启发，在此向它们致以诚挚的谢意。</p>
-			<p>这些页面面向 <b>Psych Engine 1.0+</b> 版本编写，因此可能不适用于更旧的版本。
-			<br>对其他版本的支持已经停止，也不会再补充到这些页面中。
+			<p>本网站由 <a href="../index.html"><b>难寄期许</b></a> <del>豆包</del> 汉化。 <del>(豆包18马了说啥啥不懂)</del></p>
+			<p>该网站受到 Flixel API 网站的极大启发，所以向他们致以崇高的敬意。</p>
+			<p>这个网站主要面向 <b>Psych Engine 1.0 以上</b> 版本编写，因此对于旧版<b>应该?</b>没用。
+			<br>对其他版本以及旧版的支持已经停止，也不会再补充到这些页面中。
 			</p>
 			<img width="400" src="assets/logo.png" alt="Psych Engine Logo" class="logoImage" draggable="false">
 			
 			<hr>
 			<h2>VS Code 扩展</h2>
-			<p><a href="https://gamebanana.com/tools/10716">强烈建议你安装它</a>，它可以自动补全函数名。
-			</br>不过这属于非官方工具。</p>
+			<p><a href="https://gamebanana.com/tools/10716">强烈建议你装它</a>，因为它可以自动补全函数名。
+			</br>不过这不是官方工具。</p>
 			<hr>
 			<h2>运行脚本</h2>
 			<h3>你可以运行以下 6 种 Lua 脚本：</h3>
 
 			<ul class="methoddiv">
-				<li class="exampleitem"><b>舞台脚本（Stage Script）：</b>仅当当前谱面加载了该歌曲的舞台时才会运行。它需要与舞台的 .JSON 文件同名，并放在 <span class="methodexample">mods/My-Mod/stages/</span> 目录下。</li>
-				<li class="exampleitem"><b>音符类型脚本（Note Type Script）：</b>仅当当前谱面使用了指定名称的音符类型时才会运行，应放在 <span class="methodexample">mods/My-Mod/custom_notetypes/</span> 目录下。</li>
-				<li class="exampleitem"><b>事件脚本（Event Script）：</b>仅当谱面中使用了指定事件时才会运行，应放在 <span class="methodexample">mods/My-Mod/custom_events/</span> 目录下。</li>
+				<li class="exampleitem"><b>舞台脚本（Stage Script）：</b>只有当前谱面加载了该歌曲的舞台时才会运行。它需要与舞台的 .JSON 文件同名，并放在 <span class="methodexample">mods/My-Mod/stages/</span> 目录下。</li>
+				<li class="exampleitem"><b>音符类型脚本（Note Type Script）：</b>只有当前谱面用了指定名称的音符类型时才会运行，应放在 <span class="methodexample">mods/My-Mod/custom_notetypes/</span> 目录下。</li>
+				<li class="exampleitem"><b>事件脚本（Event Script）：</b>只有谱面中使用了指定事件时才会运行，应放在 <span class="methodexample">mods/My-Mod/custom_events/</span> 目录下。</li>
 				<li class="exampleitem"><b>歌曲脚本（Song Script）：</b>应保存在歌曲的谱面文件夹中，只会在这一首特定歌曲里运行，与难度、舞台或其他条件无关。</li>
 				<li class="exampleitem"><b>角色脚本（Character Script）：</b>仅当当前歌曲使用了指定角色时才会运行。你可以使用 <a href="pages/variables.html">dadName、boyfriendName 和 gfName</a> 变量来检查当前使用的角色名（例如判断 <span class="methodexample">dadName == 'pico'</span>），应放在 <span class="methodexample">mods/My-Mod/characters/</span> 目录下。</li>
 				<li class="exampleitem"><b>通用脚本（General Script）：</b>应保存在 <span class="methodexample">mods/My-Mod/scripts/</span> 目录下，只要模组被加载，它就会在每一首歌曲中运行。</li>
@@ -69,30 +70,31 @@
 				<li><a href="pages/reflection.html">Reflection（反射）函数</a></li>
 				<li><a href="pages/spritesheet.html">Spritesheet（精灵表）函数</a></li>
 				<li><a href="pages/flxanimate.html">FlxAnimate 函数</a></li>
-				<li><a href="pages/text.html">Text（文本）函数</a></li>
-				<li><a href="pages/sound.html">Sound（声音）函数</a></li>
-				<li><a href="pages/shaders.html">Shaders（着色器）函数</a></li>
-				<li><a href="pages/camera.html">Camera（摄像机）函数</a></li>
-				<li><a href="pages/input.html">Input（输入）函数</a></li>
-				<li><a href="pages/tween.html">Tween（补间动画）函数</a></li>
-				<li><a href="pages/timer.html">Timer（计时器）函数</a></li>
-				<li><a href="pages/character.html">Character（角色）函数</a></li>
-				<li><a href="pages/file.html">File I/O（文件读写）函数</a></li>
-				<li><a href="pages/translations.html">Language/Translation（语言/翻译）函数</a></li>
-				<li><a href="pages/achievements.html">Achievements（成就）函数</a></li>
-				<li><a href="pages/substate.html">Substate（子状态）函数</a></li>
-				<li><a href="pages/precache.html">Precache（预加载）函数</a></li>
-				<li><a href="pages/score.html">Score（分数）函数</a></li>
-				<li><a href="pages/savedata.html">Save Data（存档数据）函数</a></li>
-				<li><a href="pages/script.html">Script（脚本）函数</a></li>
+				<li><a href="pages/text.html">文本函数</a></li>
+				<li><a href="pages/sound.html">声音函数</a></li>
+				<li><a href="pages/shaders.html">着色器函数</a></li>
+				<li><a href="pages/camera.html">摄像机函数</a></li>
+				<li><a href="pages/input.html">输入函数</a></li>
+				<li><a href="pages/tween.html">补间动画函数</a></li>
+				<li><a href="pages/timer.html">计时器函数</a></li>
+				<li><a href="pages/character.html">角色函数</a></li>
+				<li><a href="pages/file.html">文件读写函数</a></li>
+				<li><a href="pages/translations.html">语言/翻译函数(只在有多语言的PE有效)</a></li>
+				<li><a href="pages/achievements.html">成就函数</a></li>
+				<li><a href="pages/substate.html">子状态(界面)函数</a></li>
+				<li><a href="pages/precache.html">预加载函数</a></li>
+				<li><a href="pages/score.html">分数函数</a></li>
+				<li><a href="pages/savedata.html">存档函数</a></li>
+				<li><a href="pages/script.html">脚本函数</a></li>
 				<li><a href="pages/discord.html">Discord 函数</a></li>
-				<li><a href="pages/uncategorized.html">Uncategorized（未分类）函数</a></li>
+				<li><a href="pages/uncategorized.html">未分类的函数</a></li>
 			</ul>
 			<br><hr>
 			<h2>其他页面</h2>
 			<ul>
-				<li><a href="pages/variables.html">全部 106 个变量</a></li>
+				<li><a href="pages/variables.html">全部 106 个 Lua 内置变量</a></li>
 				<li><a href="pages/snippets.html">代码片段（Code Snippets）</a></li>
+				<li><a href="pages/terminology.html">专业术语解释（非原创）</a></li>
 			</ul>
 		</div>
 	</body>

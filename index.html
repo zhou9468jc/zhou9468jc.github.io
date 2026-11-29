@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,65 +7,52 @@
   <title>个人主页 · 快捷导航</title>
 
   <!-- ============================================================
-       ⚙️ 自定义配置区 —— 所有可调整的内容都在这里集中修改
-       修改后保存刷新即可生效，无需改动下方任何代码
+       ⚙️ 自定义配置区
   ============================================================ -->
   <script>
-    // ---------- 1. 个人基本信息 ----------
     const siteConfig = {
-      // 浏览器标签页标题 (同时用于页面标题)
       pageTitle: '难寄期许的主页',
-
-      // 头像 Emoji 图标
       avatarEmoji: '',
-
-      // 头像图片地址（留空就用上面的 Emoji；填了图片会自动裁成圆形铺满这个彩色圈）
-      // 支持外链 https://... ，也支持站内路径 /project10/xxx.png
       avatarImage: 'favicon.webp',
-
-      // 主标题 (大字显示) 现在支持 HTML 标签了！
-	  title: '你好，我是 难寄期许',
-
-      // 副标题 (标题下方的小胶囊)
+      title: '你好，我是 难寄期许',
       subtitle: '我之前服务器炸了 /(ㄒoㄒ)/~~<br>👨‍💻 个人主页 · 快捷导航',
-
-      // 底部签名区域 (数组，将自动用圆点连接)
-	  footerItems: [
-				'由 <del>猿编程</del> <a href="https://www.github.com">GitHub Pages</a> 提供服务器支持',
-				"网页均由个人制作",
-				'致谢：<a href="https://www.chatgpt.com">ChatGPT</a> (主要贡献)  <a href="https://www.doubao.com">豆包</a> (UI设计与次要贡献)',
-				'我<b>没备案</b>bro😈'
-			]
+      footerItems: [
+        '由 <del>猿编程</del> <a href="https://www.github.com">GitHub Pages</a> 提供服务器支持',
+        "网页均由个人制作",
+        '致谢：<a href="https://www.chatgpt.com">ChatGPT</a> (主要贡献)  <a href="https://www.doubao.com">豆包</a> (UI设计与次要贡献)',
+        '我<b>没备案</b>bro😈'
+      ]
     };
 
-    // ---------- 2. 导航链接配置 ----------
-    // 要增加导航：在数组末尾按格式加一行 { icon: '🎵', name: '网易云', url: 'https://music.163.com' }
-    // name 也支持 HTML 标签了，比如 name: '<u>必应</u>'
+    // ---------- 导航链接配置 ----------
+    // 每个卡片可单独配置角标：
+    //   badge         角标文字（不填/空字符串则不显示角标）
+    //   badgeTextColor 角标文字颜色（不填默认白色）
+    //   badgeBgColor   角标背景颜色（不填用主题渐变）
     const quickLinks = [
-      /*纪念一下吧
-	  { icon: '⬇️', name: '<b style="color:#e11d48;">NEW!</b><br>海外地址<br>高速下载代理',     url: 'https://zhou9468jc.dev.ybccode.com/project10/proxy/' },
-      { icon: '🔗', name: '<b style="color:#e11d48;">NEW!</b><br>他人托管页面',     url: 'https://zhou9468jc.dev.ybccode.com/project10/website/' },
-      { icon: '📂', name: '我的资源库',     url: 'https://zhou9468jc.dev.ybccode.com/project10/english/' },
-      { icon: '🐙', name: '我的GitHub',   url: 'https://github.com/zhou9468jc' },
-      { icon: '📖', name: 'FNF Psych Engine Wiki 中文版',     url: 'https://zhou9468jc.dev.ybccode.com/project10/pewiki/' },
-      { icon: '🖥️', name: 'FNF PE Lua API<br>中文版', url: 'https://zhou9468jc.dev.ybccode.com/project10/pewiki/psychluaapi/' },
-      { icon: '⚙️', name: '沙箱管理页面',     url: 'https://zhou9468jc.dev.ybccode.com/project10/admin/' },
-      { icon: '😀', name: '其他敬请期待',   url: 'https://zhou9468jc.dev.ybccode.com/project10/iwantshow404' }*/
-      { icon: '🐙', name: '我的GitHub',   url: 'https://github.com/zhou9468jc' },
-	  { icon: '⬇️', name: '直链下载代理',     url: 'https://zhou9468jc.dev.ybccode.com/project12/' },
-	  { icon: '🛜', name: 'Fan代理订阅链接',     url: 'fan_page.html' },
-      { icon: '📖', name: 'FNF Psych Engine Wiki 中文版',     url: 'psych_api/pe_wiki.html' },
-      { icon: '🖥️', name: 'FNF PE Lua API<br>中文版', url: 'psych_api/index.html' },
-      { icon: '😀', name: '其他敬请期待',   url: 'https://zhou9468jc.github.io/6767676767676767' },
-      { icon: '😭', name: '可惜我原来带后端的服务器',   url: 'https://zhou9468jc.dev.ybccode.com/project10/' }
+      { icon: '🐙', name: '我的GitHub', url: 'https://github.com/zhou9468jc', badge: 'GitHub', badgeTextColor: '#ffffff', badgeBgColor: '#000000' },
+
+      { icon: '⬇️', name: '请求转发代理', url: 'https://zhou9468jc.dev.ybccode.com/project12/',
+        badge: 'Flask', badgeTextColor: '#0f172a', badgeBgColor: '#ffd700' },
+
+      { icon: '🛜', name: 'Fan代理订阅链接', url: 'fan_page.html',
+	    badge: 'Flask', badgeTextColor: '#0f172a', badgeBgColor: '#ffd700' },
+
+      { icon: '📖', name: 'FNF Psych Engine Wiki 中文版', url: 'psych_api/pe_wiki.html', badge: 'HTML', badgeTextColor: '#0f172a', badgeBgColor: '#87ceeb' },
+
+      { icon: '🖥️', name: 'FNF PE Lua API<br>中文版', url: 'psych_api/index.html', badge: 'HTML', badgeTextColor: '#0f172a', badgeBgColor: '#87ceed' },
+
+      { icon: '⚙️', name: '网页保活后台', url: 'https://zhou9468jc.dev.ybccode.com/project14/', badge: 'WSGI', badgeTextColor: '#0f172a', badgeBgColor: '#90EE90'},
+
+      { icon: '😀', name: '其他敬请期待', url: 'https://zhou9468jc.github.io/6767676767676767', 
+        badge: 'SIXTY SEVEN!', badgeTextColor: '#ffffff' },
+
+      { icon: '😭', name: '可惜我原来带后端的服务器', url: 'https://zhou9468jc.dev.ybccode.com/project10/' , badge: 'ERROR', badgeTextColor: '#ffffff', badgeBgColor: '#e11d48' }
     ];
   </script>
 
   <!-- ============================================================
-       🎬 入场动画随机选择 —— 每次打开 / 刷新都随机换一种入场方式
-       · 想加新动作：在 ANIM_PRESETS 数组里加一行即可
-       · ix/iy 起始偏移，is 起始缩放，ir 起始角度，ib 起始模糊
-       · 不需要随机时可把 RANDOM_ANIM 改成 false（固定用第一种）
+       🎬 入场动画随机选择
   ============================================================ -->
   <script>
     const RANDOM_ANIM = true;
@@ -79,7 +66,7 @@
       { name: '收拢',    ix: '0px',    iy: '0px',   is: '1.045', ir: '0deg',   ib: '12px' },
       { name: '斜入',    ix: '-30px',  iy: '24px',  is: '0.970', ir: '-1.8deg', ib: '10px' },
       { name: '反向斜入', ix: '30px',   iy: '24px',  is: '0.970', ir: '1.8deg',  ib: '10px' },
-      { name: '微微斜下', ix: '-18px',  iy: '-22px', is: '0.980', ir: '-1deg',   ib: '10px' }
+      { name: '微微斜下', ix: '-18px',  iy: '-22px', is: '0.980', ir: '-1deg',   ib: '10px'  }
     ];
 
     (function applyEntryAnim() {
@@ -93,17 +80,12 @@
       el.style.setProperty('--is', p.is);
       el.style.setProperty('--ir', p.ir);
       el.style.setProperty('--ib', p.ib);
-
-      // 时长与错峰偶尔也随机一下，避免每次节奏完全一样
       el.style.setProperty('--dur', (0.62 + Math.random() * 0.34).toFixed(2) + 's');
       el.style.setProperty('--stag', (0.85 + Math.random() * 0.5).toFixed(2));
     })();
   </script>
 
   <style>
-    /* ============================================================
-       现代化样式（只改外观，DOM 与渲染逻辑未动）
-    ============================================================ */
     :root {
       --bg: #eef1f8;
       --card: rgba(255, 255, 255, 0.72);
@@ -120,12 +102,10 @@
       --title-a: #0f172a;
       --title-b: #4338ca;
       --title-c: #7e22ce;
-      --title-faded: rgba(67, 56, 202, 0.42);
       --title-line: rgba(15, 23, 42, 0.55);
       --card-shadow: 0 32px 64px -28px rgba(30, 41, 59, 0.24), 0 2px 8px -4px rgba(30, 41, 59, 0.06);
       --link-shadow-h: 0 18px 32px -20px rgba(79, 70, 229, 0.55);
 
-      /* 入场动画的默认参数（脚本会随机覆盖，脚本失效时也有兜底） */
       --ix: 0px;
       --iy: 26px;
       --is: 0.976;
@@ -133,6 +113,8 @@
       --ib: 10px;
       --dur: 0.8s;
       --stag: 1;
+
+      --badge-bg: linear-gradient(135deg, var(--accent), var(--accent-3));
     }
 
     @media (prefers-color-scheme: dark) {
@@ -149,22 +131,14 @@
         --title-a: #f1f5f9;
         --title-b: #c7d2fe;
         --title-c: #e9d5ff;
-        --title-faded: rgba(199, 210, 254, 0.46);
         --title-line: rgba(226, 232, 240, 0.55);
         --card-shadow: 0 32px 64px -28px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
         --link-shadow-h: 0 18px 32px -20px rgba(0, 0, 0, 0.9);
       }
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
 
     body {
       min-height: 100vh;
@@ -183,7 +157,6 @@
       background-repeat: no-repeat;
     }
 
-    /* ---------- 主卡片：玻璃拟态 ---------- */
     .home-card {
       position: relative;
       width: 100%;
@@ -199,7 +172,6 @@
       animation: cardIn var(--dur) cubic-bezier(0.22, 0.75, 0.3, 1) backwards;
     }
 
-    /* 卡片顶部的一道光，纯 CSS，不加 DOM */
     .home-card::before {
       content: '';
       position: absolute;
@@ -211,7 +183,6 @@
       animation: lineSweep 1s 0.12s cubic-bezier(0.2, 0.75, 0.3, 1) backwards;
     }
 
-    /* 左上角的柔光，让卡片有体积感 */
     .home-card::after {
       content: '';
       position: absolute;
@@ -231,18 +202,13 @@
       }
     }
 
-    /* ---------- 关键帧：方向由 --ix/--iy/--is/--ir/--ib 决定 ---------- */
     @keyframes cardIn {
       from {
         opacity: 0;
         transform: translate3d(var(--ix), var(--iy), 0) scale(var(--is)) rotate(var(--ir));
         filter: blur(var(--ib));
       }
-      to {
-        opacity: 1;
-        transform: none;
-        filter: blur(0);
-      }
+      to { opacity: 1; transform: none; filter: blur(0); }
     }
 
     @keyframes riseIn {
@@ -254,11 +220,7 @@
           rotate(calc(var(--ir) * 0.5));
         filter: blur(calc(var(--ib) * 0.6));
       }
-      to {
-        opacity: 1;
-        transform: none;
-        filter: blur(0);
-      }
+      to { opacity: 1; transform: none; filter: blur(0); }
     }
 
     @keyframes avatarPop {
@@ -277,7 +239,6 @@
       to   { opacity: 0.9; transform: none; }
     }
 
-    /* ---------- 头像 ---------- */
     .avatar-badge {
       display: flex;
       justify-content: center;
@@ -302,7 +263,6 @@
       animation: avatarPop calc(var(--dur) + 0.05s) 0.04s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
     }
 
-    /* 图片头像：父级圆圈标记（is-img），图片本身用 .avatar-img */
     .avatar-icon.is-img {
       padding: 0;
       overflow: hidden;
@@ -338,7 +298,6 @@
       }
     }
 
-    /* ---------- 标题区 ---------- */
     .greeting {
       text-align: center;
       margin-bottom: 2.4rem;
@@ -358,35 +317,6 @@
       animation: riseIn calc(var(--dur) * 0.95) calc(0.20s * var(--stag)) cubic-bezier(0.22, 0.75, 0.3, 1) backwards;
     }
 
-    /* “个给”两个字：跟随标题文字颜色，只是半透明 */
-    .strike-wrap {
-      position: relative;
-      display: inline-block;
-    }
-
-    .strike-text {
-      /* 克隆标题同款渐变，再用整体 opacity 做半透明（跟随文字颜色，只是变淡） */
-      background-image: linear-gradient(120deg, var(--title-a) 0%, var(--title-b) 58%, var(--title-c) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-      opacity: 0.48;
-      font-style: italic;
-    }
-
-    .strike-line {
-      position: absolute;
-      left: -2px;
-      right: -2px;
-      top: 50%;
-      height: 3px;
-      transform: translateY(-50%);
-      border-radius: 3px;
-      background: var(--title-line);
-      opacity: 0.62;
-    }
-
     .greeting p {
       display: inline-block;
       padding: 0.42rem 1.15rem;
@@ -402,7 +332,6 @@
       animation: riseIn calc(var(--dur) * 0.95) calc(0.30s * var(--stag)) cubic-bezier(0.22, 0.75, 0.3, 1) backwards;
     }
 
-    /* ---------- 导航网格 ---------- */
     .nav-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
@@ -437,7 +366,6 @@
       animation: riseIn var(--dur) cubic-bezier(0.22, 0.75, 0.3, 1) backwards;
     }
 
-    /* 依次入场（纯 CSS 延迟，不用改 JS） */
     .nav-link:nth-child(1) { animation-delay: calc(0.18s * var(--stag)); }
     .nav-link:nth-child(2) { animation-delay: calc(0.24s * var(--stag)); }
     .nav-link:nth-child(3) { animation-delay: calc(0.30s * var(--stag)); }
@@ -456,16 +384,13 @@
       text-decoration: none;
     }
 
-    .nav-link:active {
-      transform: translateY(-2px) scale(0.99);
-    }
+    .nav-link:active { transform: translateY(-2px) scale(0.99); }
 
     .nav-link:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
 
-    /* 底部渐变细条，hover 时展开 */
     .nav-link::after {
       content: '';
       position: absolute;
@@ -480,11 +405,8 @@
       transition: width 0.32s cubic-bezier(0.2, 0.75, 0.3, 1);
     }
 
-    .nav-link:hover::after {
-      width: 48px;
-    }
+    .nav-link:hover::after { width: 48px; }
 
-    /* 图标做成柔和的圆形底托 */
     .nav-icon {
       display: flex;
       align-items: center;
@@ -514,7 +436,25 @@
       }
     }
 
-    /* ---------- 底部签名 ---------- */
+    /* ---------- 单个卡片右上角角标 ---------- */
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      padding: 2px 9px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.5;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text, #fff);
+      box-shadow: 0 3px 10px -4px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
     .footer-note {
       display: flex;
       flex-wrap: wrap;
@@ -530,20 +470,13 @@
       animation: riseIn calc(var(--dur) * 0.9) calc(0.66s * var(--stag)) cubic-bezier(0.22, 0.75, 0.3, 1) backwards;
     }
 
-    .footer-note span {
-      opacity: 1;
-    }
-
+    .footer-note span { opacity: 1; }
     .footer-note .f-entry {
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
     }
-
-    .footer-note .dot {
-      opacity: 0.45;
-    }
-
+    .footer-note .dot { opacity: 0.45; }
     .footer-note a {
       color: var(--accent);
       text-decoration: none;
@@ -551,76 +484,28 @@
       padding-bottom: 1px;
       transition: color 0.2s ease, border-color 0.2s ease;
     }
-
     .footer-note a:hover {
       color: var(--accent-3);
       border-bottom-color: rgba(236, 72, 153, 0.6);
     }
 
-    /* ---------- 移动端 ---------- */
     @media (max-width: 560px) {
-      body {
-        padding: 1.4rem 0.9rem;
-        align-items: start;
-      }
-
-      .home-card {
-        padding: 2.3rem 1.25rem 1.7rem;
-        border-radius: 26px;
-      }
-
-      .avatar-icon {
-        width: 64px;
-        height: 64px;
-        font-size: 1.75rem;
-        box-shadow: 0 12px 24px -12px rgba(99, 102, 241, 0.7), 0 0 0 5px rgba(255, 255, 255, 0.35);
-      }
-
-      .greeting h1 {
-        font-size: 1.6rem;
-      }
-
-      .greeting p {
-        font-size: 0.84rem;
-        padding: 0.34rem 0.95rem;
-      }
-
-      .nav-grid {
-        grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
-        gap: 0.7rem;
-      }
-
-      .nav-link {
-        padding: 1.05rem 0.4rem 0.95rem;
-        border-radius: 18px;
-        font-size: 0.84rem;
-      }
-
-      .nav-icon {
-        width: 40px;
-        height: 40px;
-        font-size: 1.45rem;
-        border-radius: 13px;
-      }
-
-      .footer-note {
-        font-size: 0.72rem;
-        gap: 0.4rem;
-      }
+      body { padding: 1.4rem 0.9rem; align-items: start; }
+      .home-card { padding: 2.3rem 1.25rem 1.7rem; border-radius: 26px; }
+      .avatar-icon { width: 64px; height: 64px; font-size: 1.75rem; box-shadow: 0 12px 24px -12px rgba(99, 102, 241, 0.7), 0 0 0 5px rgba(255, 255, 255, 0.35); }
+      .greeting h1 { font-size: 1.6rem; }
+      .greeting p { font-size: 0.84rem; padding: 0.34rem 0.95rem; }
+      .nav-grid { grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 0.7rem; }
+      .nav-link { padding: 1.05rem 0.4rem 0.95rem; border-radius: 18px; font-size: 0.84rem; }
+      .nav-icon { width: 40px; height: 40px; font-size: 1.45rem; border-radius: 13px; }
+      .card-badge { top: 7px; right: 9px; padding: 1px 7px; font-size: 0.62rem; }
+      .footer-note { font-size: 0.72rem; gap: 0.4rem; }
     }
 
-    /* ---------- 无障碍：尊重系统“减少动态效果” ---------- */
     @media (prefers-reduced-motion: reduce) {
-      .home-card,
-      .home-card::before,
-      .home-card::after,
-      .nav-link,
-      .avatar-icon,
-      .nav-icon,
-      .greeting h1,
-      .greeting p,
-      .footer-note,
-      .nav-link::after {
+      .home-card, .home-card::before, .home-card::after,
+      .nav-link, .avatar-icon, .nav-icon,
+      .greeting h1, .greeting p, .footer-note, .nav-link::after {
         animation: none !important;
         transition: none !important;
         transform: none !important;
@@ -631,33 +516,23 @@
 <body>
   <div class="home-card">
     <div class="avatar-badge">
-      <div class="avatar-icon" id="avatarIcon" aria-hidden="true">👋</div>
+      <div class="avatar-icon" id="avatarIcon" aria-hidden="true">⚠️</div>
     </div>
 
     <div class="greeting">
-      <h1 id="mainTitle">你好，我是 Alex</h1>
-      <p id="subTitle">👨‍💻 个人主页 · 快捷导航</p>
+      <h1 id="mainTitle">Please Enable JavaScript Before Visit Site!</h1>
+      <p id="subTitle">HTML Error!</p>
     </div>
 
-    <!-- 导航卡片容器，由下方 JavaScript 根据配置数组动态生成 -->
     <div class="nav-grid" id="navGrid"></div>
 
-    <div class="footer-note" id="footerNote">
-      <!-- 由 JavaScript 动态生成 -->
-    </div>
+    <div class="footer-note" id="footerNote"></div>
   </div>
 
   <script>
-    // ============================================================
-    // 以下为渲染逻辑，一般不需要改动
-    // ============================================================
     (function applyConfigAndRender() {
-      // --- 1. 应用页面标题 ---
-      if (siteConfig.pageTitle) {
-        document.title = siteConfig.pageTitle;
-      }
+      if (siteConfig.pageTitle) document.title = siteConfig.pageTitle;
 
-      // --- 2. 应用头像（图片优先；图片为空或加载失败时回退到 Emoji） ---
       const avatarEl = document.getElementById('avatarIcon');
       if (avatarEl) {
         if (siteConfig.avatarImage) {
@@ -676,36 +551,26 @@
         }
       }
 
-      // --- 3. 应用主标题 (改为 innerHTML 以支持格式标签) ---
       const titleEl = document.getElementById('mainTitle');
-      if (titleEl && siteConfig.title) {
-        titleEl.innerHTML = siteConfig.title; // 这里改成了 innerHTML
-      }
+      if (titleEl && siteConfig.title) titleEl.innerHTML = siteConfig.title;
 
-      // --- 4. 应用副标题 (改为 innerHTML) ---
       const subtitleEl = document.getElementById('subTitle');
-      if (subtitleEl && siteConfig.subtitle) {
-        subtitleEl.innerHTML = siteConfig.subtitle; // 这里也改了
-      }
+      if (subtitleEl && siteConfig.subtitle) subtitleEl.innerHTML = siteConfig.subtitle;
 
-      // --- 5. 渲染底部信息 (用圆点分隔) ---
       const footerEl = document.getElementById('footerNote');
       if (footerEl && siteConfig.footerItems && siteConfig.footerItems.length > 0) {
-        footerEl.innerHTML = ''; // 清空
+        footerEl.innerHTML = '';
         siteConfig.footerItems.forEach((item, index) => {
           const entry = document.createElement('span');
           entry.className = 'f-entry';
-
-          // 圆点放在条目前面（第一项除外），换行时圆点跟着条目走，不会留在上一行末尾
           if (index > 0) {
             const dot = document.createElement('span');
             dot.className = 'dot';
             dot.textContent = '•';
             entry.appendChild(dot);
           }
-
           const span = document.createElement('span');
-          span.innerHTML = item; // 这里也支持标签了
+          span.innerHTML = item;
           entry.appendChild(span);
           footerEl.appendChild(entry);
         });
@@ -713,10 +578,8 @@
         footerEl.innerHTML = '';
       }
 
-      // --- 6. 渲染导航网格 ---
       const grid = document.getElementById('navGrid');
       if (!grid) return;
-
       grid.innerHTML = '';
 
       quickLinks.forEach(item => {
@@ -732,10 +595,31 @@
         iconSpan.textContent = item.icon;
 
         const textSpan = document.createElement('span');
-        textSpan.innerHTML = item.name; // 这里也支持标签了
+        textSpan.innerHTML = item.name;
 
         link.appendChild(iconSpan);
         link.appendChild(textSpan);
+
+        // —— 该卡片独立角标 ——
+        const badgeText = item.badge && String(item.badge).trim();
+        if (badgeText) {
+          const badge = document.createElement('span');
+          badge.className = 'card-badge';
+          badge.textContent = badgeText;
+
+          // 文字颜色
+          if (item.badgeTextColor) {
+            badge.style.setProperty('--badge-text', item.badgeTextColor);
+            badge.style.color = item.badgeTextColor;
+          }
+          // 背景颜色（覆盖默认渐变）
+          if (item.badgeBgColor) {
+            badge.style.background = item.badgeBgColor;
+          }
+
+          link.appendChild(badge);
+        }
+
         grid.appendChild(link);
       });
     })();

@@ -16,6 +16,9 @@
       avatarImage: 'favicon.webp',
       title: '你好，我是 难寄期许',
       subtitle: '我之前服务器炸了 /(ㄒoㄒ)/~~<br>👨‍💻 个人主页 · 快捷导航',
+	  mainSiteUrl: 'https://zhou9468jc.github.io/', // ← 改成你真正的主站地址
+	  mainSiteText: '主站',
+	  subSiteText: '分站',
       footerItems: [
         '由 <del>猿编程</del> <a href="https://www.github.com">GitHub Pages</a> 提供服务器支持',
         "网页均由个人制作",
@@ -626,6 +629,34 @@
         --link-brd: currentColor;
       }
     }
+	/* 主站/分站 左上角标识 */
+	.site-tag {
+	  position: absolute;
+	  top: 12px;
+	  left: 14px;
+	  z-index: 3;
+	  padding: 2px 10px;
+	  font-size: 0.68rem;
+	  font-weight: 600;
+	  letter-spacing: 0.04em;
+	  line-height: 1.5;
+	  border-radius: var(--radius-full);
+	  color: var(--accent);
+	  background: var(--accent-soft);
+	  border: 1px solid var(--accent-glow);
+	  box-shadow: var(--shadow-xs);
+	  pointer-events: none;
+	  -webkit-backdrop-filter: blur(6px);
+	  backdrop-filter: blur(6px);
+	  animation: fadeIn 0.6s 0.2s ease-out backwards;
+	}
+
+	/* 分站可以用不同颜色区分（可选） */
+	.site-tag.is-sub {
+	  color: var(--ink-3);
+	  background: rgba(148, 163, 184, 0.12);
+	  border-color: rgba(148, 163, 184, 0.35);
+	}
   </style>
 <base target="_blank">
 </head>
@@ -647,6 +678,35 @@
 
   <script>
     (function applyConfigAndRender() {
+			// —— 主站/分站 标识 ——
+		(function renderSiteTag() {
+		  const card = document.querySelector('.home-card');
+		  if (!card) return;
+
+		  // 规范化当前地址：去掉 hash、查询串、末尾 index.html、末尾斜杠
+		  function normalize(u) {
+			try {
+			  const url = new URL(u, location.href);
+			  let path = url.pathname.replace(/\/index\.html?$/i, '/');
+			  if (path.length > 1) path = path.replace(/\/+$/, '');
+			  return (url.origin + path).toLowerCase();
+			} catch (e) {
+			  return String(u || '').toLowerCase();
+			}
+		  }
+
+		  const current = normalize(location.href);
+		  const main = normalize(siteConfig.mainSiteUrl || '');
+		  const isMain = main && current === main;
+
+		  const tag = document.createElement('span');
+		  tag.className = 'site-tag' + (isMain ? '' : ' is-sub');
+		  tag.textContent = isMain
+			? (siteConfig.mainSiteText || '主站')
+			: (siteConfig.subSiteText || '分站');
+
+		  card.appendChild(tag);
+		})();
       if (siteConfig.pageTitle) document.title = siteConfig.pageTitle;
 
       const avatarEl = document.getElementById('avatarIcon');

@@ -42,7 +42,7 @@
         { icon: '⬇️', name: '离线下载', url: 'https://zhou9468jc.dev.ybccode.com/project16/', badge: 'Private/Flask', badgeTextColor: '#0f172a', badgeBgColor: '#ffd700' },
         { icon: '⚙️', name: '网页保活后台', url: 'https://zhou9468jc.dev.ybccode.com/project14/', badge: 'Private/WSGI', badgeTextColor: '#0f172a', badgeBgColor: '#90EE90' },
         // ★ 特殊设计：主站上的“分站入口”按钮，加 special 标记
-        { icon: '🚪', name: '前往我的分站', url: 'https://zhou9468jc.dev.ybccode.com/project17/', badge: 'FLASK?HTML???', badgeTextColor: '#ffffff', badgeBgColor: '#6366f1', special: 'subsite-entry' },
+        { icon: '🚪', name: '前往我的分站', url: 'https://zhou9468jc.dev.ybccode.com/project17/', badge: 'FLASK?HTML???', badgeTextColor: '#ffffff', badgeBgColor: '#000000', special: 'subsite-entry' },
         { icon: '😀', name: '其他敬请期待', url: 'https://zhou9468jc.github.io/6767676767676767', badge: 'SIX SEVEN!', badgeTextColor: '#ffffff' },
         { icon: '😭', name: '可惜我原来带后端的服务器', url: 'https://zhou9468jc.dev.ybccode.com/project10/', badge: 'ERROR', badgeTextColor: '#ffffff', badgeBgColor: '#e11d48' }
       ]
@@ -63,7 +63,7 @@
       // 分站导航：把“回主站”做成特殊按钮，其余与主站相同
       quickLinks: [
         // ★ 特殊设计：分站上的“回主站”按钮，放在最前面，加 special 标记
-        { icon: '🏠', name: '返回主站', url: 'https://zhou9468jc.github.io/', badge: '主站', badgeTextColor: '#ffffff', badgeBgColor: '#0f172a', special: 'mainsite-entry' },
+        { icon: '🏠', name: '返回主站', url: 'https://zhou9468jc.github.io/', badge: 'Github Pages', badgeTextColor: '#ffffff', badgeBgColor: '#0f172a', special: 'mainsite-entry' },
         { icon: '🐙', name: '我的GitHub', url: 'https://github.com/zhou9468jc', badge: 'GitHub', badgeTextColor: '#ffffff', badgeBgColor: '#000000' },
         { icon: '🔗', name: '请求转发代理', url: 'https://zhou9468jc.dev.ybccode.com/project12/', badge: 'Flask', badgeTextColor: '#0f172a', badgeBgColor: '#ffd700' },
         { icon: '🛜', name: 'Fan代理订阅链接', url: 'fan_page.html', badge: 'Flask', badgeTextColor: '#0f172a', badgeBgColor: '#ffd700' },
@@ -275,6 +275,12 @@
     }
     @keyframes lineIn { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 0.8; } }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 0.6; } }
+
+    /* ---------- 左右栏容器（电脑版启用，手机版 display:contents 还原） ---------- */
+    .card-left,
+    .card-right {
+      display: contents; /* 手机版默认：不生成盒子，子元素按原样排列 */
+    }
 
     .avatar-badge { display: flex; justify-content: center; margin-bottom: clamp(1.25rem, 3vw, 1.75rem); }
     .avatar-icon {
@@ -507,23 +513,109 @@
       background: rgba(148, 163, 184, 0.12);
       border-color: rgba(148, 163, 184, 0.35);
     }
+
+    /* ============================================================
+       ★ 电脑版（≥ 769px）布局：左介绍 + 右导航链接
+       通过 .card-left / .card-right 两个真实容器实现
+       手机版（< 769px）这两个容器 display:contents，完全还原原始单列
+    ============================================================ */
+    @media (min-width: 769px) {
+      .home-card {
+        max-width: 1080px;
+        padding: 0;
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+      }
+
+      .card-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        flex: 0 0 40%;
+        padding: 3rem 2.5rem;
+        border-right: 1px solid var(--card-brd);
+        background: linear-gradient(145deg, rgba(248, 250, 252, 0.5), transparent);
+        min-width: 0;
+      }
+
+      .card-right {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        flex: 1 1 60%;
+        padding: 3rem 2.5rem;
+        min-width: 0;
+      }
+
+      /* 左侧内容左对齐 */
+      .card-left .avatar-badge {
+        justify-content: flex-start;
+        margin-bottom: 1.5rem;
+      }
+      .card-left .greeting {
+        text-align: left;
+        margin-bottom: 0;
+      }
+      .card-left .greeting p {
+        display: inline-flex;
+      }
+      .card-left .footer-note {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        margin-top: 2rem;
+      }
+      .card-left .footer-note .f-entry {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      /* 右侧导航网格铺满右栏 */
+      .card-right .nav-grid {
+        margin-bottom: 0;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 0.9rem;
+      }
+
+      .card-left .avatar-icon {
+        width: 84px;
+        height: 84px;
+        font-size: 2rem;
+      }
+      .card-left .greeting h1 {
+        font-size: 2rem;
+      }
+
+      .site-tag {
+        top: 16px;
+        left: 18px;
+      }
+    }
   </style>
   <base target="_blank">
 </head>
 <body>
   <div class="home-card">
-    <div class="avatar-badge">
-      <div class="avatar-icon" id="avatarIcon" aria-hidden="true">⚠️</div>
+    <!-- 左侧：头像 + 标题 + 副标题 + 页脚（电脑版左栏；手机版 display:contents 还原） -->
+    <div class="card-left">
+      <div class="avatar-badge">
+        <div class="avatar-icon" id="avatarIcon" aria-hidden="true">⚠️</div>
+      </div>
+
+      <div class="greeting">
+        <h1 id="mainTitle">Please Enable JavaScript Before Visit Site!</h1>
+        <p id="subTitle">HTML Error!</p>
+      </div>
+
+      <div class="footer-note" id="footerNote"></div>
     </div>
 
-    <div class="greeting">
-      <h1 id="mainTitle">Please Enable JavaScript Before Visit Site!</h1>
-      <p id="subTitle">HTML Error!</p>
+    <!-- 右侧：导航链接网格（电脑版右栏；手机版 display:contents 还原） -->
+    <div class="card-right">
+      <div class="nav-grid" id="navGrid"></div>
     </div>
-
-    <div class="nav-grid" id="navGrid"></div>
-
-    <div class="footer-note" id="footerNote"></div>
   </div>
 
   <script>

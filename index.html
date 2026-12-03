@@ -7,62 +7,101 @@
   <title>个人主页 · 快捷导航</title>
 
   <!-- ============================================================
-       ⚙️ 自定义配置区
+       ⚙️ 双配置区：主站一套 / 分站一套
+       页面加载后根据当前地址自动判断用哪套
   ============================================================ -->
   <script>
-    const siteConfig = {
-      pageTitle: '难寄期许的主页',
+    // ========== 公共部分（两套配置都共用） ==========
+    const siteConfigBase = {
       avatarEmoji: '',
       avatarImage: 'favicon.webp',
+      mainSiteUrl: 'https://zhou9468jc.github.io/',
+      mainSiteText: '主站',
+      subSiteText: '分站'
+    };
+
+    // ========== 主站配置 ==========
+    const siteConfigMain = {
+      ...siteConfigBase,
+      pageTitle: '难寄期许的主页（主站）',
       title: '你好，我是 难寄期许',
       subtitle: '我之前服务器炸了 /(ㄒoㄒ)/~~<br>👨‍💻 个人主页 · 快捷导航',
-	  mainSiteUrl: 'https://zhou9468jc.github.io/', // ← 改成你真正的主站地址
-	  mainSiteText: '主站',
-	  subSiteText: '分站',
       footerItems: [
-        '由 <del>猿编程</del> <a href="https://www.github.com">GitHub Pages</a> 提供服务器支持',
-        "网页均由个人制作",
+        '由 <del>猿编程</del> <a href="https://www.github.com">GitHub Pages</a> 提供主站服务器支持',
+        '网页均由个人制作',
         '致谢：<a href="https://www.chatgpt.com">ChatGPT</a> (主要贡献)  <a href="https://www.doubao.com">豆包</a> (UI设计与次要贡献)',
         '我<b>没备案</b>bro😈'
+      ],
+      // 主站导航：把“我的分站”放在合适位置，并特殊标记
+      quickLinks: [
+        { icon: '🐙', name: '我的GitHub', url: 'https://github.com/zhou9468jc', badge: 'GitHub', badgeTextColor: '#ffffff', badgeBgColor: '#000000' },
+        { icon: '🔗', name: '请求转发代理', url: 'https://zhou9468jc.dev.ybccode.com/project12/', badge: 'Flask', badgeTextColor: '#0f172a', badgeBgColor: '#ffd700' },
+        { icon: '🛜', name: 'Fan代理订阅链接', url: 'fan_page.html', badge: 'Flask', badgeTextColor: '#0f172a', badgeBgColor: '#ffd700' },
+        { icon: '📖', name: 'FNF Psych Engine Wiki 中文版', url: 'pewiki/', badge: 'HTML', badgeTextColor: '#0f172a', badgeBgColor: '#87ceeb' },
+        { icon: '🖥️', name: 'FNF PE Lua API<br>中文版', url: 'luaapi/', badge: 'HTML', badgeTextColor: '#0f172a', badgeBgColor: '#87ceed' },
+        { icon: '⬇️', name: '离线下载', url: 'https://zhou9468jc.dev.ybccode.com/project16/', badge: 'Private/Flask', badgeTextColor: '#0f172a', badgeBgColor: '#ffd700' },
+        { icon: '⚙️', name: '网页保活后台', url: 'https://zhou9468jc.dev.ybccode.com/project14/', badge: 'Private/WSGI', badgeTextColor: '#0f172a', badgeBgColor: '#90EE90' },
+        // ★ 特殊设计：主站上的“分站入口”按钮，加 special 标记
+        { icon: '🚪', name: '前往我的分站', url: 'https://zhou9468jc.dev.ybccode.com/project17/', badge: 'FLASK?HTML???', badgeTextColor: '#ffffff', badgeBgColor: '#6366f1', special: 'subsite-entry' },
+        { icon: '😀', name: '其他敬请期待', url: 'https://zhou9468jc.github.io/6767676767676767', badge: 'SIX SEVEN!', badgeTextColor: '#ffffff' },
+        { icon: '😭', name: '可惜我原来带后端的服务器', url: 'https://zhou9468jc.dev.ybccode.com/project10/', badge: 'ERROR', badgeTextColor: '#ffffff', badgeBgColor: '#e11d48' }
       ]
     };
 
-    // ---------- 导航链接配置 ----------
-    // 每个卡片可单独配置角标：
-    //   badge         角标文字（不填/空字符串则不显示角标）
-    //   badgeTextColor 角标文字颜色（不填默认白色）
-    //   badgeBgColor   角标背景颜色（不填用主题渐变）
-    const quickLinks = [
-      { icon: '🐙', name: '我的GitHub', url: 'https://github.com/zhou9468jc', badge: 'GitHub', badgeTextColor: '#ffffff', badgeBgColor: '#000000' },
+    // ========== 分站配置 ==========
+    const siteConfigSub = {
+      ...siteConfigBase,
+      pageTitle: '难寄期许的主页（分站）',
+      title: '你好，我是 难寄期许',
+      subtitle: '这里是分站 主站在GitHub Pages<br>👨‍💻 个人主页 · 快捷导航',
+      footerItems: [
+        '由 <a href="https://www.ybccode.com">猿编程</a> 提供分站服务器支持',
+        '网页均由个人制作',
+        '致谢：<a href="https://www.chatgpt.com">ChatGPT</a> (主要贡献)  <a href="https://www.doubao.com">豆包</a> (UI设计与次要贡献)',
+        '我<b>没备案</b>bro😈'
+      ],
+      // 分站导航：把“回主站”做成特殊按钮，其余与主站相同
+      quickLinks: [
+        // ★ 特殊设计：分站上的“回主站”按钮，放在最前面，加 special 标记
+        { icon: '🏠', name: '返回主站', url: 'https://zhou9468jc.github.io/', badge: '主站', badgeTextColor: '#ffffff', badgeBgColor: '#0f172a', special: 'mainsite-entry' },
+        { icon: '🐙', name: '我的GitHub', url: 'https://github.com/zhou9468jc', badge: 'GitHub', badgeTextColor: '#ffffff', badgeBgColor: '#000000' },
+        { icon: '🔗', name: '请求转发代理', url: 'https://zhou9468jc.dev.ybccode.com/project12/', badge: 'Flask', badgeTextColor: '#0f172a', badgeBgColor: '#ffd700' },
+        { icon: '🛜', name: 'Fan代理订阅链接', url: 'fan_page.html', badge: 'Flask', badgeTextColor: '#0f172a', badgeBgColor: '#ffd700' },
+        { icon: '📖', name: 'FNF Psych Engine Wiki 中文版', url: 'pewiki/', badge: 'HTML', badgeTextColor: '#0f172a', badgeBgColor: '#87ceeb' },
+        { icon: '🖥️', name: 'FNF PE Lua API<br>中文版', url: 'luaapi/', badge: 'HTML', badgeTextColor: '#0f172a', badgeBgColor: '#87ceed' },
+        { icon: '⬇️', name: '离线下载', url: 'https://zhou9468jc.dev.ybccode.com/project16/', badge: 'Private/Flask', badgeTextColor: '#0f172a', badgeBgColor: '#ffd700' },
+        { icon: '⚙️', name: '网页保活后台', url: 'https://zhou9468jc.dev.ybccode.com/project14/', badge: 'Private/WSGI', badgeTextColor: '#0f172a', badgeBgColor: '#90EE90' },
+        { icon: '😀', name: '其他敬请期待', url: 'https://zhou9468jc.github.io/6767676767676767', badge: 'SIX SEVEN!', badgeTextColor: '#ffffff' },
+        { icon: '😭', name: '可惜我原来带后端的服务器', url: 'https://zhou9468jc.dev.ybccode.com/project10/', badge: 'ERROR', badgeTextColor: '#ffffff', badgeBgColor: '#e11d48' }
+      ]
+    };
 
-      { icon: '🔗', name: '请求转发代理', url: 'https://zhou9468jc.dev.ybccode.com/project12/',
-        badge: 'Flask', badgeTextColor: '#0f172a', badgeBgColor: '#ffd700' },
+    // ========== 地址规范化与判断 ==========
+    function normalizeUrl(u) {
+      try {
+        const url = new URL(u, location.href);
+        let path = url.pathname.replace(/\/index\.html?$/i, '/');
+        if (path.length > 1) path = path.replace(/\/+$/, '');
+        return (url.origin + path).toLowerCase();
+      } catch (e) {
+        return String(u || '').toLowerCase();
+      }
+    }
 
-      { icon: '🛜', name: 'Fan代理订阅链接', url: 'fan_page.html',
-	    badge: 'Flask', badgeTextColor: '#0f172a', badgeBgColor: '#ffd700' },
+    const CURRENT_URL = normalizeUrl(location.href);
+    const MAIN_URL = normalizeUrl(siteConfigBase.mainSiteUrl);
+    const IS_MAIN_SITE = MAIN_URL && CURRENT_URL === MAIN_URL;
 
-      { icon: '📖', name: 'FNF Psych Engine Wiki 中文版', url: 'pewiki/', badge: 'HTML', badgeTextColor: '#0f172a', badgeBgColor: '#87ceeb' },
-
-      { icon: '🖥️', name: 'FNF PE Lua API<br>中文版', url: 'luaapi/', badge: 'HTML', badgeTextColor: '#0f172a', badgeBgColor: '#87ceed' },
-
-      { icon: '⬇️', name: '离线下载', url: 'https://zhou9468jc.dev.ybccode.com/project16/',
-        badge: 'Private/Flask', badgeTextColor: '#0f172a', badgeBgColor: '#ffd700' },
-		
-      { icon: '⚙️', name: '网页保活后台', url: 'https://zhou9468jc.dev.ybccode.com/project14/', badge: 'Private/WSGI', badgeTextColor: '#0f172a', badgeBgColor: '#90EE90'},
-
-      //{ icon: '😀', name: '其他敬请期待', url: 'https://zhou9468jc.github.io/6767676767676767', 
-      //  badge: 'SIX SEVEN!', badgeTextColor: '#ffffff' },
-
-      { icon: '😭', name: '可惜我原来带后端的服务器', url: 'https://zhou9468jc.dev.ybccode.com/project10/' , badge: 'ERROR', badgeTextColor: '#ffffff', badgeBgColor: '#e11d48' }
-    ];
+    // 根据判断结果选择配置
+    const siteConfig = IS_MAIN_SITE ? siteConfigMain : siteConfigSub;
+    const quickLinks = siteConfig.quickLinks;
   </script>
 
   <!-- ============================================================
-       🎬 入场动画随机选择
+       🎬 入场动画随机选择（不变）
   ============================================================ -->
   <script>
     const RANDOM_ANIM = true;
-
     const ANIM_PRESETS = [
       { name: '上浮',    ix: '0px',    iy: '26px',  is: '0.976', ir: '0deg',   ib: '10px' },
       { name: '下落',    ix: '0px',    iy: '-26px', is: '0.976', ir: '0deg',   ib: '10px' },
@@ -74,13 +113,11 @@
       { name: '反向斜入', ix: '30px',   iy: '24px',  is: '0.970', ir: '1.8deg',  ib: '10px' },
       { name: '微微斜下', ix: '-18px',  iy: '-22px', is: '0.980', ir: '-1deg',   ib: '10px'  }
     ];
-
     (function applyEntryAnim() {
       const el = document.documentElement;
       const p = RANDOM_ANIM
         ? ANIM_PRESETS[Math.floor(Math.random() * ANIM_PRESETS.length)]
         : ANIM_PRESETS[0];
-
       el.style.setProperty('--ix', p.ix);
       el.style.setProperty('--iy', p.iy);
       el.style.setProperty('--is', p.is);
@@ -93,7 +130,6 @@
 
   <style>
     :root {
-      /* 核心色彩系统 - 更现代的调色板 */
       --bg: #f8fafc;
       --bg-elevated: #ffffff;
       --card: rgba(255, 255, 255, 0.85);
@@ -102,34 +138,24 @@
       --ink-2: #334155;
       --ink-3: #64748b;
       --ink-4: #94a3b8;
-
-      /* 链接和交互 */
       --link-bg: rgba(248, 250, 252, 0.6);
       --link-bg-h: rgba(255, 255, 255, 0.95);
       --link-brd: rgba(226, 232, 240, 0.6);
-
-      /* 现代渐变系统 */
       --accent: #6366f1;
       --accent-2: #8b5cf6;
       --accent-3: #ec4899;
       --accent-soft: rgba(99, 102, 241, 0.08);
       --accent-glow: rgba(99, 102, 241, 0.25);
-
-      /* 标题渐变 */
       --title-a: #0f172a;
       --title-b: #4f46e5;
       --title-c: #7c3aed;
       --title-line: rgba(79, 70, 229, 0.3);
-
-      /* 阴影系统 - 更细腻 */
       --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
       --shadow-sm: 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
       --shadow-md: 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
       --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.02);
       --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
       --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.15);
-
-      /* 动画变量 */
       --ix: 0px;
       --iy: 26px;
       --is: 0.976;
@@ -137,11 +163,7 @@
       --ib: 10px;
       --dur: 0.8s;
       --stag: 1;
-
-      /* 角标 */
       --badge-bg: linear-gradient(135deg, var(--accent), var(--accent-3));
-
-      /* 圆角系统 */
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
@@ -160,19 +182,15 @@
         --ink-2: #cbd5e1;
         --ink-3: #94a3b8;
         --ink-4: #64748b;
-
         --link-bg: rgba(15, 23, 42, 0.4);
         --link-bg-h: rgba(30, 41, 59, 0.6);
         --link-brd: rgba(51, 65, 85, 0.5);
-
         --accent-soft: rgba(99, 102, 241, 0.15);
         --accent-glow: rgba(99, 102, 241, 0.3);
-
         --title-a: #f8fafc;
         --title-b: #a5b4fc;
         --title-c: #c4b5fd;
         --title-line: rgba(165, 180, 252, 0.2);
-
         --shadow-glow: 0 0 25px rgba(99, 102, 241, 0.2);
       }
     }
@@ -200,7 +218,6 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* 主卡片容器 */
     .home-card {
       position: relative;
       width: 100%;
@@ -209,41 +226,28 @@
       border-radius: var(--radius-2xl);
       background: var(--card);
       border: 1px solid var(--card-brd);
-      box-shadow: 
-        var(--shadow-xl),
-        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+      box-shadow: var(--shadow-xl), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
       -webkit-backdrop-filter: blur(20px) saturate(180%);
       backdrop-filter: blur(20px) saturate(180%);
       overflow: hidden;
       animation: cardIn var(--dur) cubic-bezier(0.22, 0.75, 0.3, 1) backwards;
     }
 
-    /* 顶部装饰线 */
     .home-card::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 3px;
-      background: linear-gradient(90deg, 
-        transparent 0%, 
-        var(--accent) 20%, 
-        var(--accent-2) 50%, 
-        var(--accent-3) 80%, 
-        transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, var(--accent) 20%, var(--accent-2) 50%, var(--accent-3) 80%, transparent 100%);
       opacity: 0.8;
       animation: lineIn 0.8s 0.1s ease-out backwards;
     }
 
-    /* 背景光晕 */
     .home-card::after {
       content: '';
       position: absolute;
-      top: -50%;
-      left: -20%;
-      width: 70%;
-      height: 100%;
+      top: -50%; left: -20%;
+      width: 70%; height: 100%;
       background: radial-gradient(ellipse at 30% 30%, rgba(255, 255, 255, 0.4), transparent 70%);
       pointer-events: none;
       opacity: 0.6;
@@ -256,126 +260,54 @@
       }
     }
 
-    /* 动画关键帧 */
     @keyframes cardIn {
-      from {
-        opacity: 0;
-        transform: translate3d(var(--ix), var(--iy), 0) scale(var(--is)) rotate(var(--ir));
-        filter: blur(var(--ib));
-      }
-      to { 
-        opacity: 1; 
-        transform: none; 
-        filter: blur(0); 
-      }
+      from { opacity: 0; transform: translate3d(var(--ix), var(--iy), 0) scale(var(--is)) rotate(var(--ir)); filter: blur(var(--ib)); }
+      to { opacity: 1; transform: none; filter: blur(0); }
     }
-
     @keyframes riseIn {
-      from {
-        opacity: 0;
-        transform: translate3d(calc(var(--ix) * 0.6), calc(var(--iy) * 0.6), 0) scale(calc(1 - (1 - var(--is)) * 0.5));
-        filter: blur(calc(var(--ib) * 0.5));
-      }
-      to { 
-        opacity: 1; 
-        transform: none; 
-        filter: blur(0); 
-      }
+      from { opacity: 0; transform: translate3d(calc(var(--ix) * 0.6), calc(var(--iy) * 0.6), 0) scale(calc(1 - (1 - var(--is)) * 0.5)); filter: blur(calc(var(--ib) * 0.5)); }
+      to { opacity: 1; transform: none; filter: blur(0); }
     }
-
     @keyframes avatarIn {
-      0% { 
-        opacity: 0; 
-        transform: scale(0.6) rotate(-10deg); 
-      }
-      60% { 
-        opacity: 1; 
-        transform: scale(1.05) rotate(2deg); 
-      }
-      100% { 
-        opacity: 1; 
-        transform: none; 
-      }
+      0% { opacity: 0; transform: scale(0.6) rotate(-10deg); }
+      60% { opacity: 1; transform: scale(1.05) rotate(2deg); }
+      100% { opacity: 1; transform: none; }
     }
+    @keyframes lineIn { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 0.8; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 0.6; } }
 
-    @keyframes lineIn {
-      from { transform: scaleX(0); opacity: 0; }
-      to { transform: scaleX(1); opacity: 0.8; }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 0.6; }
-    }
-
-    /* 头像区域 */
-    .avatar-badge {
-      display: flex;
-      justify-content: center;
-      margin-bottom: clamp(1.25rem, 3vw, 1.75rem);
-    }
-
+    .avatar-badge { display: flex; justify-content: center; margin-bottom: clamp(1.25rem, 3vw, 1.75rem); }
     .avatar-icon {
       width: clamp(64px, 12vw, 80px);
       height: clamp(64px, 12vw, 80px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       font-size: clamp(1.75rem, 4vw, 2.25rem);
       line-height: 1;
       border-radius: var(--radius-full);
       background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
-      box-shadow: 
-        0 8px 24px -8px var(--accent-glow),
-        0 0 0 4px rgba(255, 255, 255, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 24px -8px var(--accent-glow), 0 0 0 4px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2);
       transition: all 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
       animation: avatarIn calc(var(--dur) + 0.1s) 0.05s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
       position: relative;
     }
-
     .avatar-icon::before {
       content: '';
-      position: absolute;
-      inset: -4px;
+      position: absolute; inset: -4px;
       border-radius: var(--radius-full);
       background: linear-gradient(135deg, var(--accent), var(--accent-3));
       opacity: 0;
       transition: opacity 0.3s ease;
       z-index: -1;
     }
-
     .avatar-icon:hover {
       transform: translateY(-3px) scale(1.05);
-      box-shadow: 
-        0 12px 32px -8px var(--accent-glow),
-        0 0 0 6px rgba(255, 255, 255, 0.15),
-        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      box-shadow: 0 12px 32px -8px var(--accent-glow), 0 0 0 6px rgba(255, 255, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
+    .avatar-icon:hover::before { opacity: 0.5; }
+    .avatar-icon.is-img { padding: 0; overflow: hidden; }
+    .avatar-img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-full); }
 
-    .avatar-icon:hover::before {
-      opacity: 0.5;
-    }
-
-    .avatar-icon.is-img {
-      padding: 0;
-      overflow: hidden;
-    }
-
-    .avatar-img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: var(--radius-full);
-    }
-
-    /* 标题区域 */
-    .greeting {
-      text-align: center;
-      margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
-    }
-
+    .greeting { text-align: center; margin-bottom: clamp(1.75rem, 4vw, 2.5rem); }
     .greeting h1 {
       font-size: clamp(1.5rem, 4vw, 2rem);
       font-weight: 700;
@@ -383,16 +315,12 @@
       margin-bottom: 0.75rem;
       line-height: 1.2;
       background-image: linear-gradient(120deg, var(--title-a) 0%, var(--title-b) 60%, var(--title-c) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
+      -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent;
       animation: riseIn calc(var(--dur) * 0.9) calc(0.15s * var(--stag)) ease-out backwards;
     }
-
     .greeting p {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
+      display: inline-flex; align-items: center; gap: 0.5rem;
       padding: 0.5rem 1.25rem;
       border-radius: var(--radius-full);
       font-size: clamp(0.8rem, 2vw, 0.9rem);
@@ -404,7 +332,6 @@
       animation: riseIn calc(var(--dur) * 0.9) calc(0.25s * var(--stag)) ease-out backwards;
     }
 
-    /* 导航网格 */
     .nav-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -414,10 +341,7 @@
 
     .nav-link {
       position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 0.625rem;
       padding: clamp(1rem, 2.5vw, 1.25rem) 0.75rem;
       border-radius: var(--radius-lg);
@@ -442,50 +366,31 @@
     .nav-link:nth-child(6) { animation-delay: calc(0.32s * var(--stag)); }
     .nav-link:nth-child(7) { animation-delay: calc(0.36s * var(--stag)); }
     .nav-link:nth-child(8) { animation-delay: calc(0.40s * var(--stag)); }
+    .nav-link:nth-child(9) { animation-delay: calc(0.44s * var(--stag)); }
+    .nav-link:nth-child(10) { animation-delay: calc(0.48s * var(--stag)); }
 
-    /* 悬停效果 */
     .nav-link:hover {
       background: var(--link-bg-h);
       border-color: var(--accent);
       transform: translateY(-4px);
-      box-shadow: 
-        var(--shadow-lg),
-        0 0 0 1px var(--accent-soft);
+      box-shadow: var(--shadow-lg), 0 0 0 1px var(--accent-soft);
     }
+    .nav-link:active { transform: translateY(-2px) scale(0.98); }
+    .nav-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-lg); }
 
-    .nav-link:active {
-      transform: translateY(-2px) scale(0.98);
-    }
-
-    .nav-link:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-      border-radius: var(--radius-lg);
-    }
-
-    /* 底部装饰线 */
     .nav-link::after {
       content: '';
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: 0;
-      height: 2px;
+      position: absolute; bottom: 0; left: 50%;
+      width: 0; height: 2px;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       transition: all 0.3s ease;
       transform: translateX(-50%);
       border-radius: var(--radius-full);
     }
+    .nav-link:hover::after { width: 40%; }
 
-    .nav-link:hover::after {
-      width: 40%;
-    }
-
-    /* 图标容器 */
     .nav-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       width: clamp(40px, 8vw, 48px);
       height: clamp(40px, 8vw, 48px);
       border-radius: var(--radius-md);
@@ -495,18 +400,14 @@
       border: 1px solid var(--accent-soft);
       transition: all 0.25s ease;
     }
-
     .nav-link:hover .nav-icon {
       transform: scale(1.1) rotate(-5deg);
       background: linear-gradient(135deg, var(--accent-soft), rgba(236, 72, 153, 0.1));
       border-color: var(--accent-glow);
     }
 
-    /* 角标 */
     .card-badge {
-      position: absolute;
-      top: 8px;
-      right: 10px;
+      position: absolute; top: 8px; right: 10px;
       padding: 2px 8px;
       font-size: 0.65rem;
       font-weight: 600;
@@ -521,12 +422,35 @@
       z-index: 2;
     }
 
-    /* 底部页脚 */
+    /* ★ 特殊按钮：分站入口 / 主站入口 */
+    .nav-link.special {
+      border: 2px solid var(--accent);
+      background: linear-gradient(135deg, var(--accent-soft), rgba(139, 92, 246, 0.12));
+      box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-sm);
+    }
+    .nav-link.special .nav-icon {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px -4px var(--accent-glow);
+    }
+    .nav-link.special:hover {
+      transform: translateY(-5px) scale(1.02);
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 6px var(--accent-glow), var(--shadow-lg);
+    }
+    .nav-link.special::before {
+      content: '★';
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-size: 0.7rem;
+      color: var(--accent);
+      opacity: 0.8;
+    }
+
     .footer-note {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
       gap: 0.5rem 0.75rem;
       margin-top: clamp(1.25rem, 3vw, 1.75rem);
       padding-top: clamp(1rem, 2.5vw, 1.5rem);
@@ -535,130 +459,56 @@
       color: var(--ink-3);
       animation: riseIn calc(var(--dur) * 0.85) calc(0.5s * var(--stag)) ease-out backwards;
     }
+    .footer-note .f-entry { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .footer-note .dot { opacity: 0.4; color: var(--ink-4); }
+    .footer-note a { color: var(--accent); text-decoration: none; font-weight: 500; transition: all 0.2s ease; position: relative; }
+    .footer-note a::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.2s ease; }
+    .footer-note a:hover { color: var(--accent-2); }
+    .footer-note a:hover::after { width: 100%; }
 
-    .footer-note .f-entry {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .footer-note .dot {
-      opacity: 0.4;
-      color: var(--ink-4);
-    }
-
-    .footer-note a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-      transition: all 0.2s ease;
-      position: relative;
-    }
-
-    .footer-note a::after {
-      content: '';
-      position: absolute;
-      bottom: -1px;
-      left: 0;
-      width: 0;
-      height: 1px;
-      background: var(--accent);
-      transition: width 0.2s ease;
-    }
-
-    .footer-note a:hover {
-      color: var(--accent-2);
-    }
-
-    .footer-note a:hover::after {
-      width: 100%;
-    }
-
-    /* 响应式优化 */
     @media (max-width: 480px) {
-      body {
-        padding: 0.75rem;
-        align-items: start;
-      }
-
-      .home-card {
-        border-radius: var(--radius-xl);
-        padding: 1.5rem 1rem;
-      }
-
-      .nav-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.5rem;
-      }
-
-      .nav-link {
-        padding: 0.875rem 0.5rem;
-      }
-
-      .card-badge {
-        top: 6px;
-        right: 8px;
-        padding: 1px 6px;
-        font-size: 0.6rem;
-      }
+      body { padding: 0.75rem; align-items: start; }
+      .home-card { border-radius: var(--radius-xl); padding: 1.5rem 1rem; }
+      .nav-grid { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+      .nav-link { padding: 0.875rem 0.5rem; }
+      .card-badge { top: 6px; right: 8px; padding: 1px 6px; font-size: 0.6rem; }
     }
+    @media (max-width: 360px) { .nav-grid { grid-template-columns: 1fr; } }
 
-    @media (max-width: 360px) {
-      .nav-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* 减少动画偏好 */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-
-      .home-card, .nav-link, .avatar-icon, .greeting h1, .greeting p, .footer-note {
-        animation: none !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .home-card, .nav-link, .avatar-icon, .greeting h1, .greeting p, .footer-note { animation: none !important; }
     }
-
-    /* 高对比度模式支持 */
     @media (prefers-contrast: high) {
-      :root {
-        --card-brd: currentColor;
-        --link-brd: currentColor;
-      }
+      :root { --card-brd: currentColor; --link-brd: currentColor; }
     }
-	/* 主站/分站 左上角标识 */
-	.site-tag {
-	  position: absolute;
-	  top: 12px;
-	  left: 14px;
-	  z-index: 3;
-	  padding: 2px 10px;
-	  font-size: 0.68rem;
-	  font-weight: 600;
-	  letter-spacing: 0.04em;
-	  line-height: 1.5;
-	  border-radius: var(--radius-full);
-	  color: var(--accent);
-	  background: var(--accent-soft);
-	  border: 1px solid var(--accent-glow);
-	  box-shadow: var(--shadow-xs);
-	  pointer-events: none;
-	  -webkit-backdrop-filter: blur(6px);
-	  backdrop-filter: blur(6px);
-	  animation: fadeIn 0.6s 0.2s ease-out backwards;
-	}
 
-	/* 分站可以用不同颜色区分（可选） */
-	.site-tag.is-sub {
-	  color: var(--ink-3);
-	  background: rgba(148, 163, 184, 0.12);
-	  border-color: rgba(148, 163, 184, 0.35);
-	}
+    /* 主站/分站 左上角标识 */
+    .site-tag {
+      position: absolute; top: 12px; left: 14px;
+      z-index: 3;
+      padding: 2px 10px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+      border-radius: var(--radius-full);
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-glow);
+      box-shadow: var(--shadow-xs);
+      pointer-events: none;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      animation: fadeIn 0.6s 0.2s ease-out backwards;
+    }
+    .site-tag.is-sub {
+      color: var(--ink-3);
+      background: rgba(148, 163, 184, 0.12);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
   </style>
-<base target="_blank">
+  <base target="_blank">
 </head>
 <body>
   <div class="home-card">
@@ -678,35 +528,18 @@
 
   <script>
     (function applyConfigAndRender() {
-			// —— 主站/分站 标识 ——
-		(function renderSiteTag() {
-		  const card = document.querySelector('.home-card');
-		  if (!card) return;
+      // —— 主站/分站 左上角标识 ——
+      (function renderSiteTag() {
+        const card = document.querySelector('.home-card');
+        if (!card) return;
+        const tag = document.createElement('span');
+        tag.className = 'site-tag' + (IS_MAIN_SITE ? '' : ' is-sub');
+        tag.textContent = IS_MAIN_SITE
+          ? (siteConfig.mainSiteText || '主站')
+          : (siteConfig.subSiteText || '分站');
+        card.appendChild(tag);
+      })();
 
-		  // 规范化当前地址：去掉 hash、查询串、末尾 index.html、末尾斜杠
-		  function normalize(u) {
-			try {
-			  const url = new URL(u, location.href);
-			  let path = url.pathname.replace(/\/index\.html?$/i, '/');
-			  if (path.length > 1) path = path.replace(/\/+$/, '');
-			  return (url.origin + path).toLowerCase();
-			} catch (e) {
-			  return String(u || '').toLowerCase();
-			}
-		  }
-
-		  const current = normalize(location.href);
-		  const main = normalize(siteConfig.mainSiteUrl || '');
-		  const isMain = main && current === main;
-
-		  const tag = document.createElement('span');
-		  tag.className = 'site-tag' + (isMain ? '' : ' is-sub');
-		  tag.textContent = isMain
-			? (siteConfig.mainSiteText || '主站')
-			: (siteConfig.subSiteText || '分站');
-
-		  card.appendChild(tag);
-		})();
       if (siteConfig.pageTitle) document.title = siteConfig.pageTitle;
 
       const avatarEl = document.getElementById('avatarIcon');
@@ -761,6 +594,8 @@
       quickLinks.forEach(item => {
         const link = document.createElement('a');
         link.className = 'nav-link';
+        // ★ 特殊按钮标记
+        if (item.special) link.classList.add('special');
         link.href = item.url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
@@ -776,23 +611,18 @@
         link.appendChild(iconSpan);
         link.appendChild(textSpan);
 
-        // —— 该卡片独立角标 ——
         const badgeText = item.badge && String(item.badge).trim();
         if (badgeText) {
           const badge = document.createElement('span');
           badge.className = 'card-badge';
           badge.textContent = badgeText;
-
-          // 文字颜色
           if (item.badgeTextColor) {
             badge.style.setProperty('--badge-text', item.badgeTextColor);
             badge.style.color = item.badgeTextColor;
           }
-          // 背景颜色（覆盖默认渐变）
           if (item.badgeBgColor) {
             badge.style.background = item.badgeBgColor;
           }
-
           link.appendChild(badge);
         }
 

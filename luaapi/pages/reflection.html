@@ -51,7 +51,7 @@
 			<h4>示例：</h4>
 			<ul class="methoddiv">
 				<li class="exampleitem"><span class="methodexample">getProperty('dad.scale.x')</span> - 例如可以返回 "1.0"。</li>
-				<li class="exampleitem"><span class="methodexample">getProperty('singAnimations')</span> - 通常返回 "singLEFT"。</li>
+				<li class="exampleitem"><span class="methodexample">getProperty('singAnimations[0]')</span> - 通常返回 "singLEFT"。</li>
 				<li class="exampleitem"><span class="methodexample">getProperty('boyfriend.animOffsets.idle', true)</span> - 例如可以返回一个 "{0, 0}" 的表。</li>
 			</ul>
 			<hr>
@@ -68,7 +68,7 @@
 			<h4>示例：</h4>
 			<ul class="methoddiv">
 				<li class="exampleitem"><span class="methodexample">getPropertyFromGroup('playerStrums', 1, 'animation.curAnim.name')</span> - 返回玩家「下」音符（Down Note）当前的动画名称。</li>
-				<li class="exampleitem"><span class="methodexample">getPropertyFromGroup('unspawnNotes', 0, 'extraData.testVar', true)</span> - 相当于 Lua 中的 <b>unspawnNotes.extraData.get('testVar')</b>。</li>
+				<li class="exampleitem"><span class="methodexample">getPropertyFromGroup('unspawnNotes', 0, 'extraData.testVar', true)</span> - 相当于 Lua 中的 <b>unspawnNotes[0].extraData.get('testVar')</b>。</li>
 			</ul>
 			<hr>
 
@@ -102,7 +102,7 @@
 			<h4>示例：</h4>
 			<ul class="methoddiv">
 				<li class="exampleitem"><span class="methodexample">setProperty('boyfriend.stunned', true)</span> - 使玩家眩晕（Stun）。</li>
-				<li class="exampleitem"><span class="methodexample">setProperty('singAnimations', 'singLEFT')</span> - 将「右」唱的动画强制改为 "singLEFT"。</li>
+				<li class="exampleitem"><span class="methodexample">setProperty('singAnimations[3]', 'singLEFT')</span> - 将「右」唱的动画强制改为 "singLEFT"。</li>
 				<li class="exampleitem"><span class="methodexample">setProperty('boyfriend.animOffsets.idle', {-200, 100}, true)</span> - 将玩家的待机（Idle）偏移改为 X -200、Y 100。</li>
 			</ul>
 			<hr>
@@ -127,7 +127,7 @@
 			<h4>示例：</h4>
 			<ul class="methoddiv">
 				<li class="exampleitem"><span class="methodexample">setPropertyFromGroup('playerStrums', 2, 'visible', false)</span> - 隐藏玩家的「上」音符。</li>
-				<li class="exampleitem"><span class="methodexample">setPropertyFromGroup('unspawnNotes', 0, 'extraData.testVar', true, true)</span> - 相当于 Lua 中的 <b>unspawnNotes.extraData.set('testVar', true)</b>。</li>
+				<li class="exampleitem"><span class="methodexample">setPropertyFromGroup('unspawnNotes', 0, 'extraData.testVar', true, true)</span> - 相当于 Lua 中的 <b>unspawnNotes[0].extraData.set('testVar', true)</b>。</li>
 			</ul>
 			<hr>
 
@@ -191,8 +191,8 @@
 			</ul>
 			<h4>示例：</h4>
 			<ul class="methoddiv">
-				<li class="exampleitem"><span class="methodexample">callMethod('spawnNoteSplashOnNote', {instanceArg('notes.members')})</span> - 在屏幕上的第一个音符处生成音符溅射（Note splash）。</li>
-				<li class="exampleitem"><span class="methodexample">setVar('leftStrum', instanceArg('playerStrums.members'))</span> - 为玩家的「左」音符创建一个快捷方式。</li>
+				<li class="exampleitem"><span class="methodexample">callMethod('spawnNoteSplashOnNote', {instanceArg('notes.members[0]')})</span> - 在屏幕上的第一个音符处生成音符溅射（Note splash）。</li>
+				<li class="exampleitem"><span class="methodexample">setVar('leftStrum', instanceArg('playerStrums.members[0]'))</span> - 为玩家的「左」音符创建一个快捷方式。</li>
 			</ul>
 			<hr>
 

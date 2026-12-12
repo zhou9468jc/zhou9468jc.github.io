@@ -52,7 +52,9 @@ hr
 }
 
 .methodbox,
-.methodbox *
+.methodbox *,
+.methodexample,
+.methodexample *
 {
 	font-family: Consolas, 'Courier New', 'Microsoft YaHei', monospace;
 }

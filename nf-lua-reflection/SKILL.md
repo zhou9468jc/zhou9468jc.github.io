@@ -15,13 +15,13 @@ PAGE_URL = {
   "backup":"https://zhou9468jc.dev.ybccode.com/project17/nf-lua-reflection"
 }
 
-> 如果均无法访问，仍可按下方「方式 C」用用户提供的 `NovaFlare-Lua反射函数-AI索引.json` 检索。
+> 如果均无法访问，仍可按下方「方式 C」用用户提供的 `NovaFlare-Lua反射函数-AI索引.json` / `ai-index.json` 检索。
 
 ---
 
 ## 1. 怎么检索（按可用能力从优到次）
 
-文档是一个单文件 SPA（hash 路由），所有内容与一份 **724 条**的扁平搜索索引内嵌在页面里。三种检索方式结果一致，任选能跑通的一种：
+文档是一个单文件 SPA（hash 路由），所有内容与一份 **724 条**的扁平搜索索引内嵌在页面里。四种检索方式结果一致，任选能跑通的一种（方式 C 免 JS，方式 A/B 需要浏览器）：
 
 ### 方式 A：能操作浏览器（推荐）
 打开以下地址，读取页面可见结果：
@@ -40,9 +40,11 @@ NovaFlareDoc.getEntry('class/prefs/downScroll')             // 单条完整记�
 NovaFlareDoc.listPages(); NovaFlareDoc.listCategories(); NovaFlareDoc.schema()
 ```
 
-### 方式 C：能读取 HTML 源码 / 或用户直接给了 JSON 文件
-- 读取网页 HTML（或 `view-source:`）里 `<script type="application/json" id="nf-doc-index">…</script>` 的内容并 `JSON.parse`；若页面需要登录拿不到正文，不要反复重试，改走方式 A 或请用户提供 JSON。
-- 若用户提供了附件 `NovaFlare-Lua反射函数-AI索引.json`，它与内嵌 JSON 完全相同，直接解析即可，不需要联网。
+### 方式 C：免 JS 直接 GET（只能发 HTTP 请求的 AI 用这个）
+按顺序尝试，拿到 JSON 后在本地检索，**不需要浏览器、不需要执行 JS**：
+1. `GET {PAGE_URL}/ai-index.json`（主地址或备用地址均可，根目录下与 `index.html` 同放的静态 JSON，724 条 entries，内容与页面内嵌 JSON 一致）。
+2. 若返回 404 / 非 JSON：`GET {PAGE_URL}/` 取页面 HTML，截取 `<script type="application/json" id="nf-doc-index">…</script>` 之间的内容再 `JSON.parse`（脚本标签内 `<` 被转义为 `\u003c`，JSON.parse 能正常还原）。
+3. 若页面需要登录、拿不到正文，不要反复重试：请用户提供 `NovaFlare-Lua反射函数-AI索引.json`（或 `ai-index.json`）附件后直接解析，不需要联网。
 
 ### 索引结构
 ```json

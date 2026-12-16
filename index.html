@@ -32,6 +32,7 @@ const siteConfigMain={
     {icon:'🔗',name:'请求转发代理',url:'https://zhou9468jc.dev.ybccode.com/project12/',badgeTextColor:'#000',badge:'Flask',badgeBgColor:'#ffd700'},
     {icon:'🛜',name:'Fan代理订阅链接',url:'fan_page.html',badgeTextColor:'#000',badge:'Flask',badgeBgColor:'#ffd700'},
     {icon:'📖',name:'FNF Psych Engine Wiki 中文版',url:'pewiki/',badgeTextColor:'#000',badge:'HTML',badgeBgColor:'#87ceeb'},
+	{icon:'📖',name:'NovaFlare Lua反射函数文档',url:'nf-lua-reflection/',badgeTextColor:'#000',badge:'HTML',badgeBgColor:'#87ceeb'},
     {icon:'🖥️',name:'FNF PE Lua API<br>中文版',url:'luaapi/',badgeTextColor:'#000',badge:'HTML',badgeBgColor:'#87ceed'},
     {icon:'⬇️',name:'离线下载',url:'https://zhou9468jc.dev.ybccode.com/project20/',badgeTextColor:'#000',badge:'Private/Flask',badgeBgColor:'#ffd700'},
     {icon:'⚙️',name:'Uptime Robot',url:'https://dashboard.uptimerobot.com/',badgeTextColor:'#000',badge:'Third party',badgeBgColor:'#90ee90'},
@@ -58,6 +59,7 @@ const siteConfigSub={
     {icon:'🔗',name:'请求转发代理',url:'https://zhou9468jc.dev.ybccode.com/project12/',badgeTextColor:'#000',badge:'Flask',badgeBgColor:'#ffd700'},
     {icon:'🛜',name:'Fan代理订阅链接',url:'fan_page.html',badge:'Flask',badgeTextColor:'#000',badgeBgColor:'#ffd700'},
     {icon:'📖',name:'FNF Psych Engine Wiki 中文版',url:'pewiki/',badge:'HTML',badgeTextColor:'#000',badgeBgColor:'#87ceeb'},
+	{icon:'📖',name:'NovaFlare Lua反射函数文档',url:'nf-lua-reflection/',badgeTextColor:'#000',badge:'HTML',badgeBgColor:'#87ceeb'},
     {icon:'🖥️',name:'FNF PE Lua API<br>中文版',url:'luaapi/',badge:'HTML',badgeTextColor:'#000',badgeBgColor:'#87ceed'},
     {icon:'⬇️',name:'离线下载',url:'https://zhou9468jc.dev.ybccode.com/project20/',badgeTextColor:'#000',badge:'Private/Flask',badgeBgColor:'#ffd700'},
     {icon:'⚙️',name:'Uptime Robot',url:'https://dashboard.uptimerobot.com/',badgeTextColor:'#000',badge:'Third party',badgeBgColor:'#90ee90'},
@@ -345,19 +347,10 @@ body::after{
     border-color .3s,
     background .3s,
     box-shadow .3s;
+  /* 入场动画：延迟由 --i 自动计算，支持任意数量卡片 */
   animation:fadeUp .65s both;
+  animation-delay:calc(.08s + var(--i,0) * .04s);
 }
-
-.nav-link:nth-child(1){animation-delay:.12s}
-.nav-link:nth-child(2){animation-delay:.16s}
-.nav-link:nth-child(3){animation-delay:.20s}
-.nav-link:nth-child(4){animation-delay:.24s}
-.nav-link:nth-child(5){animation-delay:.28s}
-.nav-link:nth-child(6){animation-delay:.32s}
-.nav-link:nth-child(7){animation-delay:.36s}
-.nav-link:nth-child(8){animation-delay:.40s}
-.nav-link:nth-child(9){animation-delay:.44s}
-.nav-link:nth-child(10){animation-delay:.48s}
 
 .nav-link::before{
   content:"";
@@ -746,12 +739,14 @@ body::after{
 
   const grid=document.getElementById('navGrid');
 
-  quickLinks.forEach(item=>{
+  quickLinks.forEach((item,index)=>{
     const link=document.createElement('a');
     link.className='nav-link'+(item.special?' special':'');
     link.href=item.url;
     link.target='_blank';
     link.rel='noopener noreferrer';
+    /* 写入序号，用于自动计算入场延迟 */
+    link.style.setProperty('--i',index);
 
     const icon=document.createElement('span');
     icon.className='nav-icon';

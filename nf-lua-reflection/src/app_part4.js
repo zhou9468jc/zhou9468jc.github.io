@@ -140,8 +140,9 @@ function pageAi(){
     "NovaFlareDoc.downloadSkill()                     // 下载 Skill Markdown",
     "NovaFlareDoc.open('guide/shadow')                // 跳转并高亮该条目",
     "",
-    "// 2) 不执行 JS 也能读：内嵌 JSON",
-    "JSON.parse(document.getElementById('nf-doc-index').textContent).entries.length"
+    "// 2) 不执行 JS 也能读：内嵌 JSON / 静态文件",
+    "JSON.parse(document.getElementById('nf-doc-index').textContent).entries.length",
+    "// 3) 免 JS 静态直链（与 index.html 同目录）：HTTP GET ./ai-index.json"
   ].join('\n');
   const urlCode = [
     "#/search?q=playerStrums                 // 打开搜索页并搜索",
@@ -166,7 +167,7 @@ function pageAi(){
 
   return '<div class="crumb">总览 / AI 接口</div>' +
   '<h1>给 AI 的接口：搜索本文件</h1>' +
-  '<p class="lead">这份文档本身就能被 AI 检索：整份数据以扁平索引 <b>' + total + '</b> 条记录内嵌在页面里，并提供三种访问方式——页面内 JS API、URL 路由、内嵌 JSON。不需要额外服务器。</p>' +
+  '<p class="lead">这份文档本身就能被 AI 检索：整份数据以扁平索引 <b>' + total + '</b> 条记录内嵌在页面里，并提供四种访问方式——页面内 JS API、URL 路由、内嵌 JSON，以及无需执行 JS 的静态 JSON 直链 <code>ai-index.json</code>。不需要额外服务器。</p>' +
   '<div class="cards">' +
     '<div class="card"><div class="k">索引条目</div><div class="v">' + total + '</div><p>全部 8 个分页的可检索记录</p></div>' +
     '<div class="card"><div class="k">覆盖分页</div><div class="v">' + mainPages + '</div><p>字段 / 对象 / 组 / 类 / 配方 / 坑</p></div>' +
@@ -178,6 +179,7 @@ function pageAi(){
   '<div class="tbl-scroll narrow"><table><thead><tr><th>方式</th><th>怎么做</th><th>适合谁</th></tr></thead><tbody>' +
     '<tr><td class="name"><b>页面内 JS API</b></td><td><code>window.NovaFlareDoc.search(query, opts)</code> 等，见下方 API 说明</td><td>浏览器控制台 / 能注入 JS 的自动化浏览器 / 本页「试一试」</td></tr>' +
     '<tr><td class="name"><b>URL 路由</b></td><td><code>#/search?q=关键词&amp;cat=分类</code>；<code>#/&lt;page&gt;?focus=&lt;entry id&gt;</code></td><td>只能控制地址栏或点击链接的 AI / 用户</td></tr>' +
+    '<tr><td class="name"><b>免 JS 静态直链（推荐给 AI）</b></td><td>普通 HTTP GET：<code>{网页根目录}/ai-index.json</code>（与 <code>index.html</code> 同目录）；或 GET 页面 HTML 截取 <code>&lt;script type="application/json" id="nf-doc-index"&gt;</code>，都不需要执行 JS</td><td>只能发 HTTP 请求、不能跑 JS 的 AI / 抓取工具</td></tr>' +
     '<tr><td class="name"><b>内嵌 JSON / 随附 JSON 文件</b></td><td><code>&lt;script type="application/json" id="nf-doc-index"&gt;</code>；或随页面交付的 <code>NovaFlare-Lua反射函数-AI索引.json</code></td><td>能读取 HTML 源码或附件文本的 AI（无需执行 JS）</td></tr>' +
   '</tbody></table></div>' +
 
@@ -205,8 +207,21 @@ function pageAi(){
   '<div class="dl-row">' +
     '<button type="button" class="dl-btn" id="dlSkillBtn"><b>下载 Skill（Markdown）</b><span>SKILL.md · 给 AI 的检索说明，顶部预留 PAGE_URL 待填写</span></button>' +
     '<button type="button" class="dl-btn" id="dlJsonBtn"><b>下载索引 JSON</b><span>NovaFlare-Lua反射函数-AI索引.json · 724 条记录，与内嵌 JSON 一致</span></button>' +
+    '<a class="dl-btn dl-link" href="./ai-index.json" download="NovaFlare-Lua反射函数-AI索引.json"><b>静态直链：ai-index.json（无需 JS）</b><span>与 index.html 同目录的静态 JSON；AI 直接 HTTP GET {网页根目录}/ai-index.json 即可，静态托管（GitHub Pages 等）有效</span></a>' +
   '</div>' +
   '<p class="muted small">程序化调用同样可以：<code>NovaFlareDoc.downloadSkill()</code> / <code>NovaFlareDoc.downloadIndex()</code>。</p>' +
+
+  '<h2>免 JS 取数：只发 HTTP 请求也能检索</h2>' +
+  '<p class="muted small">AI 不能执行 JS 时，不需要打开浏览器：直接 GET 静态文件，拿到 JSON 后本地匹配即可。</p>' +
+  plainBlock([
+    '# 1) 直接 GET 静态索引（与 index.html 同目录，无需 JS）',
+    'GET {PAGE_URL}/ai-index.json',
+    '',
+    '# 2) 或 GET 页面 HTML，截取内嵌 JSON（同样无需执行 JS）',
+    '<script type="application/json" id="nf-doc-index"> … 724 条 entries … <' + '/script>',
+    '',
+    '# 3) 拿到 JSON 后在本地检索：按空格拆关键词，对 title / subtitle / desc / keywords 做子串匹配，多个关键词取交集'
+  ].join('\n')) +
 
   '<h2>试一试：在页面里直接搜并输出 JSON</h2>' +
   '<div class="ai-play">' +

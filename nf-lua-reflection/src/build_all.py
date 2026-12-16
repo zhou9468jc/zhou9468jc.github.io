@@ -52,4 +52,5 @@ html = tpl.replace('/*{{CSS}}*/', css).replace('/*{{INDEX_JSON}}*/', idx_text).r
 out = os.path.join(PROJ, 'NovaFlare-Lua反射函数文档.html')
 open(out,'w',encoding='utf-8').write(html)
 open(os.path.join(PROJ,'index.html'),'w',encoding='utf-8').write(html)
+open(os.path.join(PROJ,'ai-index.json'),'w',encoding='utf-8').write(idx_text)
 print('html bytes', os.path.getsize(out), 'json bytes', os.path.getsize(outjson))

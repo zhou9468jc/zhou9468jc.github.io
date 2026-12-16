@@ -15,38 +15,21 @@ PAGE_URL = {
   "backup":"https://zhou9468jc.dev.ybccode.com/project17/nf-lua-reflection"
 }
 
-> 如果均无法访问，仍可按下方「方式 C」用用户提供的 `NovaFlare-Lua反射函数-AI索引.json` / `ai-index.json` 检索。
+> 下面所有 `{PAGE_URL}` 都替换成 `main`（打不开就换 `backup`）。如果两者都访问不了，仍可按下方「方式 C」用用户提供的 `NovaFlare-Lua反射函数-AI索引.json` / `ai-index.json` 检索，或请用户上传该文件。
 
 ---
 
-## 1. 怎么检索（按可用能力从优到次）
+## 1. 怎么检索
 
-文档是一个单文件 SPA（hash 路由），所有内容与一份 **724 条**的扁平搜索索引内嵌在页面里。四种检索方式结果一致，任选能跑通的一种（方式 C 免 JS，方式 A/B 需要浏览器）：
+文档是一个单文件 SPA（hash 路由），全部内容 + 一份 **724 条**扁平搜索索引（`entries`）。四种方式拿到的是同一份索引，任选能跑通的一种：
 
-### 方式 A：能操作浏览器（推荐）
-打开以下地址，读取页面可见结果：
-- 搜索：`{PAGE_URL}/#/search?q=<URL 编码后的关键词>`，可选 `&cat=<分类>`
-- 直接定位到某条：`{PAGE_URL}/#/<分页>?focus=<entry id>`（如 `#/class?focus=class%2Fprefs%2FdownScroll`）
-- 接口说明页：`{PAGE_URL}/#/ai`（含可复制的提示词与条目字段表）
+| 方式 | 适合的 AI | 是否需要 JS |
+|---|---|---|
+| **方式 C：纯抓取 JSON 后本地检索** | 对话式 AI / 只能发 HTTP 请求的抓取工具 / 用户给了附件 | **不需要** |
+| 方式 A：操作浏览器 | 有浏览器工具的 Agent | 由页面 JS 渲染 |
+| 方式 B：页面内执行 JS | 能在页面上下文里跑脚本的 Agent | 需要 |
 
-分页 id：`overview` 总览 / `resolve` 解析机制 / `instance` 实例反射 / `objects` 下钻对象 / `group` 组与数组成员 / `class` 类级反射 / `recipes` 写法配方 / `pitfalls` 限制与坑 / `search` 搜索 / `ai` AI 接口。
-
-### 方式 B：能在页面里执行 JS
-```js
-NovaFlareDoc.search('playerStrums', {limit: 10})            // 结果数组
-NovaFlareDoc.search('downScroll', {category: 'prefs'})
-NovaFlareDoc.searchVerbose('animOffsets')                   // {query, tokens, total, results}
-NovaFlareDoc.getEntry('class/prefs/downScroll')             // 单条完整记录
-NovaFlareDoc.listPages(); NovaFlareDoc.listCategories(); NovaFlareDoc.schema()
-```
-
-### 方式 C：免 JS 直接 GET（只能发 HTTP 请求的 AI 用这个）
-按顺序尝试，拿到 JSON 后在本地检索，**不需要浏览器、不需要执行 JS**：
-1. `GET {PAGE_URL}/ai-index.json`（主地址或备用地址均可，根目录下与 `index.html` 同放的静态 JSON，724 条 entries，内容与页面内嵌 JSON 一致）。
-2. 若返回 404 / 非 JSON：`GET {PAGE_URL}/` 取页面 HTML，截取 `<script type="application/json" id="nf-doc-index">…</script>` 之间的内容再 `JSON.parse`（脚本标签内 `<` 被转义为 `\u003c`，JSON.parse 能正常还原）。
-3. 若页面需要登录、拿不到正文，不要反复重试：请用户提供 `NovaFlare-Lua反射函数-AI索引.json`（或 `ai-index.json`）附件后直接解析，不需要联网。
-
-### 索引结构
+### 索引长什么样（方式 C 只需要看懂这个）
 ```json
 {
   "meta": { "version": "4.1 (1.2.5)", "commit": "e36515b…", "entryCount": 724 },
@@ -60,14 +43,58 @@ NovaFlareDoc.listPages(); NovaFlareDoc.listCategories(); NovaFlareDoc.schema()
   ]
 }
 ```
-`writable`：`rw` 读写 / `ro` 只读 / `care` 慎写；指南与配方为空。
-分类 `cat`：`instance` 140 · `object` 135 · `group` 16 · `static` 47 · `prefs` 139 · `alias` 190 · `recipe` 34 · `guide` 23。
+- 检索只用到 `entries` 数组；每条字段：`id` 稳定条目 ID、`cat` 分类、`page` 所属分页、`title` 名称（字段/类·字段/别名/配方需求/指南标题）、`subtitle` 位置（分组/对象/类）、`type` 类型、`writable`（`rw` 读写 / `ro` 只读 / `care` 慎写）、`desc` 说明、`keywords` 额外关键词、`href` 网页定位链接。
+- 分类 `cat`：`instance` 140（PlayState 实例字段）· `object` 135（下钻对象字段）· `group` 16（组/数组成员）· `static` 47（类静态成员）· `prefs` 139（ClientPrefs 设置）· `alias` 190（类名别名）· `recipe` 34（写法配方）· `guide` 23（解析机制与坑）。
 
-### 检索规则（手写检索时照此匹配）
-1. 查询转小写，按空格拆成最多 6 个关键词，**取交集**（AND），对 `title / subtitle / type / desc / keywords` 做子串匹配；中文同样按子串。例如用户问「`playerStrums` 的 `x`」→ 用 `playerStrums x`；问「怎么改下滚」→ 用 `downScroll`。
-2. 打分优先级：`title` 精确 120 / 前缀 60 / 包含 35；`subtitle` +12；`keywords` +10；`type` +6；`desc` +5；整串命中 `title` 再 +30。命中后按 `score` 降序取前几条即可。
-3. 回答时优先引用 `instance` / `object` / `group` / `static` / `prefs` / `recipe`；概念性问题读 `guide` 条目。
-4. 结果里带 `href` 或 `page`，需要时可提示用户点开对应分页定位查看。
+### 方式 C：没有 JS、不能操作浏览器 —— 纯抓取检索（对话式 AI 默认走这条）
+> **不要抓 `{PAGE_URL}/#/search?q=xxx`**：hash 路由由前端 JS 渲染，纯 HTTP 抓到的只是空壳 HTML，拿不到结果列表。正确做法是「拿到索引数据 → 本地过滤」。
+
+**C1. 拿索引数据（按顺序试，成功即停）**
+1. `GET {PAGE_URL}/ai-index.json` → 直接得到 724 条 `entries` 的静态 JSON（约 290 KB，无需 JS；主地址失败换备用地址）。
+2. 若 404 / 返回的不是 JSON：`GET {PAGE_URL}/`（或 `/index.html`）取页面 HTML 源码，找到 `<script type="application/json" id="nf-doc-index">`，截取它到下一个 `</script>` 之间的文本作为 JSON（其中 `<` 被转义成 `\u003c`，按 JSON 解析会自动还原）。
+3. 若页面需要登录或网络不通：不要反复重试，直接请用户上传 `NovaFlare-Lua反射函数-AI索引.json`（或 `ai-index.json`）文件；用户已在对话里贴过 JSON 文本也一样直接用。
+
+**C2. 在 `entries` 上本地过滤（不会写代码也照做）**
+1. **提关键词**：从用户问题里挑出字段名、类名、设置名、中文概念；英文统一转小写；多个关键词用空格分开。
+   - 例：问「玩家手台第 3 个怎么隐藏」→ `playerStrums visible`
+   - 问「怎么改下滚」→ `downScroll`；问「变量遮蔽是什么」→ `变量遮蔽`
+   - 问「改 BPM」→ `Conductor bpm`；问「谱面玩家角色」→ `SONG player1`
+2. **逐条匹配（AND）**：把每条 entry 的 `title + subtitle + type + desc + keywords` 当成一段文本，判断是否**包含**每个关键词（大小写不敏感；中文按子串）。所有关键词都出现才算命中。
+   - 0 条命中：去掉太细的关键词只留核心词重试，或换同义词（`血条`↔`healthBar`、`设置/存档`↔`ClientPrefs`、`音符`↔`Note`、`手台`↔`strum`）。
+3. **打分排序**（命中少可跳过，直接保留命中项；命中多时按此排序）：
+
+   | 命中位置 | 加分 |
+   |---|---|
+   | `title` 与关键词完全相同 | 120 |
+   | `title` 以关键词开头 | 60 |
+   | `title` 包含关键词 | 35 |
+   | `subtitle` 包含关键词 | +12 |
+   | `keywords` 包含关键词 | +10 |
+   | `type` 包含关键词 | +6 |
+   | `desc` 包含关键词 | +5 |
+   | 整串查询（未拆词）出现在 `title` | 再 +30 |
+
+   多个关键词的分数相加，按总分降序取前 5～10 条；同分时把 `guide` 排在表单类字段之后即可。
+4. **按分类收窄（可选）**：用户说「设置 / 存档 / 下滚」优先 `prefs`；说「类名 / 别名」优先 `alias`；说「怎么写 / 配方」优先 `recipe`；问原因 / 坑优先 `guide`。
+5. **输出结果列表**：先列命中条目的 `title`（附 `cat`、`subtitle`、`type`、`writable`），再按第 2、3 节规则给「结论 + Lua 代码 + 注意点」，末尾标注条目 `id`，需要时给可点链接 `{PAGE_URL}/` + `href`（如 `{PAGE_URL}/#/class?focus=class%2Fprefs%2FdownScroll`）。
+6. **仍无结果**：明确说「文档未收录，不要编造」，可建议用户提供索引 JSON 或核对仓库源码 `ReflectionFunctions.hx` / `LuaUtils.hx`；不要把猜测写成文档结论。
+
+### 方式 A：能操作浏览器
+打开以下地址读取页面可见内容：
+- 搜索：`{PAGE_URL}/#/search?q=<URL 编码后的关键词>`，可选 `&cat=<分类>`
+- 直接定位：`{PAGE_URL}/#/<分页>?focus=<entry id>`（如 `#/class?focus=class%2Fprefs%2FdownScroll`）
+- 接口说明页：`{PAGE_URL}/#/ai`
+
+分页 id：`overview` 总览 / `resolve` 解析机制 / `instance` 实例反射 / `objects` 下钻对象 / `group` 组与数组成员 / `class` 类级反射 / `recipes` 写法配方 / `pitfalls` 限制与坑 / `search` 搜索 / `ai` AI 接口。
+
+### 方式 B：能在页面里执行 JS
+```js
+NovaFlareDoc.search('playerStrums', {limit: 10})            // 结果数组
+NovaFlareDoc.search('downScroll', {category: 'prefs'})
+NovaFlareDoc.searchVerbose('animOffsets')                   // {query, tokens, total, results}
+NovaFlareDoc.getEntry('class/prefs/downScroll')             // 单条完整记录
+NovaFlareDoc.listPages(); NovaFlareDoc.listCategories(); NovaFlareDoc.schema()
+```
 
 ---
 

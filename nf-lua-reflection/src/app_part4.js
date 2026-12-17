@@ -208,6 +208,7 @@ function pageAi(){
     '<button type="button" class="dl-btn" id="dlSkillBtn"><b>下载 Skill（Markdown）</b><span>SKILL.md · 给 AI 的检索说明，顶部预留 PAGE_URL 待填写</span></button>' +
     '<button type="button" class="dl-btn" id="dlJsonBtn"><b>下载索引 JSON</b><span>NovaFlare-Lua反射函数-AI索引.json · 724 条记录，与内嵌 JSON 一致</span></button>' +
     '<a class="dl-btn dl-link" href="./ai-index.json" download="NovaFlare-Lua反射函数-AI索引.json"><b>静态直链：ai-index.json（无需 JS）</b><span>与 index.html 同目录的静态 JSON；AI 直接 HTTP GET {网页根目录}/ai-index.json 即可，静态托管（GitHub Pages 等）有效</span></a>' +
+    '<a class="dl-btn dl-link" href="./ai-index-parts/index.json" download="ai-index-parts-index.json"><b>分片索引目录：ai-index-parts/index.json（字数上限 AI 用）</b><span>给 DeepSeek 等有字数上限的对话模型：先看小目录（约 1.2 万字），再只让用户发/只取需要的 1~2 个分片（每片约 1.5 万字）</span></a>' +
   '</div>' +
   '<p class="muted small">程序化调用同样可以：<code>NovaFlareDoc.downloadSkill()</code> / <code>NovaFlareDoc.downloadIndex()</code>。</p>' +
 
@@ -220,7 +221,11 @@ function pageAi(){
     '# 2) 或 GET 页面 HTML，截取内嵌 JSON（同样无需执行 JS）',
     '<script type="application/json" id="nf-doc-index"> … 724 条 entries … <' + '/script>',
     '',
-    '# 3) 拿到 JSON 后在本地检索：按空格拆关键词，对 title / subtitle / desc / keywords 做子串匹配，多个关键词取交集'
+    '# 3) 拿到 JSON 后在本地检索：按空格拆关键词，对 title / subtitle / desc / keywords 做子串匹配，多个关键词取交集',
+    '',
+    '# 4) 对话 AI 有字数上限（如 DeepSeek 4 万字）：先读分片小目录，再只取需要的分片',
+    'GET {PAGE_URL}/ai-index-parts/index.json        # 小目录：每个分片的 category / topics / titles / count / chars',
+    'GET {PAGE_URL}/ai-index-parts/<file>           # 例 part-03-instance-2.json（约 1.5 万字/片，或让用户只粘贴该片内容）'
   ].join('\n')) +
 
   '<h2>试一试：在页面里直接搜并输出 JSON</h2>' +
